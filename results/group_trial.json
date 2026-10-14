@@ -1,0 +1,968 @@
+{
+  "reliability": [
+    {
+      "outcome": "DB: break on throw: peak accel 0-1 s (yd/s\u00b2)",
+      "players": 71,
+      "plays": 37025,
+      "r": 0.544,
+      "sb": 0.704,
+      "ci_lo": 0.475,
+      "ci_hi": 0.846
+    },
+    {
+      "outcome": "DB: break on throw: peak accel 0-1 s (yd/s\u00b2) [role-adj]",
+      "players": 71,
+      "plays": 37017,
+      "r": 0.471,
+      "sb": 0.641,
+      "ci_lo": 0.357,
+      "ci_hi": 0.826
+    },
+    {
+      "outcome": "DB: break on throw: speed at 1 s (yd/s)",
+      "players": 71,
+      "plays": 37022,
+      "r": 0.599,
+      "sb": 0.75,
+      "ci_lo": 0.599,
+      "ci_hi": 0.852
+    },
+    {
+      "outcome": "DB: break on throw: speed at 1 s (yd/s) [role-adj]",
+      "players": 71,
+      "plays": 37014,
+      "r": 0.521,
+      "sb": 0.685,
+      "ci_lo": 0.45,
+      "ci_hi": 0.821
+    },
+    {
+      "outcome": "DB: cushion (yd, alignment)",
+      "players": 65,
+      "plays": 40485,
+      "r": 0.918,
+      "sb": 0.957,
+      "ci_lo": 0.927,
+      "ci_hi": 0.975
+    },
+    {
+      "outcome": "DB: cushion (yd, alignment) [role-adj]",
+      "players": 65,
+      "plays": 40485,
+      "r": 0.882,
+      "sb": 0.937,
+      "ci_lo": 0.893,
+      "ci_hi": 0.966
+    },
+    {
+      "outcome": "DB: tackle-or-assist rate",
+      "players": 73,
+      "plays": 66916,
+      "r": 0.645,
+      "sb": 0.784,
+      "ci_lo": 0.593,
+      "ci_hi": 0.885
+    },
+    {
+      "outcome": "DB: tackle-or-assist rate [role-adj]",
+      "players": 73,
+      "plays": 66877,
+      "r": 0.517,
+      "sb": 0.682,
+      "ci_lo": 0.408,
+      "ci_hi": 0.831
+    },
+    {
+      "outcome": "DL: first step: peak accel 0-1 s (yd/s\u00b2)",
+      "players": 86,
+      "plays": 52427,
+      "r": 0.948,
+      "sb": 0.973,
+      "ci_lo": 0.955,
+      "ci_hi": 0.985
+    },
+    {
+      "outcome": "DL: first step: peak accel 0-1 s (yd/s\u00b2) [role-adj]",
+      "players": 86,
+      "plays": 52419,
+      "r": 0.906,
+      "sb": 0.951,
+      "ci_lo": 0.922,
+      "ci_hi": 0.972
+    },
+    {
+      "outcome": "DL: first step: speed at 1 s (yd/s)",
+      "players": 86,
+      "plays": 52427,
+      "r": 0.917,
+      "sb": 0.957,
+      "ci_lo": 0.938,
+      "ci_hi": 0.972
+    },
+    {
+      "outcome": "DL: first step: speed at 1 s (yd/s) [role-adj]",
+      "players": 86,
+      "plays": 52419,
+      "r": 0.698,
+      "sb": 0.822,
+      "ci_lo": 0.726,
+      "ci_hi": 0.889
+    },
+    {
+      "outcome": "DL: get-off (s)",
+      "players": 80,
+      "plays": 33417,
+      "r": 0.835,
+      "sb": 0.91,
+      "ci_lo": 0.865,
+      "ci_hi": 0.945
+    },
+    {
+      "outcome": "DL: get-off (s) [role-adj]",
+      "players": 80,
+      "plays": 33417,
+      "r": 0.729,
+      "sb": 0.843,
+      "ci_lo": 0.765,
+      "ci_hi": 0.899
+    },
+    {
+      "outcome": "DL: pressure rate",
+      "players": 78,
+      "plays": 27461,
+      "r": 0.586,
+      "sb": 0.739,
+      "ci_lo": 0.57,
+      "ci_hi": 0.839
+    },
+    {
+      "outcome": "DL: pressure rate [role-adj]",
+      "players": 78,
+      "plays": 27460,
+      "r": 0.454,
+      "sb": 0.624,
+      "ci_lo": 0.384,
+      "ci_hi": 0.769
+    }
+  ],
+  "combine_summary": [
+    {
+      "group": "DB",
+      "drills_ge80": 9,
+      "median_retest_rho": 0.491,
+      "share_retest_ge_0.6": 0.333,
+      "median_overlap_stopwatch": 0.19,
+      "share_overlap_lt_0.5": 0.956
+    },
+    {
+      "group": "DL",
+      "drills_ge80": 7,
+      "median_retest_rho": 0.6,
+      "share_retest_ge_0.6": 0.5,
+      "median_overlap_stopwatch": 0.408,
+      "share_overlap_lt_0.5": 0.629
+    }
+  ],
+  "combine_detail": [
+    {
+      "group": "DL",
+      "drill": "BODY_CONTROL_DRILL",
+      "feature": "peak_speed",
+      "players": 111,
+      "retest_n": 2,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.784,
+      "with_": "forty"
+    },
+    {
+      "group": "DL",
+      "drill": "BODY_CONTROL_DRILL",
+      "feature": "peak_accel",
+      "players": 111,
+      "retest_n": 2,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.451,
+      "with_": "ten_yd_split"
+    },
+    {
+      "group": "DL",
+      "drill": "BODY_CONTROL_DRILL",
+      "feature": "peak_decel",
+      "players": 111,
+      "retest_n": 2,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.231,
+      "with_": "ten_yd_split"
+    },
+    {
+      "group": "DL",
+      "drill": "BODY_CONTROL_DRILL",
+      "feature": "duration_s",
+      "players": 111,
+      "retest_n": 2,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.139,
+      "with_": "three_cone"
+    },
+    {
+      "group": "DL",
+      "drill": "BODY_CONTROL_DRILL",
+      "feature": "path_yd",
+      "players": 111,
+      "retest_n": 2,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.55,
+      "with_": "forty"
+    },
+    {
+      "group": "DL",
+      "drill": "FORTY_YARD_DASH",
+      "feature": "peak_speed",
+      "players": 93,
+      "retest_n": 84,
+      "retest_rho": 0.972,
+      "max_abs_rho_stopwatch": 0.975,
+      "with_": "forty"
+    },
+    {
+      "group": "DL",
+      "drill": "FORTY_YARD_DASH",
+      "feature": "peak_accel",
+      "players": 93,
+      "retest_n": 84,
+      "retest_rho": 0.638,
+      "max_abs_rho_stopwatch": 0.441,
+      "with_": "forty"
+    },
+    {
+      "group": "DL",
+      "drill": "FORTY_YARD_DASH",
+      "feature": "peak_decel",
+      "players": 93,
+      "retest_n": 84,
+      "retest_rho": 0.466,
+      "max_abs_rho_stopwatch": 0.326,
+      "with_": "forty"
+    },
+    {
+      "group": "DL",
+      "drill": "FORTY_YARD_DASH",
+      "feature": "duration_s",
+      "players": 93,
+      "retest_n": 84,
+      "retest_rho": 0.873,
+      "max_abs_rho_stopwatch": 0.84,
+      "with_": "forty"
+    },
+    {
+      "group": "DL",
+      "drill": "FORTY_YARD_DASH",
+      "feature": "path_yd",
+      "players": 93,
+      "retest_n": 84,
+      "retest_rho": 0.953,
+      "max_abs_rho_stopwatch": 0.969,
+      "with_": "forty"
+    },
+    {
+      "group": "DL",
+      "drill": "FOUR_BAG_AGILITY_DRILL",
+      "feature": "peak_speed",
+      "players": 112,
+      "retest_n": 0,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.766,
+      "with_": "forty"
+    },
+    {
+      "group": "DL",
+      "drill": "FOUR_BAG_AGILITY_DRILL",
+      "feature": "peak_accel",
+      "players": 112,
+      "retest_n": 0,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.543,
+      "with_": "forty"
+    },
+    {
+      "group": "DL",
+      "drill": "FOUR_BAG_AGILITY_DRILL",
+      "feature": "peak_decel",
+      "players": 112,
+      "retest_n": 0,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.418,
+      "with_": "forty"
+    },
+    {
+      "group": "DL",
+      "drill": "FOUR_BAG_AGILITY_DRILL",
+      "feature": "duration_s",
+      "players": 112,
+      "retest_n": 0,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.279,
+      "with_": "short_shuttle"
+    },
+    {
+      "group": "DL",
+      "drill": "FOUR_BAG_AGILITY_DRILL",
+      "feature": "path_yd",
+      "players": 112,
+      "retest_n": 0,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.354,
+      "with_": "forty"
+    },
+    {
+      "group": "DL",
+      "drill": "FRONT_START_WAVE_DRILL_AND_LATERAL_REACTION",
+      "feature": "peak_speed",
+      "players": 112,
+      "retest_n": 0,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.686,
+      "with_": "forty"
+    },
+    {
+      "group": "DL",
+      "drill": "FRONT_START_WAVE_DRILL_AND_LATERAL_REACTION",
+      "feature": "peak_accel",
+      "players": 112,
+      "retest_n": 0,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.4,
+      "with_": "short_shuttle"
+    },
+    {
+      "group": "DL",
+      "drill": "FRONT_START_WAVE_DRILL_AND_LATERAL_REACTION",
+      "feature": "peak_decel",
+      "players": 112,
+      "retest_n": 0,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.408,
+      "with_": "forty"
+    },
+    {
+      "group": "DL",
+      "drill": "FRONT_START_WAVE_DRILL_AND_LATERAL_REACTION",
+      "feature": "duration_s",
+      "players": 112,
+      "retest_n": 0,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.259,
+      "with_": "three_cone"
+    },
+    {
+      "group": "DL",
+      "drill": "FRONT_START_WAVE_DRILL_AND_LATERAL_REACTION",
+      "feature": "path_yd",
+      "players": 112,
+      "retest_n": 0,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.224,
+      "with_": "ten_yd_split"
+    },
+    {
+      "group": "DL",
+      "drill": "PASS_RUSH_DRILL",
+      "feature": "peak_speed",
+      "players": 118,
+      "retest_n": 106,
+      "retest_rho": 0.708,
+      "max_abs_rho_stopwatch": 0.722,
+      "with_": "forty"
+    },
+    {
+      "group": "DL",
+      "drill": "PASS_RUSH_DRILL",
+      "feature": "peak_accel",
+      "players": 118,
+      "retest_n": 106,
+      "retest_rho": 0.203,
+      "max_abs_rho_stopwatch": 0.308,
+      "with_": "forty"
+    },
+    {
+      "group": "DL",
+      "drill": "PASS_RUSH_DRILL",
+      "feature": "peak_decel",
+      "players": 118,
+      "retest_n": 106,
+      "retest_rho": 0.396,
+      "max_abs_rho_stopwatch": 0.245,
+      "with_": "three_cone"
+    },
+    {
+      "group": "DL",
+      "drill": "PASS_RUSH_DRILL",
+      "feature": "duration_s",
+      "players": 118,
+      "retest_n": 106,
+      "retest_rho": 0.562,
+      "max_abs_rho_stopwatch": 0.213,
+      "with_": "three_cone"
+    },
+    {
+      "group": "DL",
+      "drill": "PASS_RUSH_DRILL",
+      "feature": "path_yd",
+      "players": 118,
+      "retest_n": 106,
+      "retest_rho": 0.444,
+      "max_abs_rho_stopwatch": 0.57,
+      "with_": "forty"
+    },
+    {
+      "group": "DL",
+      "drill": "RUN_AND_CLUB_DRILL",
+      "feature": "peak_speed",
+      "players": 112,
+      "retest_n": 1,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.529,
+      "with_": "forty"
+    },
+    {
+      "group": "DL",
+      "drill": "RUN_AND_CLUB_DRILL",
+      "feature": "peak_accel",
+      "players": 112,
+      "retest_n": 1,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.325,
+      "with_": "ten_yd_split"
+    },
+    {
+      "group": "DL",
+      "drill": "RUN_AND_CLUB_DRILL",
+      "feature": "peak_decel",
+      "players": 112,
+      "retest_n": 1,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.427,
+      "with_": "ten_yd_split"
+    },
+    {
+      "group": "DL",
+      "drill": "RUN_AND_CLUB_DRILL",
+      "feature": "duration_s",
+      "players": 112,
+      "retest_n": 1,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.402,
+      "with_": "forty"
+    },
+    {
+      "group": "DL",
+      "drill": "RUN_AND_CLUB_DRILL",
+      "feature": "path_yd",
+      "players": 112,
+      "retest_n": 1,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.404,
+      "with_": "short_shuttle"
+    },
+    {
+      "group": "DL",
+      "drill": "RUN_THE_HOOP_DRILL",
+      "feature": "peak_speed",
+      "players": 109,
+      "retest_n": 10,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.744,
+      "with_": "forty"
+    },
+    {
+      "group": "DL",
+      "drill": "RUN_THE_HOOP_DRILL",
+      "feature": "peak_accel",
+      "players": 109,
+      "retest_n": 10,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.227,
+      "with_": "ten_yd_split"
+    },
+    {
+      "group": "DL",
+      "drill": "RUN_THE_HOOP_DRILL",
+      "feature": "peak_decel",
+      "players": 109,
+      "retest_n": 10,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.365,
+      "with_": "forty"
+    },
+    {
+      "group": "DL",
+      "drill": "RUN_THE_HOOP_DRILL",
+      "feature": "duration_s",
+      "players": 109,
+      "retest_n": 10,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.538,
+      "with_": "ten_yd_split"
+    },
+    {
+      "group": "DL",
+      "drill": "RUN_THE_HOOP_DRILL",
+      "feature": "path_yd",
+      "players": 109,
+      "retest_n": 10,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.273,
+      "with_": "forty"
+    },
+    {
+      "group": "DB",
+      "drill": "BACK_PEDAL_AND_90_DEGREE_BREAK_TO_BALL",
+      "feature": "peak_speed",
+      "players": 122,
+      "retest_n": 2,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.107,
+      "with_": "short_shuttle"
+    },
+    {
+      "group": "DB",
+      "drill": "BACK_PEDAL_AND_90_DEGREE_BREAK_TO_BALL",
+      "feature": "peak_accel",
+      "players": 122,
+      "retest_n": 2,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.231,
+      "with_": "short_shuttle"
+    },
+    {
+      "group": "DB",
+      "drill": "BACK_PEDAL_AND_90_DEGREE_BREAK_TO_BALL",
+      "feature": "peak_decel",
+      "players": 122,
+      "retest_n": 2,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.164,
+      "with_": "ten_yd_split"
+    },
+    {
+      "group": "DB",
+      "drill": "BACK_PEDAL_AND_90_DEGREE_BREAK_TO_BALL",
+      "feature": "duration_s",
+      "players": 122,
+      "retest_n": 2,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.237,
+      "with_": "ten_yd_split"
+    },
+    {
+      "group": "DB",
+      "drill": "BACK_PEDAL_AND_90_DEGREE_BREAK_TO_BALL",
+      "feature": "path_yd",
+      "players": 122,
+      "retest_n": 2,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.293,
+      "with_": "short_shuttle"
+    },
+    {
+      "group": "DB",
+      "drill": "BACK_PEDAL_AND_TRANSITION_45_DEGREE_REACTION",
+      "feature": "peak_speed",
+      "players": 122,
+      "retest_n": 119,
+      "retest_rho": 0.534,
+      "max_abs_rho_stopwatch": 0.158,
+      "with_": "forty"
+    },
+    {
+      "group": "DB",
+      "drill": "BACK_PEDAL_AND_TRANSITION_45_DEGREE_REACTION",
+      "feature": "peak_accel",
+      "players": 122,
+      "retest_n": 119,
+      "retest_rho": 0.374,
+      "max_abs_rho_stopwatch": 0.22,
+      "with_": "short_shuttle"
+    },
+    {
+      "group": "DB",
+      "drill": "BACK_PEDAL_AND_TRANSITION_45_DEGREE_REACTION",
+      "feature": "peak_decel",
+      "players": 122,
+      "retest_n": 119,
+      "retest_rho": 0.726,
+      "max_abs_rho_stopwatch": 0.183,
+      "with_": "short_shuttle"
+    },
+    {
+      "group": "DB",
+      "drill": "BACK_PEDAL_AND_TRANSITION_45_DEGREE_REACTION",
+      "feature": "duration_s",
+      "players": 122,
+      "retest_n": 119,
+      "retest_rho": 0.86,
+      "max_abs_rho_stopwatch": 0.286,
+      "with_": "short_shuttle"
+    },
+    {
+      "group": "DB",
+      "drill": "BACK_PEDAL_AND_TRANSITION_45_DEGREE_REACTION",
+      "feature": "path_yd",
+      "players": 122,
+      "retest_n": 119,
+      "retest_rho": 0.862,
+      "max_abs_rho_stopwatch": 0.24,
+      "with_": "short_shuttle"
+    },
+    {
+      "group": "DB",
+      "drill": "BOX_DRILL",
+      "feature": "peak_speed",
+      "players": 122,
+      "retest_n": 3,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.021,
+      "with_": "forty"
+    },
+    {
+      "group": "DB",
+      "drill": "BOX_DRILL",
+      "feature": "peak_accel",
+      "players": 122,
+      "retest_n": 3,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.136,
+      "with_": "forty"
+    },
+    {
+      "group": "DB",
+      "drill": "BOX_DRILL",
+      "feature": "peak_decel",
+      "players": 122,
+      "retest_n": 3,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.197,
+      "with_": "short_shuttle"
+    },
+    {
+      "group": "DB",
+      "drill": "BOX_DRILL",
+      "feature": "duration_s",
+      "players": 122,
+      "retest_n": 3,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.202,
+      "with_": "forty"
+    },
+    {
+      "group": "DB",
+      "drill": "BOX_DRILL",
+      "feature": "path_yd",
+      "players": 122,
+      "retest_n": 3,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.324,
+      "with_": "short_shuttle"
+    },
+    {
+      "group": "DB",
+      "drill": "FORTY_YARD_DASH",
+      "feature": "peak_speed",
+      "players": 102,
+      "retest_n": 93,
+      "retest_rho": 0.912,
+      "max_abs_rho_stopwatch": 0.807,
+      "with_": "forty"
+    },
+    {
+      "group": "DB",
+      "drill": "FORTY_YARD_DASH",
+      "feature": "peak_accel",
+      "players": 102,
+      "retest_n": 93,
+      "retest_rho": 0.31,
+      "max_abs_rho_stopwatch": 0.185,
+      "with_": "ten_yd_split"
+    },
+    {
+      "group": "DB",
+      "drill": "FORTY_YARD_DASH",
+      "feature": "peak_decel",
+      "players": 102,
+      "retest_n": 93,
+      "retest_rho": 0.491,
+      "max_abs_rho_stopwatch": 0.069,
+      "with_": "forty"
+    },
+    {
+      "group": "DB",
+      "drill": "FORTY_YARD_DASH",
+      "feature": "duration_s",
+      "players": 102,
+      "retest_n": 93,
+      "retest_rho": 0.572,
+      "max_abs_rho_stopwatch": 0.421,
+      "with_": "forty"
+    },
+    {
+      "group": "DB",
+      "drill": "FORTY_YARD_DASH",
+      "feature": "path_yd",
+      "players": 102,
+      "retest_n": 93,
+      "retest_rho": 0.81,
+      "max_abs_rho_stopwatch": 0.764,
+      "with_": "forty"
+    },
+    {
+      "group": "DB",
+      "drill": "GAUNTLET_DRILL",
+      "feature": "peak_speed",
+      "players": 119,
+      "retest_n": 4,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.279,
+      "with_": "short_shuttle"
+    },
+    {
+      "group": "DB",
+      "drill": "GAUNTLET_DRILL",
+      "feature": "peak_accel",
+      "players": 119,
+      "retest_n": 4,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.19,
+      "with_": "forty"
+    },
+    {
+      "group": "DB",
+      "drill": "GAUNTLET_DRILL",
+      "feature": "peak_decel",
+      "players": 119,
+      "retest_n": 4,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.164,
+      "with_": "forty"
+    },
+    {
+      "group": "DB",
+      "drill": "GAUNTLET_DRILL",
+      "feature": "duration_s",
+      "players": 119,
+      "retest_n": 4,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.193,
+      "with_": "forty"
+    },
+    {
+      "group": "DB",
+      "drill": "GAUNTLET_DRILL",
+      "feature": "path_yd",
+      "players": 119,
+      "retest_n": 4,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.124,
+      "with_": "forty"
+    },
+    {
+      "group": "DB",
+      "drill": "LINE_DRILL",
+      "feature": "peak_speed",
+      "players": 85,
+      "retest_n": 82,
+      "retest_rho": 0.486,
+      "max_abs_rho_stopwatch": 0.171,
+      "with_": "ten_yd_split"
+    },
+    {
+      "group": "DB",
+      "drill": "LINE_DRILL",
+      "feature": "peak_accel",
+      "players": 85,
+      "retest_n": 82,
+      "retest_rho": 0.34,
+      "max_abs_rho_stopwatch": 0.08,
+      "with_": "forty"
+    },
+    {
+      "group": "DB",
+      "drill": "LINE_DRILL",
+      "feature": "peak_decel",
+      "players": 85,
+      "retest_n": 82,
+      "retest_rho": 0.104,
+      "max_abs_rho_stopwatch": 0.068,
+      "with_": "forty"
+    },
+    {
+      "group": "DB",
+      "drill": "LINE_DRILL",
+      "feature": "duration_s",
+      "players": 85,
+      "retest_n": 82,
+      "retest_rho": -0.23,
+      "max_abs_rho_stopwatch": 0.066,
+      "with_": "ten_yd_split"
+    },
+    {
+      "group": "DB",
+      "drill": "LINE_DRILL",
+      "feature": "path_yd",
+      "players": 85,
+      "retest_n": 82,
+      "retest_rho": 0.334,
+      "max_abs_rho_stopwatch": 0.227,
+      "with_": "ten_yd_split"
+    },
+    {
+      "group": "DB",
+      "drill": "TERYL_AUSTIN_DRILL_1",
+      "feature": "peak_speed",
+      "players": 101,
+      "retest_n": 2,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.079,
+      "with_": "forty"
+    },
+    {
+      "group": "DB",
+      "drill": "TERYL_AUSTIN_DRILL_1",
+      "feature": "peak_accel",
+      "players": 101,
+      "retest_n": 2,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.11,
+      "with_": "forty"
+    },
+    {
+      "group": "DB",
+      "drill": "TERYL_AUSTIN_DRILL_1",
+      "feature": "peak_decel",
+      "players": 101,
+      "retest_n": 2,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.052,
+      "with_": "forty"
+    },
+    {
+      "group": "DB",
+      "drill": "TERYL_AUSTIN_DRILL_1",
+      "feature": "duration_s",
+      "players": 101,
+      "retest_n": 2,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.25,
+      "with_": "ten_yd_split"
+    },
+    {
+      "group": "DB",
+      "drill": "TERYL_AUSTIN_DRILL_1",
+      "feature": "path_yd",
+      "players": 101,
+      "retest_n": 2,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.167,
+      "with_": "ten_yd_split"
+    },
+    {
+      "group": "DB",
+      "drill": "TERYL_AUSTIN_DRILL_2",
+      "feature": "peak_speed",
+      "players": 111,
+      "retest_n": 2,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.122,
+      "with_": "forty"
+    },
+    {
+      "group": "DB",
+      "drill": "TERYL_AUSTIN_DRILL_2",
+      "feature": "peak_accel",
+      "players": 111,
+      "retest_n": 2,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.291,
+      "with_": "ten_yd_split"
+    },
+    {
+      "group": "DB",
+      "drill": "TERYL_AUSTIN_DRILL_2",
+      "feature": "peak_decel",
+      "players": 111,
+      "retest_n": 2,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.248,
+      "with_": "forty"
+    },
+    {
+      "group": "DB",
+      "drill": "TERYL_AUSTIN_DRILL_2",
+      "feature": "duration_s",
+      "players": 111,
+      "retest_n": 2,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.087,
+      "with_": "short_shuttle"
+    },
+    {
+      "group": "DB",
+      "drill": "TERYL_AUSTIN_DRILL_2",
+      "feature": "path_yd",
+      "players": 111,
+      "retest_n": 2,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.226,
+      "with_": "forty"
+    },
+    {
+      "group": "DB",
+      "drill": "W_DRILL",
+      "feature": "peak_speed",
+      "players": 121,
+      "retest_n": 3,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.459,
+      "with_": "short_shuttle"
+    },
+    {
+      "group": "DB",
+      "drill": "W_DRILL",
+      "feature": "peak_accel",
+      "players": 121,
+      "retest_n": 3,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.178,
+      "with_": "ten_yd_split"
+    },
+    {
+      "group": "DB",
+      "drill": "W_DRILL",
+      "feature": "peak_decel",
+      "players": 121,
+      "retest_n": 3,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.068,
+      "with_": "short_shuttle"
+    },
+    {
+      "group": "DB",
+      "drill": "W_DRILL",
+      "feature": "duration_s",
+      "players": 121,
+      "retest_n": 3,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.209,
+      "with_": "forty"
+    },
+    {
+      "group": "DB",
+      "drill": "W_DRILL",
+      "feature": "path_yd",
+      "players": 121,
+      "retest_n": 3,
+      "retest_rho": null,
+      "max_abs_rho_stopwatch": 0.218,
+      "with_": "short_shuttle"
+    }
+  ]
+}

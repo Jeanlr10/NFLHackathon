@@ -1,0 +1,171 @@
+
+Skip to
+content
+Writeups
+Ghostbusters: Back off man, I'm a Data Scientist!
+
+Evaluating defender movement while the ball is in the air through hypothetical distributions of ghost defenders - By Lucca Ferraz
+
+NFL Big Data Bowl 2026 - Analytics
+
+Hackathon Writeup · Dec 15, 2025
+
+When the ball's in the air, who ya gonna call? GHOSTBUSTERS!
+Introduction
+
+Watching the camera slowly pan as the quarterback releases the ball and wondering whether the receiver or defender will be able to get to it in time is an adrenaline rush for any football fan. But once the ball is released, defenders have only one goal: to prevent the pass completion.
+
+Consider the following play:
+
+On 3rd and 5, Joe Burrow sees Tee Higgins matched up one-on-one with Grant Delpit in the slot and decides to take a shot downfield. Delpit plays the coverage perfectly, staying stride-for-stride with Higgins and deflecting the pass upon arrival. Any coach, fan, or player can watch this tape and tell you that Delpit made a great play. But can we quantify the added value of Delpit's movement while the ball was in the air?
+
+On any pass, we observe the actual result (completion, incompletion, or interception), but this is an inherently noisy outcome. A well-thrown ball and acrobatic catch by the receiver could yield a deep pass completion even with perfect defender positioning. On the flip side of the coin, a play where the defender gets beat and is not in position to make a play on the ball at the time of the catch could still result in an incompletion due to a poor throw by the quarterback or a drop by the receiver. One solution proposed in the NFL Ghosts paper by Yurko et al. involves constructing a distribution of "ghost" defenders, representing what other NFL players might have done in a given situation. Yurko's team focused their analysis on the coverage defender's ability to limit yards after catch. This project aims to extend the framework for evaluating coverage defenders in relation to ghost distributions with a focus on minimizing expected catch probability as opposed to YAC. We propose a novel framework to answer: regardless of the end outcome of a pass, how well did the defender position themselves to make a play on the ball?
+Methodology
+Ghost Defenders
+
+We borrow the ghost distribution modeling framework from Yurko et al., utilizing a Random Forest Conditional Density Estimation approach to construct our estimates for ghost defenders at the time of the catch. RFCDE is a flexible, non-parametric approach well-suited to high-dimensional tracking data. We derive numerous features from the raw tracking data for usage in our model. The model takes in the following features as inputs:
+
+    Play Context features
+        Defender position, play action, route, coverage type
+    Tracking data information at the time of throw
+        Defender/receiver location (X, Y), speed, acceleration, direction of movement, orientation
+        Defender-receiver separation (horizontal, vertical, total)
+        Quarterback-receiver distance (horizontal, vertical, total)
+        QB speed
+    Tracking data information at the time the ball is caught or ruled incomplete
+        Receiver location (X, Y)
+        Receiver distance from 1st down line to gain
+        Time between ball thrown and ball caught/incomplete
+
+Below we see the conditional density estimate for Grant Delpit's ghost defenders at the time the ball lands.
+
+But how do we evaluate Delpit's actual positioning in relation to the ghost defenders?
+Catch Probability Model
+
+To compare the effectiveness of actual defender positioning with that of ghost defenders, we establish a catch probability model using information gathered throughout the play up until the time of the catch or incompletion. We construct the following features for usage in our catch probability model:
+
+    Tracking data information at the time of throw
+        Defender/receiver speed, acceleration, direction of movement, orientation
+        Defender-receiver separation (horizontal, vertical, total)
+        Quarterback-receiver distance (horizontal, vertical, total)
+        QB speed
+    Tracking data information at the time the ball is caught or ruled incomplete
+        Receiver-ball distance (horizontal, vertical, total)
+        Defender-receiver separation (horizontal, vertical, total)
+        Defender-ball distance (horizontal, vertical, total)
+        Receiver distance from 1st down line to gain
+        Time between ball thrown and ball caught/incomplete
+
+We evaluate the performance of three different model types for this problem: Lasso regression, Random Forests, and XGBoost. We compare these approaches to a baseline logistic regression model with sole inputs being receiver-ball distance, defender-ball distance, and defender-receiver distance. We select the XGBoost model as our final model, as it yields the lowest Brier score on unseen test data (using leave-one-week-out cross-validation, seen below).
+
+Below we see the estimated catch probability at all potential ghost defender locations for the Delpit play previously mentioned:
+
+As expected, ghost locations closer to where the receiver and ball end up have lower catch probabilities.
+Assigning Player Credit at Time of Catch
+
+Using our catch probability model and ghost distributions, we can estimate the expected catch probability on any given play as:
+
+And the actual catch probability is:
+
+We then assign the credit on the play due to player positioning as the difference between these two values, or
+
+Where higher numbers are better for the offense (higher catch probability), and lower numbers are better for the defense (lower catch probability).
+
+We can also assign the credit on the play due to player performance at the catch point as the difference between the actual outcome on the play (=1 when pass complete, =0 when not) and the observed catch probability on the play, or
+
+.
+
+For the Grant Delpit play, we obtain an expected catch probability of ~ 59.5% across the ghost distribution, whereas Delpit's actual location gives a catch probability of 35%.
+Computing Player Skill Estimates
+
+Although our methods aim to reduce the amount of noise observed in such a finite sample of data, we recognize that assigning player credit is a challenging problem. How much of the differences we observe between actual catch probability and expected probability are due to the receiver, and how much is due to the defender? To explain how much of what we see is statistical noise versus actual skill differences between players, we utilize mixed-effects modeling:
+
+Where Oo represents the individual offensive player, and Dd the defender. Including random effects for both the offensive and defensive players allows us to account for matchup difficulty and shrink extreme estimates towards the mean. We fit two of these models: one for player positioning added value and one for player catch point added value.
+Results
+Intraclass Correlation Coefficients (ECTOPLASM)
+
+Utilizing mixed-effects models for this problem enables us to measure the sources of remaining variance in player-added value directly. In this framework, Intraclass Correlation Coefficients (ICCs) quantify the proportion of total variance in the response attributable to each random effect, such as individual defenders or receivers. However, because the majority of post-model variance is irreducible noise, we additionally introduce ECTOPLASM (Explained Component of Total Observed Play-level Latent Attributable Skill Mass), which measures variance share conditional on player-attributable signal only. ECTOPLASM is computed by rescaling ICCs to the subset of variance attributable to player random effects, isolating how much the receiver and defender control residual variance in relation to each other. We report both total ICCs and ECTOPLASM values for each model:
+Model 	Player Role 	Total ICC 	ECTOPLASM
+Player Positioning 	Defender 	0.016 	0.293
+	Receiver 	0.038 	0.707
+Catch Point 	Defender 	0.0004 	0.062
+	Receiver 	0.006 	0.938
+
+We see that a majority of the variance in both models is due to noise. However, the difference between the player positioning model, where over 5% of variance is attributable to persistent player effects, and the catch point model, where less than 1% of variance is attributable to individual players, is stark. Because our framework focuses on coverage defenders, we base our player evaluation metric on defender effects estimated from the positioning model. Pass coverage is inherently a cat-and-mouse game, in which defenders constantly react to receiver movement. While our ghost model conditions on receiver location at both throw time and ball arrival time, receivers differ systematically in how they navigate the space between those points, causing receiver effects to absorb more variance. Even so, the defender explains roughly 30% of the player-specific variance in this model. These results indicate persistent, meaningful differences in coverage quality across players while the ball is in the air.
+Player Positioning Model Estimates (SLIME Score)
+
+Using our mixed-effects model for player positioning in relation to ghost defenders, we create the metric SLIME (Shrinkage Latent Impact Model Estimate) for every targeted receiver and closest defender in the 2023 NFL season. SLIME is defined as the defender's random-effect estimate from the positioning model. We can interpret these SLIME scores as the expected gain (or loss) in offensive completion percentage while the ball is in the air on a play where the given defender is in coverage. Below are the results (Negative scores are better for the defense, while positive scores are better for the offense):
+
+The following table displays the top and bottom five defenders according to SLIME:
+
+We see some familiar faces in the top 5, as DaRon Bland and Jaylon Johnson were both named to the 2023 All-Pro Team. As expected, the top of the list is dominated by shutdown corners (whose job description is all about coverage when the ball is in the air), whereas the bottom is filled with run-stopping linebackers (who aren't often asked to cover in space). On a typical play with Derek Stingley Jr. as the nearest defender, we'd expect the completion probability to be around 4.2% lower than if a league-average defender was in coverage instead. In contrast, a play with Foye Oluokun as the nearest defender would typically have a completion probability around 3.5% higher than league-average.
+
+Despite SLIME being a process-driven metric that does not directly incorporate information about the play result (catch or no catch), we see a clear relationship between SLIME and completion percentage allowed. Observe the following plot:
+
+Teams with lower average SLIME scores (green) tend to breakup passes much more than those with higher average SLIME scores (red). This indicates that players who position themselves optimally while the ball is in the air also tend to limit catches more, even though defenders as a whole struggle to control catch point outcomes.
+Discussion
+
+Our framework shows that meaningful and persistent differences exist in how defenders position themselves while the ball is in the air, even in an especially noisy domain. By separating the process (defender positioning relative to a distribution of plausible ghost defenders) from the outcome (catch or no catch), we find that defender skill manifests far more strongly before the ball arrives than at the point of the catch itself. The sharp contrast between the positioning and catch point models, where player-attributable variance falls from over 5% to well under 1%, suggests that defenders can reliably control their position at the moment of arrival, but have far less influence over the outcome once the ball reaches its destination. Importantly, this signal is not just theoretical: SLIME scores derived from the positioning model align closely with observed completion percentages allowed, indicating that defenders who consistently "bust ghosts" by occupying high-impact locations also tend to limit catches in practice.
+
+Several limitations are worth noting. We evaluate only the closest defender at the time of the catch or incompletion, attributing all coverage impact to a single player and ignoring the potential influence of other defenders and the broader coverage structure. Additionally, our framework measures defender impact at a single end moment rather than continuously throughout the ball's flight. Despite these constraints, our framework offers a data- and process-driven approach to evaluating coverage defenders, prioritizing repeatable positioning skills over noisy outcomes and complementing traditional coverage metrics that focus solely on results.
+Prizes
+Finalist
+University Track
+Grand Prize
+Grand Prize
+Author
+Lucca Ferraz
+
+luccaferraz5
+Share
+Competition Prize Track
+University Track
+Grand Prize
+Project Links
+Project Github Repository
+
+https://github.com/lucca-ferraz/nflbigdatabowl2026
+
+github.com
+
+Contains all code used for the project
+Project Files
+
+    catch_prob_model.R
+    catch_prob_over_cde.R
+    cde_model.r
+    slime_viz.R
+    starter_code.r
+
+Download All
+License
+
+This Writeup has been released under the Attribution 4.0 International (CC BY 4.0) license.
+Citation
+
+Lucca Ferraz. Ghostbusters: Back off man, I'm a Data Scientist!. https://www.kaggle.com/competitions/nfl-big-data-bowl-2026-analytics/writeups/ghostbusters-back-off-man-im-a-data-scientist. 2025. Kaggle
+React
+2 Comments
+ 
+
+This comment will be made public once posted.
+Post Comment
+Developer Kushal
+
+Posted 5 months ago
+
+Interesting solution and good writeup 🙌
+Reply
+React
+Connor Dollard
+
+Posted 7 months ago
+
+This is awesome, thank you for this!! Few clarity questions:
+
+    Do the ghost defenders represent league-average behaviour, or is that specific to the player (i.e. Delpit's average positioning)?
+    SLIME accounts for both defensive positioning and playing the ball (to put it simply), is that correct?
+    Out of curiosity, would it be possible to adjust for coverage type? I know it is mentioned in the discussion, but would it be possible to split SLIME for man and zone for example?
+
+Reply
+React

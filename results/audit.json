@@ -1,0 +1,93 @@
+{
+  "combine_tracking": {
+    "rows": 463189,
+    "player_rows": 431094,
+    "ball_rows": 32095,
+    "traces": 6310,
+    "prospects": 510,
+    "frame_dt_ms": [
+      100
+    ],
+    "players_per_event_max": 1,
+    "player_speed_max": 11.85,
+    "player_dis_max": 1.44,
+    "ball_speed_max": 25.79,
+    "frames_per_trace": {
+      "0.0": 10.0,
+      "0.05": 41.0,
+      "0.5": 63.0,
+      "0.95": 113.0,
+      "1.0": 209.0
+    }
+  },
+  "game_tracking": [
+    {
+      "season": 2023,
+      "rows": 3665443,
+      "prospects": 156,
+      "games": 333,
+      "plays": 31690,
+      "max_speed": 12.67,
+      "frames_speed_gt_12_5": 4
+    },
+    {
+      "season": 2024,
+      "rows": 7827944,
+      "prospects": 318,
+      "games": 334,
+      "plays": 40331,
+      "max_speed": 13.87,
+      "frames_speed_gt_12_5": 3
+    },
+    {
+      "season": 2025,
+      "rows": 11160903,
+      "prospects": 448,
+      "games": 334,
+      "plays": 42544,
+      "max_speed": 16.88,
+      "frames_speed_gt_12_5": 80
+    }
+  ],
+  "linkable_by_position": [
+    {
+      "combine_position": "DL",
+      "n": 118,
+      "ge1_play": 98,
+      "ge100": 77,
+      "ge300": 49
+    },
+    {
+      "combine_position": "DB",
+      "n": 122,
+      "ge1_play": 96,
+      "ge100": 73,
+      "ge300": 63
+    },
+    {
+      "combine_position": "OL",
+      "n": 121,
+      "ge1_play": 91,
+      "ge100": 69,
+      "ge300": 63
+    },
+    {
+      "combine_position": "WR",
+      "n": 107,
+      "ge1_play": 83,
+      "ge100": 63,
+      "ge300": 39
+    },
+    {
+      "combine_position": "TE",
+      "n": 42,
+      "ge1_play": 33,
+      "ge100": 21,
+      "ge300": 10
+    }
+  ],
+  "forty_peak_speed_vs_stopwatch": {
+    "n": 418,
+    "spearman": -0.967
+  }
+}

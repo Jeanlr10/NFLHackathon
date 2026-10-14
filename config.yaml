@@ -1,0 +1,8 @@
+# Global settings. Every script reads from here.
+seed: 2027
+
+paths:
+  raw: data/raw
+  interim: data/interim
+  results: results
+  figures: figures

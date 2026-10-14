@@ -157,8 +157,15 @@ def main() -> None:
            "The 40 trace is nearly redundant with the stopwatch; any added signal must come from agility/skill drills.", ""]
 
     md += ["## Rules and data sharing", "",
-           "Not yet checked by code. The user must confirm from the competition Rules and Data pages: "
-           "derived-data sharing, external data (e.g. public draft records), and notebook format.", "",
+           "From `docs/kaggleNFLbigDataBowlRules.txt` (summary, not legal advice):", "",
+           "- Data license CC BY-NC 4.0; non-commercial use incl. academic research and education (§2.4a).",
+           "- Do not redistribute Competition Data to anyone not in the competition (§2.4b): raw and "
+           "per-player derived tables stay out of git; publish only aggregates.",
+           "- External data allowed if public and free/minimal cost (§2.6).",
+           "- During the competition (until Jan 6, 2027) code may not be shared privately; public sharing "
+           "must be on Kaggle forums/notebooks (§3.5d, §3.6a-b). Keep the GitHub repo private until after the deadline.",
+           "- Hackathon: one Submission per Team, max team size 5; open-source code must be OSI-licensed (§2.1-2.2, §3.6c).",
+           "- Writeups must use regular-season game tracking (Overview).", "",
            "## Position-group rule", "",
            "Recipe rule: choose the group with the largest number of linkable prospects. "
            "Ranking by prospects with ≥100 REG plays is in the totals table above. Awaiting user confirmation.", ""]

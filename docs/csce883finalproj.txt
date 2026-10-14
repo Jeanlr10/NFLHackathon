@@ -1,0 +1,64 @@
+
+Skip to main content
+
+    Fall 2026 Machine Learning (CSCE-883-001) • CSCE883-001-FALL-2026
+    Final Project Proposal Due Oct 18th
+
+Final Project Proposal Due Oct 18th
+
+https://sites.google.com/view/csce883/project.    See this for more details
+
+
+Team:   1-2 students form a team.
+
+
+
+Topics
+
+The final project is an opportunity to apply what you have learned in class to a problem of your interest. It contributes 30% to the final grade. 
+
+Suitable research topics for the final project:
+
+    AI competitions and challenge problems EvalAI hosts many interesting competitions with prizes suitable for students from all backgrounds, e.g., (i) Open Catalyst Challenge for Chemical Engineering students; (ii) Neural Latents Benchmark for Neuroscience students.
+    Hackthon of ML and AI: Kaggle, open graph benchmark
+    Apply a state-of-the-art deep learning or machine learning algorithm to a new problem (your own research project is recommended).
+    Improve an existing data mining/machine learning algorithm.
+    Performance evaluation of several existing ML algorithms.
+
+Project Proposal [2 pageS] 
+
+    What is the problem that you will be investigating? Why is it interesting?
+
+    What data will you use? Give examples of the dataset.
+
+    What data mining or machine learning method or algorithm are you proposing? If there are existing implementations, will you use them, and how? How do you plan to improve or modify such implementations? You don’t have to have an exact answer at this point, but you should have a general sense of how you will approach the problem you are working on.
+    How will you evaluate your results? Qualitatively, what kind of results do you expect (e.g., plots or figures)? Quantitatively, what kind of analysis will you use to evaluate and/or compare your results (e.g., what performance metrics or statistical tests)?
+
+Submission: Please submit your proposal as a PDF on the college dropbox. Only one person on your team should submit. Please have this person add the rest of your team to the author list. (Due in the week after Fall break). 
+
+
+Submission
+Text Editor
+
+
+Press Alt + F10 to access toolbar options
+Word count: 0
+
+Drag files here
+
+Maximum size: 2,560 MB
+
+or
+Details & Information
+Assessment due date
+10/18/26, 11:59 PM (EDT)
+
+    You cannot submit work after due date
+    You cannot make a new submission attempt after due date
+
+Attempts
+1 attempt left
+Grading
+Maximum points10 points
+
+Download Alternative Formats

@@ -19,3 +19,13 @@ No outcome model had been fit. Changes to PREREG "Models" and "Metrics":
 - The 1D-CNN encoder is no longer gated on the hand-built features showing a gain. It is pre-registered as a
   self-supervised encoder trained on all positions' traces (excluding test-set DL prospects) and reported
   regardless. Reason: a gate that depends on results is a forking path; the encoder can use unlabeled traces.
+
+## 2026-10-14: Cut definition and n_cuts (Phase 3, before any model was fit)
+
+- The first implementation required a speed dip at each cut, which PREREG did not say. QA plots showed it missed
+  sharp turns made at speed (body-control drill: 20 cut-drill traces with no cut). Changed to match PREREG's
+  definition: local maximum (> 45°) of the change in travel direction between the 0.5 s before and after, with a
+  0.25 yd minimum displacement in each half-window. Traces without cuts in cut drills: 20 -> 12.
+- `n_cuts` removed from the features. In fixed-layout drills it measures the drill and the threshold more than
+  the athlete (sensitivity Spearman near 0 when the window is halved; `results/features_sensitivity.csv`).
+  Decided from the Combine data only; no outcome was looked at.

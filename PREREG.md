@@ -55,14 +55,16 @@ baseline (missing for 57 and 56 of 88). Missing values: training-set median plus
 
 1. **Start** (forty, wave drill, pass-rush drill): peak acceleration in the first 1.0 s after movement onset
    (first frame with s > 0.3 yd/s); time from onset to 2 yd and to 5 yd of displacement.
-2. **Change of direction** (wave, four-bag, run-the-hoop, body control, run-and-club): a *cut* is a heading change
-   > 45° within 0.5 s. Per cut: entry speed (max s in the 0.5 s before), minimum speed, exit acceleration
-   (max ds/dt in the 0.5 s after). Per trace: peak deceleration (most negative ds/dt), mean speed retained
-   through cuts (min/entry), number of cuts.
+2. **Change of direction** (wave, four-bag, run-the-hoop, body control, run-and-club): a *cut* is a local maximum,
+   above 45°, of the angle between the player's displacement over the previous 0.5 s and over the next 0.5 s
+   (each displacement ≥ 0.25 yd, so standing jitter is ignored). Per cut: entry speed (max s in the 0.5 s before),
+   speed kept (min s within ±0.5 s / entry speed), exit acceleration (max ds/dt in the 0.5 s after).
+   Per trace: peak deceleration (most negative ds/dt), and the three cut measures averaged over cuts.
+   The number of cuts is a QA count, not a feature.
 3. **Efficiency** (all listed drills): path efficiency = straight-line start-to-end distance / path length;
    peak speed; total duration.
 
-Thresholds (0.3 yd/s, 45°, 0.5 s) get a sensitivity check (±50%) in Phase 3, reported, not used to pick values.
+Thresholds (0.3 yd/s, 45°, 0.5 s, 0.25 yd) get a sensitivity check (±50%) in Phase 3, reported, not used to pick values.
 Missing drills: training median plus a per-drill missing indicator. Features that can't be computed are counted.
 
 ## Models (`src/models.py`)

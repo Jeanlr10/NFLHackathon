@@ -7,3 +7,4 @@ docs/**/*.pdf
 reports/**/*.aux
 reports/**/*.log
 reports/**/*.out
+figures/qa/

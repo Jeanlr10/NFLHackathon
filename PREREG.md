@@ -8,7 +8,7 @@ Numbers below come from `results/audit.md`, `results/group_trial.md`, and `resul
 For defensive linemen, do physics features from 10 Hz Combine drill tracking predict regular-season first-step
 quickness beyond draft position, body size, and standard drill times? Can a conformal model say when it does not know?
 
-**H1 (primary):** the full model (baseline + tracking features) has higher held-out R² than the baseline. A gain
+**H1 (primary):** baseline + the three tracking-family composites (`B+C`) has higher held-out R² than the baseline (`B`). A gain
 near zero is a valid result and will be reported as such.
 
 ## Population and linkage
@@ -67,19 +67,31 @@ Missing drills: training median plus a per-drill missing indicator. Features tha
 
 ## Models (`src/models.py`)
 
-- Baseline features → elastic net (standardized; α and l1 ratio by CV in train) and LightGBM
-  (num_leaves ≤ 7, min_data_in_leaf ≥ 8, learning rate 0.05, trees by CV up to 300).
-- Full = baseline + tracking, same two learners and same tuning grids.
-- Primary comparison: **elastic net full vs elastic net baseline**. LightGBM is secondary.
-- Optional 1D-CNN autoencoder embeddings only if the tracking families show a CV gain; logged in `DECISIONS.md`.
+All learners are fit inside train; every transform (imputation, scaling, PCA, encoder) is fit on the training fold only.
+
+- **Linear (primary learner):** elastic net on standardized features; α and l1_ratio ∈ {0.01, 0.1, 0.5, 0.9}
+  by CV in train (0.01 ≈ ridge).
+- **Feature sets** (each with the linear learner):
+  - `B` baseline only.
+  - `B+F` baseline + all tracking features.
+  - **`B+C` baseline + 3 family composites (primary):** the first principal component of each family's
+    standardized features, fit on training players; sign set so higher = faster/sharper.
+  - `B+E` baseline + learned trace embeddings (below).
+- **Primary comparison: `B+C` vs `B`.** `B+F` and `B+E` are secondary and reported regardless of result.
+- **LightGBM** (num_leaves ≤ 7, min_data_in_leaf ≥ 8, learning rate 0.05, trees by CV up to 300) on `B` and `B+F`:
+  robustness check for nonlinearity only.
+- **Self-supervised trace encoder (`B+E`):** a small 1D-CNN autoencoder trained on Combine traces (x, y, s, a, dir
+  as sin/cos; resampled to a fixed length; translated and rotated to a common start and heading) from **all
+  positions except test-set DL prospects**, with no outcomes. Player embedding = mean over that player's DL drill
+  traces, reduced to 8 dimensions by PCA fit on training players. Not gated on other results.
 
 ## Metrics and tests
 
-- **Primary:** held-out test ΔR² (full − baseline, elastic net, primary outcome), 95% bootstrap CI resampling
+- **Primary:** held-out test ΔR² (`B+C` − `B`, elastic net, primary outcome), 95% bootstrap CI resampling
   test prospects (10,000 draws).
 - **Secondary:** out-of-fold ΔR² and Spearman across the CV repeats in train; LightGBM; the secondary outcome.
-- **Family tests:** for each of the 3 tracking families, permutation test of its CV gain (permute the family's
-  rows jointly, 1,000 permutations). Holm correction across the 3 families, primary outcome only.
+- **Family tests:** for each of the 3 family composites in `B+C`, permutation test of its CV gain (permute that
+  composite across players, 1,000 permutations). Holm correction across the 3 families, primary outcome only.
 - **Uncertainty (`src/conformal.py`):** CV+ (jackknife+-style using CV folds) and split-conformal intervals at 80%
   and 90%. Abstention: abstain when interval width exceeds a threshold chosen on train CV to keep 70% of prospects.
   Report coverage, mean width, and error on kept vs abstained prospects. Coverage below target is reported, not hidden.

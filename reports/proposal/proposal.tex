@@ -72,24 +72,29 @@ Alignment adjustment subtracts the mean for the player's lined-up position on ea
 
 \section{Method}
 \begin{enumerate}
-\item \textbf{Outcome.} A player-level first-step score from regular-season plays (get-off time or alignment-adjusted
-first-second acceleration, fixed in a written pre-registration before any model is fit), with a minimum snap count and
-empirical-Bayes shrinkage toward the mean so low-snap players are not noise.
-\item \textbf{Features.} Interpretable physics features per drill trace: peak acceleration and deceleration, time to 2 and 5 yards
-from a stance, speed into and out of each change of direction, braking distance, and path efficiency against the drill's ideal path.
-Each feature is a short written rule, checked on plotted traces, with a sensitivity check on any threshold.
-\item \textbf{Models.} Baseline = draft pick + stopwatch times + size. Full = baseline + tracking features.
-Elastic net first, then LightGBM with small trees (scikit-learn and LightGBM implementations), tuned only on training years
-with forward-chaining validation (train 2023 $\rightarrow$ validate 2024; the 2025 class is held out and used once).
-Optional, only if the hand-built features show signal: a small 1D-CNN autoencoder to learn trace embeddings.
-\item \textbf{Uncertainty.} Split conformal and jackknife+ prediction intervals (own implementation, checked against MAPIE),
-plus an \emph{abstention} rule: decline to predict when the interval is wider than a threshold set on validation data.
-My modification is to evaluate conformal coverage under a draft-year (time) shift, where exchangeability may fail, and to report it honestly.
+\item \textbf{Outcome.} Primary: each player's peak acceleration in the first second after the snap, adjusted for
+alignment (lined-up position), averaged over regular-season plays, and shrunk toward the mean with empirical Bayes;
+get-off time is secondary. Players need $\geq$50 valid plays (88 eligible). All adjustments are fit on training players only,
+and the full plan is pre-registered before any model is fit.
+\item \textbf{Features.} Interpretable physics features per drill trace in three families: \emph{start} (acceleration out of a stance,
+time to 2 and 5 yards), \emph{change of direction} (entry speed, braking, exit acceleration at each $>$45$^\circ$ cut), and
+\emph{efficiency} (straight-line distance over path length, peak speed, duration). Each is a short written rule, checked on
+plotted traces, with a $\pm$50\% sensitivity check on every threshold.
+\item \textbf{Models.} Stratified 80/20 split (70 train, 18 sealed test) with 10$\times$ repeated 5-fold CV inside train.
+Primary comparison: elastic net (grid down to near-ridge) on the baseline (draft pick, size, stopwatch times) vs.\ baseline plus one
+PCA \emph{composite} per family; three composites keep variance low at $n=70$ and read as scouting scores.
+Secondary: all raw tracking features; LightGBM with tiny trees as a nonlinearity check.
+\item \textbf{Self-supervised trace encoder.} A small 1D-CNN autoencoder trained on unlabeled Combine traces from \emph{all} positions
+(excluding test-set players), whose embeddings feed the same linear model. This tests whether learned representations beat
+hand-built physics features, using far more data than the 70 labels allow.
+\item \textbf{Uncertainty.} CV+ (jackknife+ with CV folds) and split-conformal prediction intervals (own implementation, checked
+against MAPIE), plus an \emph{abstention} rule: decline to predict when the interval is wider than a threshold set in training CV.
+I will check whether nominal coverage holds at this very small sample size and report it either way.
 \end{enumerate}
 
 \section{Evaluation}
-\textbf{Quantitative}: out-of-sample $R^2$ and Spearman correlation for baseline vs.\ full model; the gain with a 95\% bootstrap
-interval (resampling prospects); a permutation test per feature family with Holm correction; conformal coverage at 80\% and 90\%
+\textbf{Quantitative}: out-of-sample $R^2$ and Spearman correlation for the baseline vs.\ composite, all-feature, and encoder models; the gain with a 95\% bootstrap
+interval (resampling prospects); a permutation test per family composite with Holm correction; conformal coverage at 80\% and 90\%
 and mean interval width; error on kept vs.\ abstained prospects; AUC and Brier score for a ``bottom-third'' bust label.
 \textbf{Qualitative / figures}: (1) prediction error vs.\ abstention rate, (2) gain over baseline per feature family with intervals,
 (3) average drill trace for high vs.\ low first-step groups, (4) partial dependence for the top movement feature.

@@ -1,0 +1,52 @@
+{
+  "group": "DL",
+  "prospects": 118,
+  "link_status": {
+    "linked": 98,
+    "no_reg_plays": 20
+  },
+  "unmatched": [
+    {
+      "draft_year": 2023,
+      "undrafted": true,
+      "len": 5
+    },
+    {
+      "draft_year": 2024,
+      "undrafted": false,
+      "len": 3
+    },
+    {
+      "draft_year": 2024,
+      "undrafted": true,
+      "len": 5
+    },
+    {
+      "draft_year": 2025,
+      "undrafted": false,
+      "len": 5
+    },
+    {
+      "draft_year": 2025,
+      "undrafted": true,
+      "len": 2
+    }
+  ],
+  "min_plays": 50,
+  "eligible": 88,
+  "eligible_by_year": {
+    "2023": 31,
+    "2024": 25,
+    "2025": 32
+  },
+  "train": 70,
+  "test": 18,
+  "train_hash": "fe102f724cb802c7",
+  "test_hash": "eadebe5ceaee6b98",
+  "test_by_year": {
+    "2023": 6,
+    "2024": 5,
+    "2025": 7
+  },
+  "secondary_outcome_available": 88
+}

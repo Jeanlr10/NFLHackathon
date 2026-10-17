@@ -267,3 +267,33 @@ attempts per position, and before computing any feature correlation. Code `src/e
 Four entries above, `PREREG_DB.md`, and `reports/phase8report.md` were dated 2026-10-18 in error. The 18th is the
 course proposal due date. Git shows that all of this work was committed on 2026-10-17, so the dates were changed to
 match. No text other than the dates changed.
+
+## 2026-10-17: Exploratory Study 3c "Are the four leads athlete or setup?" (pre-specified before running)
+
+Owner's choice after Study 3b. **Exploratory and descriptive**: no outcome is used. It checks the four
+reliable-and-new features from 3b: DB backpedal-45 duration, path efficiency, and peak deceleration; TE gauntlet
+duration. Written after looking only at the data structure: no break-direction field exists, session IDs hold
+about one player each, and 2023 uses a different ID format. Code `src/explore_leads.py`; output
+`results/explore/leads.json`. Same population as 3b (33 sealed test prospects excluded); same feature code.
+
+- **C1, setup by day.** Day = calendar date of the trace's first frame.
+  - Report η²: the share of each feature's variance explained by day, then by draft year.
+  - Retest after subtracting each day's mean from that day's attempts (first two attempts, as 3b).
+- **C2, what makes up duration (duration leads only).** Split each trace into three parts:
+  - pre-onset: frames before the first frame with s > 0.3 yd/s (onset, the Study 1 rule);
+  - active: from onset to the last frame with s > 0.3 yd/s;
+  - post-stop: the frames after that.
+  Report the retest of each part and its share of the mean duration.
+- **C3, break direction (backpedal-45 only, descriptive).**
+  - Direction per attempt = sign of the cross product of the first-1 s movement vector after onset with the net
+    displacement from onset to the end.
+  - Report the share of pairs with opposite directions and the retest within same-direction and opposite-direction
+    pairs, where each has at least 15 pairs.
+- **C4, overlap from all measures at once.** CV R² (elastic net, Study 1 grids, 10 × 5 repeated KFold, median
+  imputation plus missing indicators) of the feature's player value from all nine 3b measures together.
+- **Verdict, fixed now.** A lead is *athlete-driven and new* if all of these hold:
+  - the day-demeaned retest is ≥ 0.70;
+  - for duration leads, the active-part retest is ≥ 0.70;
+  - the C4 R² is < 0.25.
+  Otherwise it is *not confirmed*, naming the check that failed. C3 is descriptive only. A different direction
+  between attempts would lower the retest, not inflate it.

@@ -164,3 +164,18 @@ Allowed by PREREG_DB Section 6 (a drill leaves a family when its traces show the
   spread over about 1 s, and the drills' key event is a hip turn (body orientation), which the path does not
   show. Their cut features would be mostly imputed. Box, W, and both Teryl Austin drills show clean cuts.
 - **Not changed:** feature code, thresholds, other drills, and the other families.
+
+## 2026-10-18: Study 2 (DB) implementation details (set before the DB test run)
+
+- **One pipeline, two studies.** `src/study.py` picks the study from the `STUDY` environment variable (default
+  `dl`). Study 1 keeps its file locations. After the refactor, one CV repeat of Study 1 reproduced the saved
+  out-of-fold predictions and CV+ bounds to within 3e-15.
+- **Encoder.** Retrained with the Study 1 settings, without the 33 test prospects of both studies (18 DL + 15 DB).
+  Study 1 keeps its original embeddings.
+- **Phases 4 and 5** run unchanged for the three DB outcomes, each with its own play minimum (50, 50, 1).
+- **Test run (`STUDY=db python -m src.evaluate`).** As Study 1, plus PREREG_DB Section 8:
+  - one-sided bootstrap p per outcome, Holm across the 3 outcomes, and verdict "positive" only if Holm p < 0.05
+    with a positive mean CV gain;
+  - family permutation tests for all 3 outcomes, Holm across the 9;
+  - primary abstention keeps the 70% of test prospects with the narrowest CV+ 80% widths. Also reported: the
+    train-CV threshold, and normalized split conformal under both thresholds.

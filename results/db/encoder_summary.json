@@ -1,0 +1,75 @@
+{
+  "traces_total": 6307,
+  "traces_encoder_training": 5932,
+  "traces_excluded_test": 375,
+  "excluded_test_prospects": 33,
+  "positions": {
+    "DB": 107,
+    "DL": 100,
+    "OL": 121,
+    "TE": 42,
+    "WR": 107
+  },
+  "length": 64,
+  "embedding": 16,
+  "epochs": 80,
+  "batch": 64,
+  "lr": 0.001,
+  "seed": 2027,
+  "fit_traces": 5339,
+  "monitor_traces": 593,
+  "final": {
+    "epoch": 80,
+    "train_mse": 0.01522,
+    "monitor_mse": 0.0161
+  },
+  "best_monitor": {
+    "epoch": 78,
+    "train_mse": 0.0153,
+    "monitor_mse": 0.01588
+  },
+  "history_every_10": [
+    {
+      "epoch": 10,
+      "train_mse": 0.03653,
+      "monitor_mse": 0.03303
+    },
+    {
+      "epoch": 20,
+      "train_mse": 0.0257,
+      "monitor_mse": 0.02387
+    },
+    {
+      "epoch": 30,
+      "train_mse": 0.02189,
+      "monitor_mse": 0.02071
+    },
+    {
+      "epoch": 40,
+      "train_mse": 0.01983,
+      "monitor_mse": 0.01916
+    },
+    {
+      "epoch": 50,
+      "train_mse": 0.01798,
+      "monitor_mse": 0.01778
+    },
+    {
+      "epoch": 60,
+      "train_mse": 0.01699,
+      "monitor_mse": 0.01714
+    },
+    {
+      "epoch": 70,
+      "train_mse": 0.01589,
+      "monitor_mse": 0.01649
+    },
+    {
+      "epoch": 80,
+      "train_mse": 0.01522,
+      "monitor_mse": 0.0161
+    }
+  ],
+  "prospects_with_embedding": 72,
+  "runtime_s": 25.3
+}

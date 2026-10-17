@@ -1,0 +1,362 @@
+{
+  "note": "Pre-registered secondary abstention rule (PREREG_DB Section 8). Validation inside the 57 training prospects. Test set not used.",
+  "covariates": [
+    "log_n_plays",
+    "year_2024",
+    "year_2025",
+    "undrafted",
+    "log_pick",
+    "n_missing_drills"
+  ],
+  "levels": [
+    0.8,
+    0.9
+  ],
+  "keep": 0.7,
+  "abstention_level": 0.8,
+  "results": {
+    "break_accel": {
+      "enet": {
+        "B": {
+          "nsp_0.8": {
+            "coverage_mean": 0.8123,
+            "coverage_sd": 0.0517,
+            "target": 0.8,
+            "width_mean": 0.6379,
+            "width_sd_across_players": 0.393,
+            "infinite": 0
+          },
+          "nsp_0.9": {
+            "coverage_mean": 0.9333,
+            "coverage_sd": 0.0181,
+            "target": 0.9,
+            "width_mean": 1.1707,
+            "width_sd_across_players": 0.8308,
+            "infinite": 0
+          },
+          "abstention": {
+            "interval": "nsp_0.8",
+            "width_threshold": 0.7216,
+            "kept_share": 0.7,
+            "mae_kept": 0.1506,
+            "mae_abstained": 0.1452,
+            "coverage_kept": 0.734,
+            "coverage_abstained": 0.994,
+            "spearman_width_vs_error": -0.03,
+            "spearman_per_repeat": [
+              -0.0268,
+              0.0813
+            ],
+            "mae_gap_abstained_minus_kept_per_repeat": [
+              0.0029,
+              0.0249
+            ]
+          }
+        },
+        "B+C": {
+          "nsp_0.8": {
+            "coverage_mean": 0.8175,
+            "coverage_sd": 0.0491,
+            "target": 0.8,
+            "width_mean": 0.6503,
+            "width_sd_across_players": 0.4282,
+            "infinite": 0
+          },
+          "nsp_0.9": {
+            "coverage_mean": 0.9421,
+            "coverage_sd": 0.022,
+            "target": 0.9,
+            "width_mean": 1.2941,
+            "width_sd_across_players": 0.9742,
+            "infinite": 0
+          },
+          "abstention": {
+            "interval": "nsp_0.8",
+            "width_threshold": 0.6938,
+            "kept_share": 0.7,
+            "mae_kept": 0.1509,
+            "mae_abstained": 0.1483,
+            "coverage_kept": 0.744,
+            "coverage_abstained": 0.988,
+            "spearman_width_vs_error": -0.012,
+            "spearman_per_repeat": [
+              -0.0092,
+              0.0894
+            ],
+            "mae_gap_abstained_minus_kept_per_repeat": [
+              -0.0019,
+              0.03
+            ]
+          }
+        }
+      },
+      "lgbm": {
+        "B+F": {
+          "nsp_0.8": {
+            "coverage_mean": 0.8228,
+            "coverage_sd": 0.0374,
+            "target": 0.8,
+            "width_mean": 0.6712,
+            "width_sd_across_players": 0.4385,
+            "infinite": 0
+          },
+          "nsp_0.9": {
+            "coverage_mean": 0.9333,
+            "coverage_sd": 0.0339,
+            "target": 0.9,
+            "width_mean": 1.2132,
+            "width_sd_across_players": 1.0275,
+            "infinite": 0
+          },
+          "abstention": {
+            "interval": "nsp_0.8",
+            "width_threshold": 0.7143,
+            "kept_share": 0.7,
+            "mae_kept": 0.1457,
+            "mae_abstained": 0.1519,
+            "coverage_kept": 0.759,
+            "coverage_abstained": 0.971,
+            "spearman_width_vs_error": -0.026,
+            "spearman_per_repeat": [
+              -0.0185,
+              0.1011
+            ],
+            "mae_gap_abstained_minus_kept_per_repeat": [
+              -0.0038,
+              0.0333
+            ]
+          }
+        }
+      }
+    },
+    "break_speed": {
+      "enet": {
+        "B": {
+          "nsp_0.8": {
+            "coverage_mean": 0.7667,
+            "coverage_sd": 0.0625,
+            "target": 0.8,
+            "width_mean": 0.6867,
+            "width_sd_across_players": 0.4766,
+            "infinite": 0
+          },
+          "nsp_0.9": {
+            "coverage_mean": 0.9193,
+            "coverage_sd": 0.0415,
+            "target": 0.9,
+            "width_mean": 1.3841,
+            "width_sd_across_players": 1.563,
+            "infinite": 0
+          },
+          "abstention": {
+            "interval": "nsp_0.8",
+            "width_threshold": 0.7574,
+            "kept_share": 0.7,
+            "mae_kept": 0.1578,
+            "mae_abstained": 0.1254,
+            "coverage_kept": 0.669,
+            "coverage_abstained": 0.994,
+            "spearman_width_vs_error": -0.141,
+            "spearman_per_repeat": [
+              -0.1392,
+              0.091
+            ],
+            "mae_gap_abstained_minus_kept_per_repeat": [
+              -0.0314,
+              0.012
+            ]
+          }
+        },
+        "B+C": {
+          "nsp_0.8": {
+            "coverage_mean": 0.7877,
+            "coverage_sd": 0.0616,
+            "target": 0.8,
+            "width_mean": 0.7065,
+            "width_sd_across_players": 0.4811,
+            "infinite": 0
+          },
+          "nsp_0.9": {
+            "coverage_mean": 0.9404,
+            "coverage_sd": 0.0415,
+            "target": 0.9,
+            "width_mean": 1.5034,
+            "width_sd_across_players": 1.7009,
+            "infinite": 0
+          },
+          "abstention": {
+            "interval": "nsp_0.8",
+            "width_threshold": 0.7824,
+            "kept_share": 0.7,
+            "mae_kept": 0.1598,
+            "mae_abstained": 0.1205,
+            "coverage_kept": 0.699,
+            "coverage_abstained": 0.994,
+            "spearman_width_vs_error": -0.147,
+            "spearman_per_repeat": [
+              -0.1539,
+              0.0879
+            ],
+            "mae_gap_abstained_minus_kept_per_repeat": [
+              -0.0388,
+              0.0095
+            ]
+          }
+        }
+      },
+      "lgbm": {
+        "B+F": {
+          "nsp_0.8": {
+            "coverage_mean": 0.7947,
+            "coverage_sd": 0.0549,
+            "target": 0.8,
+            "width_mean": 0.6998,
+            "width_sd_across_players": 0.5554,
+            "infinite": 0
+          },
+          "nsp_0.9": {
+            "coverage_mean": 0.9281,
+            "coverage_sd": 0.0374,
+            "target": 0.9,
+            "width_mean": 1.4462,
+            "width_sd_across_players": 2.8185,
+            "infinite": 0
+          },
+          "abstention": {
+            "interval": "nsp_0.8",
+            "width_threshold": 0.7532,
+            "kept_share": 0.7,
+            "mae_kept": 0.1563,
+            "mae_abstained": 0.129,
+            "coverage_kept": 0.709,
+            "coverage_abstained": 0.994,
+            "spearman_width_vs_error": -0.146,
+            "spearman_per_repeat": [
+              -0.1477,
+              0.0975
+            ],
+            "mae_gap_abstained_minus_kept_per_repeat": [
+              -0.034,
+              0.0168
+            ]
+          }
+        }
+      }
+    },
+    "tackle_any": {
+      "enet": {
+        "B": {
+          "nsp_0.8": {
+            "coverage_mean": 0.7877,
+            "coverage_sd": 0.0456,
+            "target": 0.8,
+            "width_mean": 0.0556,
+            "width_sd_across_players": 0.0485,
+            "infinite": 0
+          },
+          "nsp_0.9": {
+            "coverage_mean": 0.9246,
+            "coverage_sd": 0.0262,
+            "target": 0.9,
+            "width_mean": 0.0995,
+            "width_sd_across_players": 0.0889,
+            "infinite": 0
+          },
+          "abstention": {
+            "interval": "nsp_0.8",
+            "width_threshold": 0.0576,
+            "kept_share": 0.7,
+            "mae_kept": 0.0122,
+            "mae_abstained": 0.0125,
+            "coverage_kept": 0.699,
+            "coverage_abstained": 0.994,
+            "spearman_width_vs_error": 0.023,
+            "spearman_per_repeat": [
+              0.0234,
+              0.0585
+            ],
+            "mae_gap_abstained_minus_kept_per_repeat": [
+              0.0005,
+              0.0019
+            ]
+          }
+        },
+        "B+C": {
+          "nsp_0.8": {
+            "coverage_mean": 0.793,
+            "coverage_sd": 0.0481,
+            "target": 0.8,
+            "width_mean": 0.0571,
+            "width_sd_across_players": 0.0496,
+            "infinite": 0
+          },
+          "nsp_0.9": {
+            "coverage_mean": 0.9211,
+            "coverage_sd": 0.0265,
+            "target": 0.9,
+            "width_mean": 0.1006,
+            "width_sd_across_players": 0.0912,
+            "infinite": 0
+          },
+          "abstention": {
+            "interval": "nsp_0.8",
+            "width_threshold": 0.0605,
+            "kept_share": 0.7,
+            "mae_kept": 0.0124,
+            "mae_abstained": 0.0124,
+            "coverage_kept": 0.704,
+            "coverage_abstained": 1.0,
+            "spearman_width_vs_error": 0.005,
+            "spearman_per_repeat": [
+              0.01,
+              0.0684
+            ],
+            "mae_gap_abstained_minus_kept_per_repeat": [
+              0.0003,
+              0.0015
+            ]
+          }
+        }
+      },
+      "lgbm": {
+        "B+F": {
+          "nsp_0.8": {
+            "coverage_mean": 0.7965,
+            "coverage_sd": 0.0322,
+            "target": 0.8,
+            "width_mean": 0.0569,
+            "width_sd_across_players": 0.0547,
+            "infinite": 0
+          },
+          "nsp_0.9": {
+            "coverage_mean": 0.9246,
+            "coverage_sd": 0.031,
+            "target": 0.9,
+            "width_mean": 0.1058,
+            "width_sd_across_players": 0.0936,
+            "infinite": 0
+          },
+          "abstention": {
+            "interval": "nsp_0.8",
+            "width_threshold": 0.0616,
+            "kept_share": 0.7,
+            "mae_kept": 0.0122,
+            "mae_abstained": 0.0129,
+            "coverage_kept": 0.709,
+            "coverage_abstained": 1.0,
+            "spearman_width_vs_error": 0.016,
+            "spearman_per_repeat": [
+              0.0181,
+              0.0752
+            ],
+            "mae_gap_abstained_minus_kept_per_repeat": [
+              0.0008,
+              0.0016
+            ]
+          }
+        }
+      }
+    }
+  },
+  "runtime_s": 249.9
+}

@@ -25,18 +25,18 @@ from sklearn.metrics import roc_auc_score
 from src import conformal, io
 from src.features import family_of
 from src.models import EMB_PATH, ENCODER_MODELS, MODELS, design, fold_scores, oos_r2
-from src.prepare import PLAYS_CACHE, PRIMARY, SECONDARY
+from src.study import STUDY
 from src.split import cv_folds, id_hash
 
 N_BOOT = 10_000
 N_PERM = 1_000
-ROWS_PATH = io.ROOT / "data" / "interim" / "final_test_rows.parquet"
-TEST_HASH = "eadebe5ceaee6b98"
+ROWS_PATH = STUDY.interim / "final_test_rows.parquet"
+TEST_HASH = STUDY.test_hash
 
 
 def load():
-    p = pl.read_parquet(io.ROOT / "data" / "interim" / "prospects.parquet")
-    feats = pl.read_parquet(io.ROOT / "data" / "interim" / "features.parquet")
+    p = pl.read_parquet(STUDY.prospects)
+    feats = pl.read_parquet(STUDY.features)
     X = design(p, feats)
     cols = {"trk": [c for c in feats.columns if c != "nfl_id"], "miss": [c for c in X.columns if c.startswith("miss__")]}
     if EMB_PATH.exists():
@@ -65,6 +65,7 @@ def boot_r2(y, preds: dict, train_mean: float, seed: int, n: int = N_BOOT) -> di
             d = rk - base
             out[k] |= dict(gain_r2=round(out[k]["r2"] - oos_r2(y, preds["B"], np.full(len(y), train_mean)), 4),
                            gain_ci=[round(float(v), 4) for v in np.percentile(d, [2.5, 97.5])],
+                           p_one_sided=round(float((1 + np.sum(d <= 0)) / (1 + n)), 5),
                            boot_share_gain_gt0=round(float(np.mean(d > 0)), 4))
     return out
 
@@ -103,15 +104,15 @@ def _cv_r2(est, Xpd, folds, ys, perm_cols=None, perm=None) -> float:
     return float(np.mean([1 - a / b for a, b in by_rep.values()]))
 
 
-def family_permutation(p, X, cols, plays, seed: int) -> dict:
+def family_permutation(p, X, cols, plays, seed: int, outcome: str) -> dict:
     train = p.filter(pl.col("split") == "train")
     ids = train["nfl_id"].to_list()
     Xpd = X.filter(pl.col("nfl_id").is_in(ids)).to_pandas().set_index("nfl_id").loc[ids]
-    ytr = np.array(train[PRIMARY].to_list())
+    ytr = np.array(train[outcome].to_list())
     gs = MODELS[("enet", "B+C")]("B+C", cols, seed).fit(Xpd, ytr)          # hyperparameters fixed from full train
     est = clone(gs.best_estimator_)
     folds = list(cv_folds(train, seed))
-    ys = [fold_scores(plays, tr, ids)[PRIMARY] for _, _, tr, _ in folds]
+    ys = [fold_scores(plays, tr, ids)[outcome] for _, _, tr, _ in folds]
     obs = _cv_r2(est, Xpd, folds, ys)
     rng = np.random.default_rng(seed)
     out, pvals = {}, {}
@@ -121,11 +122,12 @@ def family_permutation(p, X, cols, plays, seed: int) -> dict:
         null = Parallel(n_jobs=-1)(delayed(_cv_r2)(est, Xpd, folds, ys, fcols, pm) for pm in perms)
         null = np.array(null)
         pvals[fam] = float((1 + np.sum(null >= obs)) / (1 + N_PERM))
-        out[fam] = dict(cv_r2_observed=round(obs, 4), null_mean=round(float(null.mean()), 4),
+        out[fam] = dict(cv_r2_observed=round(obs, 4), null_mean=round(float(null.mean()), 4), p_raw=pvals[fam],
                         null_p95=round(float(np.percentile(null, 95)), 4),
                         gain_vs_null_mean=round(obs - float(null.mean()), 4), p=round(pvals[fam], 4))
-    for fam, a in holm(pvals).items():
-        out[fam]["p_holm"] = round(a, 4)
+    if STUDY.name == "dl":                       # Study 1: Holm across the 3 families (Study 2: across all 9, in main)
+        for fam, a in holm(pvals).items():
+            out[fam]["p_holm"] = round(a, 4)
     return dict(families=out, hyperparameters={k: float(v) for k, v in gs.best_params_.items()},
                 cv_folds=len(folds), permutations=N_PERM,
                 note="Train CV only. Each family's raw features permuted jointly across training prospects.")
@@ -143,11 +145,17 @@ def conformal_test(est, Xtr, ytr, Xte, yte, Zte_tr, Zte, cutoff, thr_cvp, thr_ns
             res[f"{meth}_{lv}"] = dict(coverage=round(float(np.mean((yte >= lo) & (yte <= hi))), 4),
                                        width_mean=round(float(np.mean(hi - lo)), 4), target=lv)
     err = np.abs(yte - r["pred"])
-    for name, w, thr, e in (("cvp", r["cvp_hi_0.8"] - r["cvp_lo_0.8"], thr_cvp, err),
-                            ("nsp_exploratory", ns["nsp_hi_0.8"] - ns["nsp_lo_0.8"], thr_nsp, np.abs(yte - ns["pred"]))):
+    w_c, w_n, e_n = r["cvp_hi_0.8"] - r["cvp_lo_0.8"], ns["nsp_hi_0.8"] - ns["nsp_lo_0.8"], np.abs(yte - ns["pred"])
+    rules = [("cvp", w_c, thr_cvp, err), ("nsp_exploratory", w_n, thr_nsp, e_n)]
+    if STUDY.name == "db":   # PREREG_DB Section 8: primary rule keeps the 70% of test prospects with the narrowest widths
+        rules = [("cvp_test_width_primary", w_c, float(np.quantile(w_c, conformal.KEEP)), err),
+                 ("cvp_train_cv_threshold", w_c, thr_cvp, err),
+                 ("nsp_test_width", w_n, float(np.quantile(w_n, conformal.KEEP)), e_n),
+                 ("nsp_train_cv_threshold", w_n, thr_nsp, e_n)]
+    for name, w, thr, e in rules:
         keep = w <= thr
         res[f"abstention_{name}"] = dict(
-            threshold_from_train_cv=round(thr, 4), kept=int(keep.sum()), abstained=int((~keep).sum()),
+            threshold=round(thr, 4), kept=int(keep.sum()), abstained=int((~keep).sum()),
             mae_kept=round(float(e[keep].mean()), 4) if keep.any() else None,
             mae_abstained=round(float(e[~keep].mean()), 4) if (~keep).any() else None)
     lab = yte < cutoff
@@ -165,6 +173,20 @@ def conformal_test(est, Xtr, ytr, Xte, yte, Zte_tr, Zte, cutoff, thr_cvp, thr_ns
     return res, per
 
 
+def db_primary(out: dict, cv: dict) -> dict:
+    """PREREG_DB Section 8/10: per outcome, one-sided bootstrap p, Holm across outcomes, CV direction check."""
+    res = {o: dict(gain_r2=out[o]["models"]["enet"]["B+C"]["gain_r2"], gain_ci95=out[o]["models"]["enet"]["B+C"]["gain_ci"],
+                   p_one_sided=out[o]["models"]["enet"]["B+C"]["p_one_sided"],
+                   r2_B=out[o]["models"]["enet"]["B"]["r2"], r2_BC=out[o]["models"]["enet"]["B+C"]["r2"],
+                   cv_gain_r2_mean=cv[o]["enet"]["B+C"]["gain_r2_mean"]) for o in STUDY.primary}
+    for o, a in holm({o: r["p_one_sided"] for o, r in res.items()}).items():
+        r = res[o]
+        r["p_holm"] = round(a, 5)
+        r["verdict"] = "positive" if (a < 0.05 and r["cv_gain_r2_mean"] > 0) else "null"
+    return dict(comparison="enet B+C vs enet B, each outcome; Holm across the 3 outcomes", outcomes=res,
+                replicates_study1_null=all(r["verdict"] == "null" for r in res.values()))
+
+
 # ---------- driver ----------
 
 def main() -> None:
@@ -175,12 +197,12 @@ def main() -> None:
     tr_ids, te_ids = train["nfl_id"].to_list(), test["nfl_id"].to_list()
     assert id_hash(te_ids) == TEST_HASH, "test set changed"
     Xpd = X.to_pandas().set_index("nfl_id")
-    cv_conf = json.loads((io.ROOT / "results" / "conformal_val.json").read_text())["results"]
-    cv_norm = json.loads((io.ROOT / "results" / "conformal_normalized_val.json").read_text())["results"]
+    cv_conf = json.loads((STUDY.results / "conformal_val.json").read_text())["results"]
+    cv_norm = json.loads((STUDY.results / "conformal_normalized_val.json").read_text())["results"]
     models = dict(MODELS) | (ENCODER_MODELS if EMB_PATH.exists() else {})
 
     out, rows = {}, []
-    for o in (PRIMARY, SECONDARY):
+    for o in STUDY.outcomes:
         ytr = np.array(train[o].to_list())
         yte = np.array(test[o].to_list())
         preds, tuned, conf = {}, {}, {}
@@ -209,20 +231,29 @@ def main() -> None:
                       models=res, tuning=tuned, conformal=conf)
         print(f"{o} done", flush=True)
 
-    plays = pl.read_parquet(PLAYS_CACHE).filter(pl.col("nfl_id").is_in(tr_ids))
-    perm = family_permutation(p, X, cols, plays, seed)
-    pm = out[PRIMARY]["models"]["enet"]["B+C"]
+    plays = pl.read_parquet(STUDY.plays).filter(pl.col("nfl_id").is_in(tr_ids))
+    if STUDY.name == "dl":
+        perm = family_permutation(p, X, cols, plays, seed, STUDY.primary[0])
+        pm = out[STUDY.primary[0]]["models"]["enet"]["B+C"]
+        primary = dict(comparison="enet B+C vs enet B, first_step_accel", gain_r2=pm["gain_r2"], gain_ci95=pm["gain_ci"],
+                       r2_B=out[STUDY.primary[0]]["models"]["enet"]["B"]["r2"], r2_BC=pm["r2"],
+                       verdict=("positive" if pm["gain_ci"][0] > 0 else "null (CI includes 0)" if pm["gain_ci"][1] >= 0
+                                else "negative (CI below 0)"))
+    else:
+        perm = {o: family_permutation(p, X, cols, plays, seed, o) for o in STUDY.primary}
+        adj = holm({(o, f): v["p_raw"] for o, d in perm.items() for f, v in d["families"].items()})
+        for (o, f), a in adj.items():
+            perm[o]["families"][f]["p_holm_9"] = round(a, 4)
+        primary = db_primary(out, json.loads((STUDY.results / "models_val.json").read_text())["metrics"])
     final = dict(
-        note="Phase 6, run once on the 18 sealed test prospects. Thresholds and hyperparameters from train only.",
+        note=(f"Phase 6 ({STUDY.name.upper()}), run once on the {len(te_ids)} sealed test prospects. "
+              "Thresholds and hyperparameters from train only" + ("" if STUDY.name == "dl" else
+              ", except the primary abstention threshold, which uses only test interval widths (PREREG_DB 8)") + "."),
         test_hash=id_hash(te_ids), n_train=len(tr_ids), n_test=len(te_ids),
-        primary=dict(comparison="enet B+C vs enet B, first_step_accel", gain_r2=pm["gain_r2"], gain_ci95=pm["gain_ci"],
-                     r2_B=out[PRIMARY]["models"]["enet"]["B"]["r2"], r2_BC=pm["r2"],
-                     verdict=("positive" if pm["gain_ci"][0] > 0 else "null (CI includes 0)" if pm["gain_ci"][1] >= 0
-                              else "negative (CI below 0)")),
-        outcomes=out, family_permutation=perm, bootstrap_draws=N_BOOT,
+        primary=primary, outcomes=out, family_permutation=perm, bootstrap_draws=N_BOOT,
         runtime_s=round(time.time() - t0, 1))
     pl.DataFrame(rows).write_parquet(ROWS_PATH)
-    (io.ROOT / "results" / "final.json").write_text(json.dumps(final, indent=2))
+    (STUDY.results / "final.json").write_text(json.dumps(final, indent=2))
     print(json.dumps(final["primary"], indent=2))
 
 

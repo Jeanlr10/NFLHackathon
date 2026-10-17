@@ -16,14 +16,15 @@ import numpy as np
 import polars as pl
 
 from src import io
-from src.features import ALL_DRILLS, MIN_FRAMES
+from src.features import MIN_FRAMES
+from src.study import STUDIES, STUDY
 
 L = 64                 # resampled length (frames)
 EMB = 16               # embedding size per trace
 HEADING_DISP = 0.5     # yd of displacement that defines the initial heading
 EPOCHS, BATCH, LR = 80, 64, 1e-3
 MONITOR_SHARE = 0.1    # traces held out to monitor reconstruction loss (no outcomes involved)
-EMB_PATH = io.ROOT / "data" / "interim" / "embeddings.parquet"
+EMB_PATH = STUDY.embeddings
 
 
 def normalize_trace(x: np.ndarray, y: np.ndarray, s: np.ndarray, a: np.ndarray, length: int = L) -> np.ndarray:
@@ -120,8 +121,12 @@ def main() -> None:
     import torch
     t0 = time.time()
     seed = io.config()["seed"]
-    p = pl.read_parquet(io.ROOT / "data" / "interim" / "prospects.parquet")
-    test_ids = set(p.filter(pl.col("split") == "test")["nfl_id"].to_list())
+    p = pl.read_parquet(STUDY.prospects)
+    # Study 1 excluded its own test prospects. Study 2 excludes both studies' test prospects (PREREG_DB Section 7).
+    held = [STUDY] if STUDY.name == "dl" else [STUDIES[k]() for k in STUDIES]
+    test_ids = set()
+    for st in held:
+        test_ids |= set(pl.read_parquet(st.prospects).filter(pl.col("split") == "test")["nfl_id"].to_list())
     X, meta = build_arrays(test_ids)
     train_mask = ~meta["is_test"].to_numpy()
     mu = X[train_mask].mean(axis=(0, 2), keepdims=True)          # channel scaling from encoder-training traces
@@ -133,12 +138,12 @@ def main() -> None:
         Z = model.enc(torch.from_numpy(Xs)).numpy()
     tr = meta.with_columns([pl.Series(f"e{j}", Z[:, j]) for j in range(EMB)])
     dl_ids = p["nfl_id"].to_list()
-    emb = (tr.filter(pl.col("nfl_id").is_in(dl_ids) & pl.col("drill_name").is_in(ALL_DRILLS))
+    emb = (tr.filter(pl.col("nfl_id").is_in(dl_ids) & pl.col("drill_name").is_in(list(STUDY.drills)))
              .group_by("nfl_id").agg([pl.col(f"e{j}").mean() for j in range(EMB)]).sort("nfl_id"))
     emb.write_parquet(EMB_PATH)
     summary = dict(
         traces_total=int(len(X)), traces_encoder_training=int(train_mask.sum()),
-        traces_excluded_test_dl=int((~train_mask).sum()),
+        traces_excluded_test=int((~train_mask).sum()), excluded_test_prospects=len(test_ids),
         positions=dict(io.combine_results().select("nfl_id", "combine_position")
                          .join(meta.filter(~pl.col("is_test")).select("nfl_id").unique(), on="nfl_id")
                          .group_by("combine_position").len().sort("combine_position").iter_rows()),
@@ -146,10 +151,10 @@ def main() -> None:
         fit_traces=info["fit_traces"], monitor_traces=info["monitor_traces"],
         final=info["history"][-1], best_monitor=min(info["history"], key=lambda h: h["monitor_mse"]),
         history_every_10=[h for h in info["history"] if h["epoch"] % 10 == 0],
-        dl_prospects_with_embedding=emb.height,
+        prospects_with_embedding=emb.height,
         runtime_s=round(time.time() - t0, 1),
     )
-    (io.ROOT / "results" / "encoder_summary.json").write_text(json.dumps(summary, indent=2))
+    (STUDY.results / "encoder_summary.json").write_text(json.dumps(summary, indent=2))
     print(json.dumps(summary, indent=2))
 
 

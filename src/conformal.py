@@ -18,7 +18,7 @@ from sklearn.model_selection import KFold
 
 from src import io
 from src.models import EMB_PATH, design, elastic_net, fold_scores, lightgbm
-from src.prepare import PLAYS_CACHE, PRIMARY, SECONDARY
+from src.study import STUDY
 from src.split import cv_folds
 
 LEVELS = (0.8, 0.9)
@@ -28,7 +28,7 @@ KEEP = 0.70                # abstention keeps the 70% of prospects with the narr
 BUST_Q = 1 / 3             # bust = bottom third of the training score distribution
 ABSTAIN_LEVEL = 0.8        # interval level whose width drives abstention
 MODELS = {("enet", "B"): elastic_net, ("enet", "B+C"): elastic_net, ("lgbm", "B+F"): lightgbm}
-ROWS_PATH = io.ROOT / "data" / "interim" / "conformal_val.parquet"
+ROWS_PATH = STUDY.interim / "conformal_val.parquet"
 
 
 # ---------- interval math (pure functions) ----------
@@ -96,10 +96,10 @@ def fold_intervals(est, Xtr, ytr, Xva, seed: int) -> dict:
 
 def run(models=MODELS, n_repeats: int | None = None) -> pl.DataFrame:
     seed = io.config()["seed"]
-    p = pl.read_parquet(io.ROOT / "data" / "interim" / "prospects.parquet").filter(pl.col("split") == "train")
+    p = pl.read_parquet(STUDY.prospects).filter(pl.col("split") == "train")
     train_ids = p["nfl_id"].to_list()
-    feats = pl.read_parquet(io.ROOT / "data" / "interim" / "features.parquet")
-    plays = pl.read_parquet(PLAYS_CACHE).filter(pl.col("nfl_id").is_in(train_ids))   # test players never read
+    feats = pl.read_parquet(STUDY.features)
+    plays = pl.read_parquet(STUDY.plays).filter(pl.col("nfl_id").is_in(train_ids))   # test players never read
     X = design(p, feats)
     cols = {"trk": [c for c in feats.columns if c != "nfl_id"], "miss": [c for c in X.columns if c.startswith("miss__")]}
     if EMB_PATH.exists():
@@ -113,7 +113,7 @@ def run(models=MODELS, n_repeats: int | None = None) -> pl.DataFrame:
         if n_repeats is not None and rep >= n_repeats:
             break
         ys = fold_scores(plays, tr, train_ids)
-        for o in (PRIMARY, SECONDARY):
+        for o in STUDY.outcomes:
             tr_o = [i for i in tr if ys[o].get(i) is not None]
             va_o = [i for i in va if ys[o].get(i) is not None]
             ytr = np.array([ys[o][i] for i in tr_o])
@@ -140,13 +140,13 @@ def run(models=MODELS, n_repeats: int | None = None) -> pl.DataFrame:
 
 # ---------- exploratory variant: normalized split conformal (DECISIONS 2026-10-17, post hoc) ----------
 
-NORM_PATH = io.ROOT / "data" / "interim" / "conformal_normalized_val.parquet"
+NORM_PATH = STUDY.interim / "conformal_normalized_val.parquet"
 DIFF_COVS = ["log_n_plays", "year_2024", "year_2025", "undrafted", "log_pick", "n_missing_drills"]
 
 
 def difficulty_frame(p: pl.DataFrame, X: pl.DataFrame, outcome: str):
     """Covariates for the difficulty model (no tracking features, no outcome values)."""
-    n_col = {PRIMARY: "n_first_step_accel", SECONDARY: "n_player_get_off"}[outcome]
+    n_col = f"n_{outcome}"
     miss = [c for c in X.columns if c.startswith("miss__")]
     z = (X.select("nfl_id", "year_2024", "year_2025", "undrafted", "log_pick",
                   pl.sum_horizontal(miss).alias("n_missing_drills"))
@@ -184,20 +184,20 @@ def normalized_split(est, Xtr, ytr, Ztr, Xva, Zva, seed: int) -> dict:
 
 def run_normalized(models=MODELS, n_repeats: int | None = None) -> pl.DataFrame:
     seed = io.config()["seed"]
-    p = pl.read_parquet(io.ROOT / "data" / "interim" / "prospects.parquet").filter(pl.col("split") == "train")
+    p = pl.read_parquet(STUDY.prospects).filter(pl.col("split") == "train")
     train_ids = p["nfl_id"].to_list()
-    feats = pl.read_parquet(io.ROOT / "data" / "interim" / "features.parquet")
-    plays = pl.read_parquet(PLAYS_CACHE).filter(pl.col("nfl_id").is_in(train_ids))
+    feats = pl.read_parquet(STUDY.features)
+    plays = pl.read_parquet(STUDY.plays).filter(pl.col("nfl_id").is_in(train_ids))
     X = design(p, feats)
     cols = {"trk": [c for c in feats.columns if c != "nfl_id"], "miss": [c for c in X.columns if c.startswith("miss__")]}
-    Z = {o: difficulty_frame(p, X, o) for o in (PRIMARY, SECONDARY)}
+    Z = {o: difficulty_frame(p, X, o) for o in STUDY.outcomes}
     Xpd = X.to_pandas().set_index("nfl_id")
     recs = []
     for rep, fold, tr, va in cv_folds(p, seed):
         if n_repeats is not None and rep >= n_repeats:
             break
         ys = fold_scores(plays, tr, train_ids)
-        for o in (PRIMARY, SECONDARY):
+        for o in STUDY.outcomes:
             tr_o = [i for i in tr if ys[o].get(i) is not None]
             va_o = [i for i in va if ys[o].get(i) is not None]
             ytr = np.array([ys[o][i] for i in tr_o])
@@ -303,14 +303,14 @@ def main(summarize_only: bool = False) -> None:
         rows = run()
         rows.write_parquet(ROWS_PATH)
     res = dict(
-        note="Validation inside the 70 training prospects (outer CV of src.models). Test set not used.",
+        note=f"Validation inside the {rows['nfl_id'].n_unique()} training prospects (outer CV of src.models). Test set not used.",
         levels=list(LEVELS), cvplus_folds=K_CVPLUS, split_calibration_share=round(CAL_SHARE, 3),
         abstention=dict(keep=KEEP, level=ABSTAIN_LEVEL, method="CV+ width"), bust_quantile=round(BUST_Q, 3),
         n_cal_split=sorted(set(rows["n_cal"].to_list())),
         results=summarize(rows),
         runtime_s=round(time.time() - t0, 1),
     )
-    (io.ROOT / "results" / "conformal_val.json").write_text(json.dumps(res, indent=2))
+    (STUDY.results / "conformal_val.json").write_text(json.dumps(res, indent=2))
     print(json.dumps(res["results"], indent=2))
 
 
@@ -327,9 +327,14 @@ def main_normalized() -> None:
         results=summarize_normalized(rows),
         runtime_s=round(time.time() - t0, 1),
     )
-    g = res["results"][PRIMARY]["enet"]["B+C"]["abstention"]
-    res["success"] = bool(g["mae_abstained"] > g["mae_kept"] and g["spearman_width_vs_error"] > 0)
-    (io.ROOT / "results" / "conformal_normalized_val.json").write_text(json.dumps(res, indent=2))
+    if STUDY.name == "dl":
+        g = res["results"]["first_step_accel"]["enet"]["B+C"]["abstention"]
+        res["success"] = bool(g["mae_abstained"] > g["mae_kept"] and g["spearman_width_vs_error"] > 0)
+    else:
+        res["note"] = ("Pre-registered secondary abstention rule (PREREG_DB Section 8). Validation inside the "
+                       f"{rows['nfl_id'].n_unique()} training prospects. Test set not used.")
+        res.pop("success_criterion")
+    (STUDY.results / "conformal_normalized_val.json").write_text(json.dumps(res, indent=2))
     print(json.dumps(res, indent=2))
 
 

@@ -24,12 +24,11 @@ from sklearn.pipeline import Pipeline, make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 from src import io, outcomes
-from src.features import ALL_DRILLS, FAMILY, SHORT, family_of
-from src.prepare import MIN_PLAYS, PLAYS_CACHE, PRIMARY, SECONDARY
+from src.features import FAMILY, SHORT, family_of
+from src.study import STUDY
 from src.split import cv_folds
 
-BASE_NUM = ["log_pick", "combine_height", "combine_weight", "arm_length", "forty", "ten_yd_split",
-            "vertical", "broad_jump", "bench_reps"]
+BASE_NUM = list(STUDY.base_num)   # PREREG baseline (Study 2 drops bench: PREREG_DB Section 6)
 BASE_BIN = ["undrafted", "year_2024", "year_2025"]
 L1_RATIOS = [0.01, 0.1, 0.5, 0.9]
 ALPHAS = np.logspace(-3, 2, 26)          # on standardized y
@@ -38,8 +37,8 @@ INNER_FOLDS = 5
 # "Higher = faster/sharper" direction of each feature, used only to orient each composite's sign.
 DIRECTION = {"start_accel": 1, "t_2yd": -1, "t_5yd": -1, "peak_decel": 1, "cut_entry_speed": 1,
              "cut_speed_kept": 1, "cut_exit_accel": 1, "path_eff": 1, "peak_speed": 1, "duration": -1}
-OOF_PATH = io.ROOT / "data" / "interim" / "oof_val.parquet"
-EMB_PATH = io.ROOT / "data" / "interim" / "embeddings.parquet"
+OOF_PATH = STUDY.interim / "oof_val.parquet"
+EMB_PATH = STUDY.embeddings
 EMB_PCA = 8
 
 
@@ -62,7 +61,7 @@ def tracking_frame(ids: pl.DataFrame, feats: pl.DataFrame) -> pl.DataFrame:
     """Tracking features for `ids` plus one missing flag per drill (1 = no trace for that drill)."""
     t = ids.select("nfl_id").join(feats, on="nfl_id", how="left")
     cols = [c for c in feats.columns if c != "nfl_id"]
-    by_drill = {SHORT[d]: [c for c in cols if c.startswith(SHORT[d] + "__")] for d in ALL_DRILLS}
+    by_drill = {SHORT[d]: [c for c in cols if c.startswith(SHORT[d] + "__")] for d in STUDY.drills}
     flags = [pl.all_horizontal([pl.col(c).is_null() for c in cs]).cast(pl.Float64).alias(f"miss__{d}")
              for d, cs in by_drill.items() if cs]
     return t.with_columns(flags).with_columns([pl.col(c).fill_nan(None) for c in cols])
@@ -190,18 +189,18 @@ def summarize(oof: pl.DataFrame) -> dict:
 def fold_scores(plays: pl.DataFrame, fit_ids: list[int], keep: list[int]) -> dict:
     """Outcome scores with all parameters fit on `fit_ids`, for players in `keep`."""
     out = {}
-    for o, mp in ((PRIMARY, MIN_PLAYS), (SECONDARY, 1)):
-        s = outcomes.player_scores(plays, o, fit_ids=fit_ids, min_plays=mp).filter(pl.col("nfl_id").is_in(keep))
+    for o in STUDY.outcomes:
+        s = outcomes.player_scores(plays, o, fit_ids=fit_ids, min_plays=STUDY.min_plays[o]).filter(pl.col("nfl_id").is_in(keep))
         out[o] = dict(zip(s["nfl_id"].to_list(), s["score"].to_list()))
     return out
 
 
 def run(models=MODELS, n_repeats: int | None = None) -> tuple[pl.DataFrame, dict]:
     seed = io.config()["seed"]
-    p = pl.read_parquet(io.ROOT / "data" / "interim" / "prospects.parquet").filter(pl.col("split") == "train")
-    feats = pl.read_parquet(io.ROOT / "data" / "interim" / "features.parquet")
+    p = pl.read_parquet(STUDY.prospects).filter(pl.col("split") == "train")
+    feats = pl.read_parquet(STUDY.features)
     train_ids = p["nfl_id"].to_list()
-    plays = pl.read_parquet(PLAYS_CACHE).filter(pl.col("nfl_id").is_in(train_ids))   # test players never read
+    plays = pl.read_parquet(STUDY.plays).filter(pl.col("nfl_id").is_in(train_ids))   # test players never read
     X = design(p, feats)
     cols = {"trk": [c for c in feats.columns if c != "nfl_id"], "miss": [c for c in X.columns if c.startswith("miss__")]}
     if EMB_PATH.exists():
@@ -215,7 +214,7 @@ def run(models=MODELS, n_repeats: int | None = None) -> tuple[pl.DataFrame, dict
         if n_repeats is not None and rep >= n_repeats:
             break
         ys = fold_scores(plays, tr, train_ids)
-        for o in (PRIMARY, SECONDARY):
+        for o in STUDY.outcomes:
             tr_o = [i for i in tr if ys[o].get(i) is not None]
             va_o = [i for i in va if ys[o].get(i) is not None]
             ytr = np.array([ys[o][i] for i in tr_o])
@@ -248,8 +247,8 @@ def tuning_summary(tuned: dict) -> dict:
 
 def composite_loadings() -> dict:
     """Composite loadings fit on all 70 training prospects (for interpretation; uses no outcome)."""
-    p = pl.read_parquet(io.ROOT / "data" / "interim" / "prospects.parquet").filter(pl.col("split") == "train")
-    feats = pl.read_parquet(io.ROOT / "data" / "interim" / "features.parquet")
+    p = pl.read_parquet(STUDY.prospects).filter(pl.col("split") == "train")
+    feats = pl.read_parquet(STUDY.features)
     X = design(p, feats)
     trk = [c for c in feats.columns if c != "nfl_id"]
     fc = make_composite(trk).fit(X.select(trk).to_numpy())
@@ -264,7 +263,7 @@ def main(encoder_only: bool = False) -> None:
     """Default: all hand-built feature sets (and B+E if embeddings exist).
     --encoder: run only B+E and merge it into the existing OOF table and results."""
     t0 = time.time()
-    out_json = io.ROOT / "results" / "models_val.json"
+    out_json = STUDY.results / "models_val.json"
     models = dict(MODELS) if not encoder_only else {}
     if EMB_PATH.exists():
         models |= ENCODER_MODELS
@@ -280,12 +279,16 @@ def main(encoder_only: bool = False) -> None:
         tuning = old
     oof.write_parquet(OOF_PATH)
     sets = sorted(set(oof["feature_set"].to_list()))
+    n_tr = int(oof["nfl_id"].n_unique())
     res = dict(
-        note="Repeated stratified 5-fold CV (10 repeats) inside the 70 training prospects. Test set not used.",
-        outcomes={PRIMARY: "primary", SECONDARY: "secondary (lower = quicker; R^2 and |Spearman| comparable)"},
-        primary_comparison="enet B+C vs enet B, outcome first_step_accel",
-        n_train=int(oof.filter(pl.col("outcome") == PRIMARY)["nfl_id"].n_unique()),
-        n_train_secondary=int(oof.filter(pl.col("outcome") == SECONDARY)["nfl_id"].n_unique()),
+        note=f"Repeated stratified 5-fold CV (10 repeats) inside the {n_tr} training prospects. Test set not used.",
+        outcomes=({"first_step_accel": "primary", "player_get_off": "secondary (lower = quicker; R^2 and |Spearman| comparable)"}
+                  if STUDY.name == "dl" else {o: "co-primary (Holm across outcomes)" for o in STUDY.outcomes}),
+        primary_comparison=("enet B+C vs enet B, outcome first_step_accel" if STUDY.name == "dl"
+                            else "enet B+C vs enet B, each outcome"),
+        n_train=int(oof.filter(pl.col("outcome") == STUDY.outcomes[0])["nfl_id"].n_unique()),
+        **({"n_train_secondary": int(oof.filter(pl.col("outcome") == "player_get_off")["nfl_id"].n_unique())}
+           if STUDY.name == "dl" else {}),
         metrics=summarize(oof),
         tuning=tuning,
         composites=composite_loadings(),

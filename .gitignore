@@ -8,3 +8,9 @@ reports/**/*.aux
 reports/**/*.log
 reports/**/*.out
 figures/qa/
+reports/**/*.bbl
+reports/**/*.bcf
+reports/**/*.blg
+reports/**/*.fdb_latexmk
+reports/**/*.fls
+reports/**/*.run.xml

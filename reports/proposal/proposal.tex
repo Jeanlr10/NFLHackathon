@@ -1,17 +1,43 @@
+% Document control (Atladyne Documentation Standard, ATL-DOC-001, Section 4)
+%   Document:    BDB-DOC-001
+%   Title:       CSCE 883 Final Project Proposal (Combine movement and the NFL first step)
+%   Revision:    0.6
+%   Date:        2026-10-16
+%   Status:      Draft (owner approval pending before course submission)
+%   Owner role:  Author (Jean-Luc Robitaille)
+%   Applies to:  Analysis code at commit 5117afc (Phases 1-3 complete); course submission due 2026-10-18
+%   Citations:   keys from /refs.bib; printed in IEEE style (biblatex, style=ieee)
+%   Build:       latexmk -pdf proposal.tex   (needs biber and biblatex-ieee)
+%   Review:      review-record.md (BDB-DOC-002); terms: docs/glossary.md (BDB-DOC-003)
+%
+% Revision history
+%   0.1  2026-10-14  First draft, 2 pages (0391bb2). Draft.
+%   0.2  2026-10-14  Added author name (38f5612). Draft.
+%   0.3  2026-10-14  Revised model plan: composites, near-ridge elastic net, self-supervised encoder (4e500dd). Draft.
+%   0.4  2026-10-16  IEEE-style numbered references and in-text citations (438f1d8). Draft.
+%   0.5  2026-10-16  Named the libraries and the project additions (5117afc). Draft.
+%   0.6  2026-10-16  Rewrote all text to ADS writing rules; citation keys from refs.bib with biblatex IEEE style;
+%                    added library citations; defined terms at first use; timeline shows features as done;
+%                    corrected the baseline description to match PREREG.md (no 3-cone or shuttle). Draft.
 \documentclass[10pt]{article}
-\usepackage[margin=0.8in]{geometry}
+\usepackage[margin=0.7in,top=0.6in,bottom=0.65in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{booktabs}
 \usepackage{enumitem}
-\usepackage{cite}
-\usepackage{url}
+\usepackage[style=ieee,backend=biber,doi=false,isbn=false]{biblatex}
+\addbibresource{../../refs.bib}
+\renewcommand*{\bibfont}{\footnotesize}
+\setlength{\bibitemsep}{0pt}
 \usepackage[hidelinks]{hyperref}
 \setlist{nosep,leftmargin=1.2em}
-\setlength{\parskip}{3pt}
+\setlength{\parskip}{2pt}
 \setlength{\parindent}{0pt}
+\clubpenalty=0 \widowpenalty=0
 \usepackage{titlesec}
-\titlespacing*{\section}{0pt}{6pt}{2pt}
+\usepackage[font=small,skip=2pt]{caption}
+\setlength{\textfloatsep}{6pt}\setlength{\intextsep}{6pt}
+\titlespacing*{\section}{0pt}{5pt}{1pt}
 \titleformat*{\section}{\normalsize\bfseries}
 
 \title{\vspace{-2.2em}\large\textbf{Does Combine Movement Predict the NFL First Step?\\
@@ -24,38 +50,53 @@ Physics Features from 10\,Hz Drill Tracking, with Conformal Uncertainty}}
 \maketitle
 
 \section{Problem and motivation}
-Teams draft defensive linemen largely on stopwatch numbers (40-yard dash, 10-yard split, 3-cone, shuttle) and film.
-Since 2023 the NFL Scouting Combine has recorded every drill with 10\,Hz player-tracking sensors, so the \emph{shape}
-of a prospect's movement (how hard he accelerates out of a stance, how sharply he brakes and redirects) is now measurable.
-The NFL Big Data Bowl 2027 (Kaggle hackathon, due Jan 6, 2027)~\cite{bdb2027} asks whether this Combine tracking links to regular-season NFL performance.
-My question: \textbf{for defensive linemen, do physics features from Combine drill traces predict in-game first-step quickness
-beyond draft position and standard drill times, and can the model say when it does not know?}
-A preliminary audit shows why this is non-trivial: the tracked 40-yard dash peak speed is almost the same information as the official
-40 time (Spearman $\rho=-0.967$, $n=418$), so any added value has to come from the agility and position drills, not straight-line speed.
-Past Big Data Bowl work built model-free, physically interpretable tracking metrics~\cite{strain,fractional}; I take the same approach to Combine drills.
-A null result (``tracking adds nothing beyond the stopwatch'') is also useful to teams and will be reported as such.
+Teams draft defensive linemen (DL) mostly on film and on stopwatch times: the 40-yard dash, 10-yard split, 3-cone, and shuttle.
+Since 2023, the NFL Scouting Combine has recorded every drill with 10\,Hz player-tracking sensors.
+A \emph{drill trace} is the tracking record of one attempt at one drill.
+Traces measure the \emph{shape} of a movement, such as how hard a prospect accelerates from a stance and how sharply he brakes and turns.
+The Kaggle competition NFL Big Data Bowl 2027 asks whether Combine tracking links to regular-season NFL performance~\cite{nflbdb2027-2026}.
+
+\textbf{Question:} for DL prospects, do physics features from drill traces add to draft position and stopwatch times in predicting in-game first-step quickness?
+Can the model also show when it cannot make a reliable prediction?
+
+A preliminary audit shows that the problem is not simple.
+The tracked peak speed in the 40 carries almost the same information as the official 40 time (Spearman $\rho=-0.967$, $n=418$).
+Thus any added value must come from the agility and position drills, not from straight-line speed.
+Earlier Big Data Bowl work built model-free, physically interpretable tracking metrics~\cite{nguyen2023,nguyen2024}.
+I use the same approach for Combine drills.
+A null result, where tracking adds nothing to the stopwatch, is also useful to teams, and I will report it.
 
 \section{Data}
-Competition data (CC BY-NC 4.0; it may not be redistributed, so only schema and aggregate counts are shown here):
+The data are the competition files~\cite{nflbdb2027-2026}.
+Their license (CC BY-NC 4.0) does not permit redistribution, so this proposal shows only the schema and aggregate counts.
 \begin{itemize}
-\item \textbf{Combine tracking} (463k rows, 6{,}310 drill traces, 510 prospects, draft classes 2023--2025): per frame
-\texttt{x}, \texttt{y} (yd), speed \texttt{s} (yd/s), acceleration \texttt{a} (yd/s$^2$), distance \texttt{dis}, direction \texttt{dir},
-plus \texttt{drill\_name} and \texttt{attempt}. Exactly 10\,Hz, one player per trace, median 63 frames.
-DL prospects ran six position drills with 109--114 prospects each (e.g.\ \texttt{FRONT\_START\_WAVE\_DRILL\_AND\_LATERAL\_REACTION},
-\texttt{PASS\_RUSH\_DRILL}, \texttt{FOUR\_BAG\_AGILITY\_DRILL}) plus the tracked 40.
-\item \textbf{Combine results}: height, weight, arm length, 40, 10-yd split, 3-cone, shuttle, jumps (3-cone and shuttle are often missing).
-\item \textbf{Players}: draft year, round and overall pick (127 of 510 undrafted), NFL position.
-\item \textbf{NFL game tracking} (2023--2025 seasons, 22.7M rows; only the prospects are tracked) and \textbf{player-play} records
-(314k rows) with Next Gen Stats fields such as \texttt{player\_get\_off} (seconds from snap to first movement) and pressure.
+\item \textbf{Combine tracking:} 463k rows, 6{,}310 drill traces, and 510 prospects from the 2023--2025 draft classes.
+Each frame has \texttt{x}, \texttt{y} (yd), speed \texttt{s} (yd/s), acceleration \texttt{a} (yd/s$^2$), distance \texttt{dis},
+direction \texttt{dir}, \texttt{drill\_name}, and \texttt{attempt}.
+The rate is exactly 10\,Hz, each trace has one player, and the median trace has 63 frames.
+DL prospects ran the tracked 40 and six position drills with 109--114 prospects each.
+Examples are \texttt{FRONT\_START\_WAVE\_DRILL\_AND\_LATERAL\_REACTION}, \texttt{PASS\_RUSH\_DRILL}, and \texttt{FOUR\_BAG\_AGILITY\_DRILL}.
+\item \textbf{Combine results:} height, weight, arm length, 40, 10-yard split, 3-cone, shuttle, and jumps.
+The 3-cone and shuttle values are often missing.
+\item \textbf{Players:} draft year, round, overall pick, and NFL position. Of the 510 prospects, 127 are undrafted.
+\item \textbf{NFL game tracking:} 2023--2025 seasons, 22.7M rows. Only the prospects are tracked, so the data have no opponent or ball positions.
+\item \textbf{Player-play records:} 314k rows with Next Gen Stats (NGS) fields, such as pressure and \texttt{player\_get\_off}.
+Get-off time (\texttt{player\_get\_off}) is the time in seconds from the snap to the player's first movement.
 \end{itemize}
-\textbf{Sample}: 118 DL prospects; 98 played at least one regular-season snap and 77 at least 100 (by class: 2023/2024/2025 =
-32/29/37 with $\geq$1 play). I chose DL over DB from a pre-modeling trial that looked only at outcome reliability
-and feature repeatability, never at Combine-to-NFL associations: DL in-game first-step outcomes are highly repeatable
-(split-half reliability, odd vs.\ even games, adjusted for alignment: peak acceleration in the first second after the snap 0.95,
-get-off time 0.84), while the best DB outcomes reach 0.64--0.69 (Table~1).
+
+\textbf{Sample:} of the 118 DL prospects, 98 played at least one regular-season snap and 77 played at least 100.
+By draft class, the 98 are 32 (2023), 29 (2024), and 37 (2025).
+\emph{First-step acceleration} is a player's peak acceleration in the first second after the snap.
+The \emph{alignment adjustment} subtracts the mean for the player's lined-up position on each play.
+
+I chose DL over defensive backs (DB) with a trial before I fit any model.
+The trial examined only outcome reliability and feature repeatability, never Combine-to-NFL associations.
+\emph{Split-half reliability} is the correlation between a player's averages in odd and even games.
+With the alignment adjustment, DL first-step acceleration has a reliability of 0.95, and DL get-off time has 0.84.
+The best DB outcomes reach 0.64--0.69 (Table~\ref{tab:rel}).
 
 \begin{table}[h]
-\centering\small
+\centering\footnotesize
 \begin{tabular}{llrcc}
 \toprule
 Group & In-game outcome (regular season) & Players & Reliability & Alignment-adjusted [95\% CI] \\
@@ -69,54 +110,66 @@ DB & Tackle-or-assist rate & 73 & 0.78 & 0.68 [0.41, 0.83] \\
 DB & Peak acceleration, first 1\,s after the throw & 71 & 0.70 & 0.64 [0.36, 0.83] \\
 \bottomrule
 \end{tabular}
-\caption{Split-half reliability (odd vs.\ even games, Spearman--Brown corrected) of candidate outcomes; players with $\geq$15 plays per half.
-Alignment adjustment subtracts the mean for the player's lined-up position on each play. CIs: bootstrap over players.}
+\caption{Split-half reliability of candidate outcomes, with the Spearman--Brown correction.
+Each player needs at least 15 plays in each half. The confidence intervals (CIs) come from a bootstrap over players.}
+\label{tab:rel}
 \end{table}
 
 \section{Method}
 \begin{enumerate}
-\item \textbf{Outcome.} Primary: each player's peak acceleration in the first second after the snap, adjusted for
-alignment (lined-up position), averaged over regular-season plays, and shrunk toward the mean with empirical Bayes;
-get-off time is secondary. Players need $\geq$50 valid plays (88 eligible). All adjustments are fit on training players only,
-and the full plan is pre-registered before any model is fit.
-\item \textbf{Features.} Interpretable physics features per drill trace in three families: \emph{start} (acceleration out of a stance,
-time to 2 and 5 yards), \emph{change of direction} (entry speed, braking, exit acceleration at each $>$45$^\circ$ cut), and
-\emph{efficiency} (straight-line distance over path length, peak speed, duration). Each is a short written rule, checked on
-plotted traces, with a $\pm$50\% sensitivity check on every threshold.
-\item \textbf{Models.} Stratified 80/20 split (70 train, 18 sealed test) with 10$\times$ repeated 5-fold CV inside train.
-Primary comparison: elastic net (grid down to near-ridge) on the baseline (draft pick, size, stopwatch times) vs.\ baseline plus one
-PCA \emph{composite} per family; three composites keep variance low at $n=70$ and read as scouting scores.
-Secondary: all raw tracking features; LightGBM with tiny trees as a nonlinearity check.
-\item \textbf{Self-supervised trace encoder.} A small 1D-CNN autoencoder trained on unlabeled Combine traces from \emph{all} positions
-(excluding test-set players), whose embeddings feed the same linear model. This tests whether learned representations beat
-hand-built physics features, using far more data than the 70 labels allow.
-\item \textbf{Uncertainty.} CV+ (jackknife+ with CV folds)~\cite{jackknifeplus} and split-conformal prediction intervals~\cite{gentle} (own implementation, checked
-against MAPIE), plus an \emph{abstention} rule: decline to predict when the interval is wider than a threshold set in training CV.
-I will check whether nominal coverage holds at this very small sample size and report it either way.
-\item \textbf{Implementations.} I will use scikit-learn for the elastic net, cross-validation, and PCA, LightGBM for the tree models, and PyTorch for the encoder.
-I add three parts to these libraries: the family composites, the trace encoder, and the abstention rule for the conformal intervals.
+\item \textbf{Outcome.} The primary outcome is first-step acceleration with the alignment adjustment, averaged over regular-season plays.
+Empirical-Bayes shrinkage then pulls each average toward the group mean, more strongly for players with few plays.
+Get-off time is the secondary outcome.
+Players need at least 50 valid plays, which gives 88 eligible prospects.
+I fit all adjustments and transforms on training prospects only.
+\item \textbf{Features.} I compute interpretable physics features for each drill trace in three families.
+\emph{Start} features measure acceleration from a stance and the time to cover 2 and 5 yards.
+\emph{Change-of-direction} features measure entry speed, braking, and exit acceleration at each cut, where a cut is a turn of more than 45$^\circ$.
+\emph{Efficiency} features are straight-line distance divided by path length, peak speed, and duration.
+A short written rule defines each feature, and I check each rule on plotted traces.
+A $\pm$50\% sensitivity check tests every threshold.
+\item \textbf{Models.} I use a stratified 80/20 split (70 training and 18 sealed test prospects), with 5-fold cross-validation (CV) repeated 10 times inside the training set.
+The \emph{baseline} has draft pick, draft year, body size, the 40, the 10-yard split, the jumps, and the bench press.
+A \emph{family composite} is the first principal component (PCA) of one family's standardized features.
+The primary comparison fits an elastic net, with a penalty grid down to near-ridge, on the baseline and on the baseline plus the three composites.
+Three composites keep the variance low at $n=70$, and scouts can read them as scores.
+Secondary models use all tracking features, and LightGBM with very small trees tests for nonlinearity.
+\item \textbf{Self-supervised trace encoder.} The trace encoder is a small 1D-CNN autoencoder that learns from unlabeled Combine traces.
+It trains on traces from all positions, but it excludes the test-set prospects.
+Its embeddings go into the same linear model.
+This model tests whether learned representations, trained on far more data than the 70 labeled prospects, beat hand-built physics features.
+\item \textbf{Uncertainty.} I compute two kinds of conformal prediction intervals: CV+~\cite{barber2021} and split-conformal~\cite{angelopoulos2021}.
+A conformal interval aims to contain the true value with a stated probability, such as 80\% or 90\%.
+CV+ is the jackknife+ method with CV folds in place of leave-one-out fits.
+I write my own implementation and check it against MAPIE~\cite{taquet2022}.
+An \emph{abstention rule} declines a prediction when the interval is wider than a threshold that I set in training CV.
+I will check whether the nominal coverage holds at this small sample size, and I will report the result.
+\item \textbf{Implementations.} I will use scikit-learn~\cite{pedregosa2011} for the elastic net, CV, and PCA, LightGBM~\cite{ke2017} for the tree models, and PyTorch~\cite{paszke2019} for the encoder.
+I add three parts to these libraries: the family composites, the trace encoder, and the abstention rule.
 \end{enumerate}
 
 \section{Evaluation}
-\textbf{Quantitative}: out-of-sample $R^2$ and Spearman correlation for the baseline vs.\ composite, all-feature, and encoder models; the gain with a 95\% bootstrap
-interval (resampling prospects); a permutation test per family composite with Holm correction; conformal coverage at 80\% and 90\%
-and mean interval width; error on kept vs.\ abstained prospects; AUC and Brier score for a ``bottom-third'' bust label.
-\textbf{Qualitative / figures}: (1) prediction error vs.\ abstention rate, (2) gain over baseline per feature family with intervals,
-(3) average drill trace for high vs.\ low first-step groups, (4) partial dependence for the top movement feature.
-\textbf{Expected results}: a small, possibly null, gain over the stopwatch baseline given $\sim$100 prospects; intervals wide enough that
-abstention matters. All numbers are written by code to files and the analysis plan is committed before modeling.
+\textbf{Quantitative:} I compare the baseline with the composite, all-feature, and encoder models by out-of-sample $R^2$ and Spearman correlation.
+The gain over the baseline gets a 95\% bootstrap interval that resamples prospects.
+A permutation test checks each family composite, with the Holm correction for three tests.
+For the conformal intervals, I report coverage at 80\% and 90\%, the mean width, and the error on kept and abstained prospects.
+For a ``bottom-third'' bust label, I report AUC and Brier score.
+
+\textbf{Figures:} Figure 1 will show prediction error against the abstention rate.
+Figure 2 will show the gain for each family, with intervals.
+Figure 3 will compare average traces of high and low first-step groups.
+Figure 4 will show partial dependence for the strongest movement feature.
+
+\textbf{Expected results:} with 88 eligible prospects, I expect a small gain over the stopwatch baseline, possibly zero.
+I also expect intervals wide enough that abstention matters.
+Code writes every number to a file, and I committed the analysis plan before modeling.
 
 \section{Timeline}
-Oct: audit (done), pre-registration, linkage and outcome. Nov: features and models. Early Dec: conformal intervals, final
-held-out run, figures. Dec: course report and slides. Jan 6: Kaggle writeup and public notebook.
+In October, I completed the audit, the analysis plan, the linkage, the outcomes, and the features.
+In November, I will fit the models and the trace encoder.
+In early December, I will compute the conformal intervals, run the final test, and make the figures.
+In mid-December, I will submit the course report and slides.
+On January 6, 2027, I will submit the Kaggle writeup and a public notebook.
 
-\renewcommand{\refname}{\normalsize References}
-\begin{thebibliography}{9}\small
-\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
-\bibitem{bdb2027} M. Lopez, A. Blake, T. Bliss, A. Howard, and P. Mooney, ``NFL Big Data Bowl 2027,'' Kaggle, 2026. [Online]. Available: \url{https://www.kaggle.com/competitions/nfl-big-data-bowl-2027}
-\bibitem{strain} Q. Nguyen, R. Yurko, and G. J. Matthews, ``Here comes the STRAIN: Analyzing defensive pass rush in American football with player tracking data,'' arXiv:2305.10262, 2023.
-\bibitem{fractional} Q. Nguyen, R. Jiang, M. Ellingwood, and R. Yurko, ``Fractional tackles: Leveraging player tracking data for within-play tackling evaluation in American football,'' arXiv:2403.14769, 2024.
-\bibitem{jackknifeplus} R. F. Barber, E. J. Cand\`es, A. Ramdas, and R. J. Tibshirani, ``Predictive inference with the jackknife+,'' \emph{Ann. Statist.}, vol. 49, no. 1, pp. 486--507, 2021.
-\bibitem{gentle} A. N. Angelopoulos and S. Bates, ``A gentle introduction to conformal prediction and distribution-free uncertainty quantification,'' arXiv:2107.07511, 2021.
-\end{thebibliography}
+\printbibliography[heading=subbibliography,title={\normalsize References}]
 \end{document}

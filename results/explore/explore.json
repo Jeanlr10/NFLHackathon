@@ -1,0 +1,121 @@
+{
+  "note": "EXPLORATORY Study 3 (DECISIONS 2026-10-18). Repeated nested CV; no sealed test set.",
+  "n_prospects": 392,
+  "by_position": {
+    "DB": 92,
+    "DL": 77,
+    "OL": 95,
+    "TE": 34,
+    "WR": 94
+  },
+  "excluded_sealed_test": 33,
+  "E1_validity": {
+    "forty": {
+      "n": 392,
+      "r2_t40": 0.964,
+      "r2_t40_sd": 0.0005,
+      "r2_t40_position": 0.9666
+    },
+    "ten_yd_split": {
+      "n": 392,
+      "r2_t40": 0.8588,
+      "r2_t40_sd": 0.0026,
+      "r2_t40_position": 0.8989
+    }
+  },
+  "E2_reliability": {
+    "start_accel": {
+      "retest_rho": 0.565,
+      "retest_n": 352,
+      "max_abs_rho_stopwatch": 0.648,
+      "with_": "three_cone"
+    },
+    "t_2yd": {
+      "retest_rho": 0.313,
+      "retest_n": 352,
+      "max_abs_rho_stopwatch": 0.195,
+      "with_": "three_cone"
+    },
+    "t_5yd": {
+      "retest_rho": 0.417,
+      "retest_n": 352,
+      "max_abs_rho_stopwatch": 0.391,
+      "with_": "three_cone"
+    },
+    "peak_speed": {
+      "retest_rho": 0.979,
+      "retest_n": 352,
+      "max_abs_rho_stopwatch": 0.966,
+      "with_": "forty"
+    },
+    "duration": {
+      "retest_rho": 0.807,
+      "retest_n": 352,
+      "max_abs_rho_stopwatch": 0.8,
+      "with_": "three_cone"
+    },
+    "path_eff": {
+      "retest_rho": 0.433,
+      "retest_n": 352,
+      "max_abs_rho_stopwatch": 0.056,
+      "with_": "vertical"
+    }
+  },
+  "E3_draft": {
+    "n": 392,
+    "r2_base": 0.1255,
+    "r2_base_t40": 0.1203,
+    "gain_mean": -0.0052,
+    "gain_sd": 0.0108,
+    "repeats_gain_gt0": 3,
+    "gain_per_repeat": [
+      -0.021,
+      -0.0045,
+      0.0113,
+      0.0092,
+      -0.0095,
+      -0.0065,
+      -0.0047,
+      -0.0206,
+      0.0018,
+      -0.0076
+    ],
+    "permutation": {
+      "cv_r2_fixed": 0.1297,
+      "null_mean": 0.12,
+      "null_p95": 0.1316,
+      "p": 0.09950248756218906,
+      "p_holm": 0.199
+    },
+    "verdict": "null"
+  },
+  "E4_starts": {
+    "n": 392,
+    "r2_base": 0.4937,
+    "r2_base_t40": 0.4927,
+    "gain_mean": -0.001,
+    "gain_sd": 0.0074,
+    "repeats_gain_gt0": 6,
+    "gain_per_repeat": [
+      -0.0191,
+      0.0011,
+      0.0043,
+      -0.005,
+      -0.0018,
+      0.007,
+      0.0004,
+      -0.004,
+      0.0049,
+      0.0023
+    ],
+    "permutation": {
+      "cv_r2_fixed": 0.4974,
+      "null_mean": 0.495,
+      "null_p95": 0.5007,
+      "p": 0.22388059701492538,
+      "p_holm": 0.2239
+    },
+    "verdict": "null"
+  },
+  "runtime_s": 161.2
+}

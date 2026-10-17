@@ -1,11 +1,11 @@
 # Phase 8 Working Report: Combine Drill Tracking and NFL Movement
 
 Document: BDB-DOC-005  
-Revision: 0.1  
+Revision: 0.2  
 Date: 2026-10-18  
 Status: Draft (working notes for the course report and Kaggle writeup)  
 Owner role: Author (Jean-Luc Robitaille)  
-Applies to: Studies 1 and 2 at commit bc5d55f; exploratory work in Section 8
+Applies to: Studies 1 and 2 (commit bc5d55f) and exploratory Study 3
 
 ## 1. Purpose
 
@@ -123,19 +123,56 @@ Sources: `results/conformal_val.json`, `results/db/conformal_val.json`, `results
   rule of Study 2, and mostly for normalized split conformal.
 - **The bust label is not predictable** from these models (AUC near 0.5).
 
-## 8. What Combine tracking does tell us (exploratory)
+## 8. What Combine tracking does tell us (exploratory Study 3)
 
-*Reserved for the exploratory analyses. They are pre-specified in `DECISIONS.md` before they run,
-and labeled exploratory in every writeup.*
+Pre-specified in `DECISIONS.md` (2026-10-18) before it ran; **exploratory**, with no sealed test set.
+It pools all five positions through the tracked 40-yard dash: 392 prospects, excluding both studies' 33 test
+prospects. Source: `results/explore/explore.json`.
+
+**E1, validity: positive.** Six tracked-40 features predict the stopwatch times almost exactly (CV R²):
+
+| Stopwatch time | Tracked 40 only | Tracked 40 + position |
+| --- | --- | --- |
+| 40-yard dash | 0.964 | 0.967 |
+| 10-yard split | 0.859 | 0.899 |
+
+The tracking measures what the stopwatch measures, and does so accurately.
+
+**E2, reliability vs new information: explains the nulls.**
+
+| Tracked-40 feature | Test-retest ρ | Largest overlap with a stopwatch time |
+| --- | --- | --- |
+| Peak speed | 0.98 | 0.97 (40) |
+| Duration | 0.81 | 0.80 (3-cone) |
+| Start acceleration | 0.57 | 0.65 (3-cone) |
+| Path efficiency | 0.43 | 0.06 (vertical) |
+| Time to 5 yd | 0.42 | 0.39 (3-cone) |
+| Time to 2 yd | 0.31 | 0.20 (3-cone) |
+
+Retest uses 352 prospects with two attempts. Overlaps with the 3-cone use only prospects who ran it.
+The features that repeat reliably duplicate the stopwatch. The features that add new information barely
+repeat from one attempt to the next. Little reliable, non-redundant signal is left to predict anything with.
+The group trial showed the same pattern in the DL and DB drills (`results/group_trial.md`).
+
+**E3 and E4, draft position and career starts: null.**
+
+| Outcome | Baseline CV R² | + tracked 40 | ΔR² (sd) | Repeats with gain | Holm p |
+| --- | --- | --- | --- | --- | --- |
+| Log draft pick | 0.126 | 0.120 | −0.005 (0.011) | 3 / 10 | 0.20 |
+| Career starts per season | 0.494 | 0.493 | −0.001 (0.007) | 6 / 10 | 0.22 |
+
+The tracked 40 adds nothing to the timed 40 for predicting where a player is drafted or how often he starts.
 
 ## 9. Lessons for the writeups
 
-1. **Replicated null.** Two groups, different drills and outcomes, one pre-registered design: tracking adds nothing
+1. **What tracking does tell you:** the same thing as the stopwatch, very accurately (R² 0.96 for the 40). Its
+   extra information is mostly attempt-to-attempt noise. This explains the nulls instead of just reporting them.
+2. **Replicated null.** Two groups, different drills and outcomes, one pre-registered design: tracking adds nothing
    over the baseline for these outcomes.
-2. **The baseline is weak too.** For DBs, Combine information as a whole explains about none of the NFL movement.
-3. **CV optimism.** LightGBM gained +0.079 in DL CV and lost on test.
-4. **Missing-drill flags are a trap.** They looked harmless in CV and drove the DL test loss.
-5. **Width-based abstention can invert.** Calibrated intervals still flagged the easiest prospects as uncertain.
+3. **The baseline is weak too.** For DBs, Combine information as a whole explains about none of the NFL movement.
+4. **CV optimism.** LightGBM gained +0.079 in DL CV and lost on test.
+5. **Missing-drill flags are a trap.** They looked harmless in CV and drove the DL test loss.
+6. **Width-based abstention can invert.** Calibrated intervals still flagged the easiest prospects as uncertain.
 
 ## 10. Limits
 
@@ -149,3 +186,4 @@ and labeled exploratory in every writeup.*
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-10-18 | First draft: Studies 1 and 2 |
+| 0.2 | 2026-10-18 | Section 8: exploratory Study 3 results |

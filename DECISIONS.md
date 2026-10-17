@@ -213,3 +213,13 @@ repeated CV plus a permutation test. Written before any of these analyses runs. 
   permutations, hyperparameters fixed at the full-sample tuning.
 - **Criterion, fixed now:** "positive" for E3 or E4 if mean ΔR² > 0, the gain is positive in at least 9 of 10
   repeats, and the Holm-adjusted (across E3 and E4) permutation p < 0.05. Anything else is reported as null.
+- **Result (`results/explore/explore.json`, 392 prospects, all five positions).**
+  - E1 validity: T40 alone predicts the stopwatch 40 with CV R² 0.964 and the 10-yd split with 0.859
+    (0.899 with position). **Positive.**
+  - E2: the reliable T40 features repeat the stopwatch (peak speed: retest 0.98, overlap with the 40 0.97;
+    duration: 0.81 and 0.80). The new ones are noisy (path efficiency: retest 0.43, overlap 0.06;
+    time to 2 yd: 0.31 and 0.20). Overlaps with 3-cone use only prospects who ran it.
+  - E3 draft value: ΔR² −0.005 (sd 0.011), gain in 3 of 10 repeats, Holm p 0.20. **Null.**
+  - E4 career starts: ΔR² −0.001 (sd 0.007), gain in 6 of 10 repeats, Holm p 0.22. **Null.**
+  - Not pursued: recovering missing 3-cone or shuttle times from tracking. Only 10 prospects have a tracked
+    3-cone or shuttle without a stopwatch time.

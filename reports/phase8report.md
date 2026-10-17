@@ -1,0 +1,151 @@
+# Phase 8 Working Report: Combine Drill Tracking and NFL Movement
+
+Document: BDB-DOC-005  
+Revision: 0.1  
+Date: 2026-10-18  
+Status: Draft (working notes for the course report and Kaggle writeup)  
+Owner role: Author (Jean-Luc Robitaille)  
+Applies to: Studies 1 and 2 at commit bc5d55f; exploratory work in Section 8
+
+## 1. Purpose
+
+This report collects the results of both confirmatory studies in one place.
+It is the source for the CSCE 883 course report and the Kaggle writeup.
+Every number comes from a file in `results/`; the file is named next to each table.
+Section 8 is reserved for the exploratory search for positive results.
+
+## 2. Question
+
+Do physics features from 10 Hz NFL Scouting Combine drill tracking predict in-game NFL movement?
+The comparison is against a baseline of draft position, body size, and standard stopwatch drills.
+Each study was pre-registered before any model saw an outcome, and each sealed its own test set.
+
+| | Study 1 | Study 2 |
+| --- | --- | --- |
+| Position group | Defensive line (DL) | Defensive backs (DB) |
+| Pre-registration | `PREREG.md` | `PREREG_DB.md` |
+| Prospects / linked / eligible | 118 / 98 / 88 | 122 / 96 / 72 |
+| Train / test | 70 / 18 | 57 / 15 |
+| Outcomes | First-step acceleration (primary), get-off (secondary) | Break speed, break acceleration, tackle rate (co-primary, Holm) |
+| Tracking features | 50 | 49 |
+
+Sources: `results/phase2_summary.json`, `results/db/phase2_summary.json`, `results/features_summary.json`,
+`results/db/features_summary.json`.
+
+## 3. Data and outcomes
+
+- **Combine tracking:** 10 Hz player traces from the drills. Study 1 used 7 DL drills; Study 2 used 8 DB drills.
+- **NFL tracking:** regular-season 2023 to 2025. Plays nullified by penalty are excluded.
+- **DL first step:** peak acceleration (yd/s²) in the 1.0 s after the snap.
+- **DB break on the ball:** speed at 1.0 s and peak acceleration within 1.0 s after the pass is thrown;
+  only non-blitzing plays. **DB tackle rate:** share of plays with a tackle or assist.
+- **Player score:** play values minus the mean for the player's alignment, averaged, then empirical-Bayes shrinkage.
+  All parameters are fit on training prospects only.
+- **Eligibility:** at least 50 valid plays for the primary outcome(s), set from the play-count distribution.
+
+## 4. Methods
+
+- **Baseline (B):** log draft pick, undrafted flag, draft-year dummies, height, weight, arm length, 40, 10-yd split,
+  vertical, broad jump; bench for DL only. Measurements missing for most prospects are excluded.
+- **Tracking features:** three families per drill. Start: acceleration, time to 2 and 5 yd. Change of direction:
+  cuts, entry speed, speed kept, exit acceleration, peak deceleration. Efficiency: path efficiency, peak speed, duration.
+- **Feature sets:** B; B+C (primary: one principal-component composite per family, plus per-drill missing flags);
+  B+C without flags; B+F (all features); B+E (embeddings from a self-supervised 1D-CNN trace autoencoder).
+- **Learners:** elastic net (primary) and LightGBM (robustness check).
+- **Validation:** nested repeated stratified CV (10 × 5 outer, 5-fold inner) inside train. Outcome scores are
+  rebuilt inside every outer fold.
+- **Test:** one run per study. Paired bootstrap (10,000 draws) for ΔR²; family permutation tests (1,000), Holm.
+- **Uncertainty:** CV+ and split conformal intervals at 80% and 90%; abstention on interval width; a bust label
+  (bottom third of training scores) scored by AUC and Brier.
+
+## 5. Results: Study 1 (DL)
+
+**Train CV** (`results/models_val.json`; mean over 10 repeats, ΔR² vs the same learner's B):
+
+| Model | Primary R² | ΔR² (sd) | Repeats with gain |
+| --- | --- | --- | --- |
+| Elastic net B | −0.036 | — | — |
+| Elastic net B+C | −0.025 | +0.011 (0.021) | 7 / 10 |
+| Elastic net B+C, no flags | −0.035 | +0.001 (0.011) | 5 / 10 |
+| Elastic net B+F | −0.066 | −0.030 (0.066) | 4 / 10 |
+| Elastic net B+E | −0.032 | +0.005 (0.029) | 6 / 10 |
+| LightGBM B+F | +0.062 | +0.079 (0.069) | 9 / 10 |
+
+**Test, 18 prospects** (`results/final.json`):
+
+| Model | Test ΔR² | 95% bootstrap CI |
+| --- | --- | --- |
+| Elastic net B+C (primary) | −0.185 | [−0.451, −0.021] |
+| Elastic net B+C, no flags | −0.010 | [−0.046, 0.043] |
+| Elastic net B+F | −0.216 | [−0.496, −0.022] |
+| Elastic net B+E | +0.026 | [−0.069, 0.100] |
+| LightGBM B+F | −0.078 | [−0.176, 0.006] |
+
+- **Primary verdict: negative.** The CI lies below 0. Most of the loss comes from the missing-drill flags.
+- **Family tests:** start, change of direction, and efficiency all null (Holm p = 0.72 each).
+- **The LightGBM CV gain did not hold on test.** It is the clearest case of CV optimism in the project.
+- **Secondary outcome (get-off):** baseline CV R² 0.184; tracking gains about 0 in CV and on test.
+
+## 6. Results: Study 2 (DB)
+
+**Train CV** (`results/db/models_val.json`): ΔR² for elastic net B+C vs B is +0.005 (break speed),
+−0.003 (break acceleration), and −0.005 (tackle rate). The baseline itself has CV R² between −0.033 and −0.008.
+
+**Test, 15 prospects** (`results/db/final.json`; Holm across the 3 outcomes):
+
+| Outcome | Test ΔR² (B+C − B) | 95% CI | Holm p | Verdict |
+| --- | --- | --- | --- | --- |
+| Break speed | 0.000 | [0.000, 0.000] | 1.00 | null |
+| Break acceleration | −0.002 | [−0.073, 0.064] | 1.00 | null |
+| Tackle rate | −0.013 | [−0.064, 0.051] | 1.00 | null |
+
+- For break speed, the full-train tuning zeroed every coefficient: each elastic net predicts the training mean.
+- **Family tests:** none of the 9 significant (Holm p = 1.00).
+- **One secondary signal:** B+E on break acceleration, test ΔR² +0.106 [0.013, 0.236], uncorrected p 0.012.
+  Its CV gain was −0.014, and it is one of about 15 secondary comparisons. It is treated as likely chance.
+- **Study 2 replicates Study 1's null.**
+
+## 7. Results: uncertainty and abstention (both studies)
+
+| | Study 1 (DL, B+C) | Study 2 (DB, B+C) |
+| --- | --- | --- |
+| CV+ 80% coverage, train CV | 0.76 | 0.78 to 0.81 |
+| CV+ 90% coverage, train CV | 0.89 | 0.89 to 0.92 |
+| CV+ 80% coverage, test | 0.78 | 0.87 to 0.93 |
+| Width vs error (Spearman), train CV | −0.11 | −0.14 to −0.06 |
+| Bust AUC, train CV | 0.48 | 0.45 to 0.46 |
+
+Sources: `results/conformal_val.json`, `results/db/conformal_val.json`, `results/final.json`, `results/db/final.json`.
+
+- **Intervals are close to calibrated** in both studies.
+- **Width-based abstention fails in both studies.** Prospects with the widest intervals have *smaller* errors.
+  Abstaining raises the error of the kept prospects. This holds for the pre-registered rule, for the test-width
+  rule of Study 2, and mostly for normalized split conformal.
+- **The bust label is not predictable** from these models (AUC near 0.5).
+
+## 8. What Combine tracking does tell us (exploratory)
+
+*Reserved for the exploratory analyses. They are pre-specified in `DECISIONS.md` before they run,
+and labeled exploratory in every writeup.*
+
+## 9. Lessons for the writeups
+
+1. **Replicated null.** Two groups, different drills and outcomes, one pre-registered design: tracking adds nothing
+   over the baseline for these outcomes.
+2. **The baseline is weak too.** For DBs, Combine information as a whole explains about none of the NFL movement.
+3. **CV optimism.** LightGBM gained +0.079 in DL CV and lost on test.
+4. **Missing-drill flags are a trap.** They looked harmless in CV and drove the DL test loss.
+5. **Width-based abstention can invert.** Calibrated intervals still flagged the easiest prospects as uncertain.
+
+## 10. Limits
+
+- Small samples: 70 and 57 training prospects; 18 and 15 test prospects. Test CIs are wide.
+- Three draft classes; 2025 prospects have one season of NFL play.
+- Outcomes are movement proxies, not measures of player value.
+- Single seed (2027) by design.
+
+## Revision history
+
+| Revision | Date | Change |
+| --- | --- | --- |
+| 0.1 | 2026-10-18 | First draft: Studies 1 and 2 |

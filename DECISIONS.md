@@ -190,3 +190,26 @@ Allowed by PREREG_DB Section 6 (a drill leaves a family when its traces show the
   - Abstention (primary rule, B+C): fails for `break_accel` (MAE kept 0.122 vs abstained 0.114) and `tackle_any`
     (0.0138 vs 0.0086); no abstention for `break_speed` (all intervals the same width). CV+ 80% coverage on test
     0.87 to 0.93.
+
+## 2026-10-18: Exploratory Study 3 "What Combine tracking does tell you" (pre-specified before running)
+
+Requested by the owner after Studies 1 and 2 were null. **Exploratory**: no sealed test set; evidence is
+repeated CV plus a permutation test. Written before any of these analyses runs. Results go in
+`reports/phase8report.md` Section 8 and `results/explore/`.
+
+- **Population:** every Combine prospect (all positions) with a tracked `FORTY_YARD_DASH`, **excluding the 33 test
+  prospects of Studies 1 and 2**, so no sealed prospect is reused.
+- **Tracked-40 features (T40):** start_accel, t_2yd, t_5yd, peak_speed, duration, path_eff, from the attempt with
+  the highest peak speed (Study 1 code and rule).
+- **E1 Validity:** CV R² of the stopwatch 40 and 10-yd split predicted from T40 alone (elastic net).
+- **E2 Reliability and overlap (descriptive):** per T40 feature, test-retest Spearman between a prospect's first two
+  attempts, and the largest |Spearman| with any stopwatch time.
+- **E3 Draft value:** outcome log draft pick (undrafted = 260). Baseline: position and draft-year dummies, height,
+  weight, arm length, 40, 10-yd split, vertical, broad jump (median + missing indicator). Compare baseline + T40.
+- **E4 Career starts:** outcome career games started per available season (2023 class 3, 2024 class 2, 2025 class
+  1). Baseline: the E3 baseline plus log pick and undrafted. Compare baseline + T40.
+- **Method for E3 and E4:** elastic net (Study 1 grids), nested repeated stratified CV (10 × 5 outer, stratified by
+  position × draft year; 5-fold inner). Paired ΔR² per repeat. Permutation test: T40 rows permuted jointly, 200
+  permutations, hyperparameters fixed at the full-sample tuning.
+- **Criterion, fixed now:** "positive" for E3 or E4 if mean ΔR² > 0, the gain is positive in at least 9 of 10
+  repeats, and the Holm-adjusted (across E3 and E4) permutation p < 0.05. Anything else is reported as null.

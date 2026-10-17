@@ -138,6 +138,117 @@ def run(models=MODELS, n_repeats: int | None = None) -> pl.DataFrame:
 
 # ---------- summaries ----------
 
+# ---------- exploratory variant: normalized split conformal (DECISIONS 2026-10-17, post hoc) ----------
+
+NORM_PATH = io.ROOT / "data" / "interim" / "conformal_normalized_val.parquet"
+DIFF_COVS = ["log_n_plays", "year_2024", "year_2025", "undrafted", "log_pick", "n_missing_drills"]
+
+
+def difficulty_frame(p: pl.DataFrame, X: pl.DataFrame, outcome: str):
+    """Covariates for the difficulty model (no tracking features, no outcome values)."""
+    n_col = {PRIMARY: "n_first_step_accel", SECONDARY: "n_player_get_off"}[outcome]
+    miss = [c for c in X.columns if c.startswith("miss__")]
+    z = (X.select("nfl_id", "year_2024", "year_2025", "undrafted", "log_pick",
+                  pl.sum_horizontal(miss).alias("n_missing_drills"))
+          .join(p.select("nfl_id", pl.col(n_col).cast(pl.Float64).log().alias("log_n_plays")), on="nfl_id"))
+    return z.to_pandas().set_index("nfl_id")[DIFF_COVS]
+
+
+def fit_difficulty(Z, abs_resid: np.ndarray, y_sd: float):
+    from sklearn.linear_model import Ridge
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+    return make_pipeline(StandardScaler(), Ridge(alpha=1.0)).fit(Z, np.log(abs_resid + 0.01 * y_sd))
+
+
+def normalized_split(est, Xtr, ytr, Ztr, Xva, Zva, seed: int) -> dict:
+    n = len(ytr)
+    perm = np.random.default_rng(seed).permutation(n)
+    n_cal = int(round(n * CAL_SHARE))
+    cal, prop = perm[:n_cal], perm[n_cal:]
+    Xp, yp, Zp = Xtr.iloc[prop], ytr[prop], Ztr.iloc[prop]
+    oof = np.empty(len(prop))
+    for a, b in KFold(K_CVPLUS, shuffle=True, random_state=seed).split(Xp):
+        oof[b] = yp[b] - clone(est).fit(Xp.iloc[a], yp[a]).predict(Xp.iloc[b])
+    diff = fit_difficulty(Zp, np.abs(oof), float(np.std(yp)))
+    m = clone(est).fit(Xp, yp)
+    sig_cal = np.exp(diff.predict(Ztr.iloc[cal]))
+    scores = np.abs(ytr[cal] - m.predict(Xtr.iloc[cal])) / sig_cal
+    pred, sig = m.predict(Xva), np.exp(diff.predict(Zva))
+    out = dict(pred=pred, sigma=sig, n_cal=n_cal)
+    for lv in LEVELS:
+        q = _kth(scores, int(np.ceil((n_cal + 1) * lv)))
+        out[f"nsp_lo_{lv}"], out[f"nsp_hi_{lv}"] = pred - q * sig, pred + q * sig
+    return out
+
+
+def run_normalized(models=MODELS, n_repeats: int | None = None) -> pl.DataFrame:
+    seed = io.config()["seed"]
+    p = pl.read_parquet(io.ROOT / "data" / "interim" / "prospects.parquet").filter(pl.col("split") == "train")
+    train_ids = p["nfl_id"].to_list()
+    feats = pl.read_parquet(io.ROOT / "data" / "interim" / "features.parquet")
+    plays = pl.read_parquet(PLAYS_CACHE).filter(pl.col("nfl_id").is_in(train_ids))
+    X = design(p, feats)
+    cols = {"trk": [c for c in feats.columns if c != "nfl_id"], "miss": [c for c in X.columns if c.startswith("miss__")]}
+    Z = {o: difficulty_frame(p, X, o) for o in (PRIMARY, SECONDARY)}
+    Xpd = X.to_pandas().set_index("nfl_id")
+    recs = []
+    for rep, fold, tr, va in cv_folds(p, seed):
+        if n_repeats is not None and rep >= n_repeats:
+            break
+        ys = fold_scores(plays, tr, train_ids)
+        for o in (PRIMARY, SECONDARY):
+            tr_o = [i for i in tr if ys[o].get(i) is not None]
+            va_o = [i for i in va if ys[o].get(i) is not None]
+            ytr = np.array([ys[o][i] for i in tr_o])
+            for (learner, fs), build in models.items():
+                gs = build(fs, cols, seed).fit(Xpd.loc[tr_o], ytr)
+                r = normalized_split(clone(gs.best_estimator_), Xpd.loc[tr_o], ytr, Z[o].loc[tr_o],
+                                     Xpd.loc[va_o], Z[o].loc[va_o], seed + 1000 * rep + fold)
+                for j, i in enumerate(va_o):
+                    rec = dict(outcome=o, learner=learner, feature_set=fs, repeat=rep, fold=fold, nfl_id=i,
+                               y=float(ys[o][i]), pred=float(r["pred"][j]), sigma=float(r["sigma"][j]), n_cal=r["n_cal"])
+                    for lv in LEVELS:
+                        rec[f"nsp_lo_{lv}"], rec[f"nsp_hi_{lv}"] = float(r[f"nsp_lo_{lv}"][j]), float(r[f"nsp_hi_{lv}"][j])
+                    recs.append(rec)
+        print(f"repeat {rep} fold {fold} done", flush=True)
+    return pl.DataFrame(recs)
+
+
+def summarize_normalized(rows: pl.DataFrame) -> dict:
+    out = {}
+    for (o, l, f), g in sorted(rows.group_by("outcome", "learner", "feature_set"), key=lambda kv: kv[0]):
+        y, pred = g["y"].to_numpy(), g["pred"].to_numpy()
+        res = {}
+        for lv in LEVELS:
+            cov = lambda r: float(np.mean((r["y"].to_numpy() >= r[f"nsp_lo_{lv}"].to_numpy())
+                                          & (r["y"].to_numpy() <= r[f"nsp_hi_{lv}"].to_numpy())))
+            cm, cs = _per_repeat(g, cov)
+            w = (g[f"nsp_hi_{lv}"] - g[f"nsp_lo_{lv}"]).to_numpy()
+            res[f"nsp_{lv}"] = dict(coverage_mean=cm, coverage_sd=cs, target=lv,
+                                    width_mean=round(float(np.mean(w[np.isfinite(w)])), 4),
+                                    width_sd_across_players=round(float(np.std(w[np.isfinite(w)])), 4),
+                                    infinite=int((~np.isfinite(w)).sum()))
+        w = (g[f"nsp_hi_{ABSTAIN_LEVEL}"] - g[f"nsp_lo_{ABSTAIN_LEVEL}"]).to_numpy()
+        thr = float(np.quantile(w, KEEP))
+        keep = w <= thr
+        err = np.abs(y - pred)
+        inside = (y >= g[f"nsp_lo_{ABSTAIN_LEVEL}"].to_numpy()) & (y <= g[f"nsp_hi_{ABSTAIN_LEVEL}"].to_numpy())
+        sp = lambda r: float(pl.DataFrame(dict(w=(r[f"nsp_hi_{ABSTAIN_LEVEL}"] - r[f"nsp_lo_{ABSTAIN_LEVEL}"]).to_numpy(),
+                                               e=np.abs(r["y"].to_numpy() - r["pred"].to_numpy())))
+                             .select(pl.corr("w", "e", method="spearman")).item())
+        gap = lambda r: (lambda w_, e_: float(e_[w_ > np.quantile(w_, KEEP)].mean() - e_[w_ <= np.quantile(w_, KEEP)].mean()))(
+            (r[f"nsp_hi_{ABSTAIN_LEVEL}"] - r[f"nsp_lo_{ABSTAIN_LEVEL}"]).to_numpy(), np.abs(r["y"].to_numpy() - r["pred"].to_numpy()))
+        res["abstention"] = dict(
+            interval=f"nsp_{ABSTAIN_LEVEL}", width_threshold=round(thr, 4), kept_share=round(float(keep.mean()), 3),
+            mae_kept=round(float(err[keep].mean()), 4), mae_abstained=round(float(err[~keep].mean()), 4),
+            coverage_kept=round(float(inside[keep].mean()), 3), coverage_abstained=round(float(inside[~keep].mean()), 3),
+            spearman_width_vs_error=round(float(pl.DataFrame(dict(w=w, e=err)).select(pl.corr("w", "e", method="spearman")).item()), 3),
+            spearman_per_repeat=_per_repeat(g, sp), mae_gap_abstained_minus_kept_per_repeat=_per_repeat(g, gap))
+        out.setdefault(o, {}).setdefault(l, {})[f] = res
+    return out
+
+
 def _per_repeat(g: pl.DataFrame, fn) -> tuple[float, float]:
     vals = [fn(r) for _, r in g.group_by("repeat")]
     return round(float(np.mean(vals)), 4), round(float(np.std(vals, ddof=1)), 4)
@@ -203,6 +314,28 @@ def main(summarize_only: bool = False) -> None:
     print(json.dumps(res["results"], indent=2))
 
 
+def main_normalized() -> None:
+    t0 = time.time()
+    rows = run_normalized()
+    rows.write_parquet(NORM_PATH)
+    res = dict(
+        note=("EXPLORATORY, post hoc (DECISIONS 2026-10-17). Normalized split conformal; difficulty model on "
+              "non-tracking covariates. Validation inside the 70 training prospects. Test set not used."),
+        covariates=DIFF_COVS, levels=list(LEVELS), keep=KEEP, abstention_level=ABSTAIN_LEVEL,
+        success_criterion=("primary outcome, enet B+C: mae_abstained > mae_kept and "
+                           "spearman_width_vs_error > 0"),
+        results=summarize_normalized(rows),
+        runtime_s=round(time.time() - t0, 1),
+    )
+    g = res["results"][PRIMARY]["enet"]["B+C"]["abstention"]
+    res["success"] = bool(g["mae_abstained"] > g["mae_kept"] and g["spearman_width_vs_error"] > 0)
+    (io.ROOT / "results" / "conformal_normalized_val.json").write_text(json.dumps(res, indent=2))
+    print(json.dumps(res, indent=2))
+
+
 if __name__ == "__main__":
     import sys
-    main(summarize_only="--summarize" in sys.argv)
+    if "--normalized" in sys.argv:
+        main_normalized()
+    else:
+        main(summarize_only="--summarize" in sys.argv)

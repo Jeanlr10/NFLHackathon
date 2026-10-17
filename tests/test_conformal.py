@@ -65,3 +65,18 @@ def test_p_below_is_a_probability_and_monotone():
     p = p_below(mu, e, 0.0)
     assert np.allclose(p, [0.5, 0.0])
     assert p_below(mu, e, 10.0).tolist() == [1.0, 1.0]
+
+
+def test_normalized_split_tracks_heteroscedastic_noise():
+    from src.conformal import normalized_split
+    rng = np.random.default_rng(5)
+    n, m = 300, 2000
+    X = rng.normal(size=(n + m, 2))
+    z = rng.uniform(0, 1, size=n + m)                       # noise grows with z
+    y = X @ [1.0, 0.5] + rng.normal(size=n + m) * (0.1 + 2 * z)
+    Xd, Zd = pd.DataFrame(X), pd.DataFrame({"z": z})
+    r = normalized_split(LinearRegression(), Xd.iloc[:n], y[:n], Zd.iloc[:n], Xd.iloc[n:], Zd.iloc[n:], seed=0)
+    yn = y[n:]
+    cov = np.mean((yn >= r["nsp_lo_0.8"]) & (yn <= r["nsp_hi_0.8"]))
+    assert 0.75 < cov < 0.86
+    assert np.corrcoef(r["sigma"], z[n:])[0, 1] > 0.9

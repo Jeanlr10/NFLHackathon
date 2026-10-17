@@ -102,3 +102,7 @@ the one reported as pre-registered. Exactly one variant is specified here, befor
 - **Same models and outcomes as Phase 5. Success criterion, fixed now:** abstained prospects have a larger mean
   absolute error than kept ones on the primary outcome for the B+C elastic net, with Spearman(width, |error|) > 0.
   If it fails, the result is reported as a second null and Phase 6 proceeds with the PREREG rule only.
+- **Result (train CV, `results/conformal_normalized_val.json`).** Meets the pre-set criterion narrowly for the
+  primary pair: B+C elastic net, primary outcome, MAE abstained 0.341 vs kept 0.296, Spearman(width, |error|) 0.063
+  (per repeat 0.066 ± 0.068). Coverage 0.80 / 0.91; mean 80% width 1.30 vs 1.02 for CV+. It does not hold for
+  LightGBM or the secondary outcome. It is carried into Phase 6 as an exploratory secondary analysis, unchanged.

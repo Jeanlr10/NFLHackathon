@@ -152,3 +152,15 @@ The recipe lists four figures. Where it leaves a choice open, these are the defi
 
 All figures use grayscale styling (line style and marker, not color, carry meaning). Alt text in
 `figures/alt_text.json`.
+
+## 2026-10-18: Study 2 (DB) Phase 3 QA: backpedal drills leave the change-of-direction family
+
+Owner approved the DB QA plots (`figures/qa_db/`, gitignored) and this reassignment, before any DB model was fit.
+Allowed by PREREG_DB Section 6 (a drill leaves a family when its traces show the movement is absent).
+
+- **What:** `BACK_PEDAL_AND_TRANSITION_45_DEGREE_REACTION` and `BACK_PEDAL_AND_90_DEGREE_BREAK_TO_BALL` leave the
+  change-of-direction family. They stay in start and efficiency. Tracking features: 57 → 49.
+- **Why:** the cut detector found no cut in 66% (45°) and 81% (90°) of their traces. The QA plots show rounded turns
+  spread over about 1 s, and the drills' key event is a hip turn (body orientation), which the path does not
+  show. Their cut features would be mostly imputed. Box, W, and both Teryl Austin drills show clean cuts.
+- **Not changed:** feature code, thresholds, other drills, and the other families.

@@ -1,0 +1,94 @@
+{
+  "db_prospects": 122,
+  "prospects_with_any_trace": 122,
+  "eligible_with_any_trace": 72,
+  "traces": 1148,
+  "short_traces": 0,
+  "traces_by_drill": {
+    "BACK_PEDAL_AND_90_DEGREE_BREAK_TO_BALL": 124,
+    "BACK_PEDAL_AND_TRANSITION_45_DEGREE_REACTION": 241,
+    "BOX_DRILL": 125,
+    "FORTY_YARD_DASH": 195,
+    "GAUNTLET_DRILL": 123,
+    "TERYL_AUSTIN_DRILL_1": 103,
+    "TERYL_AUSTIN_DRILL_2": 113,
+    "W_DRILL": 124
+  },
+  "cuts_by_drill": {
+    "TERYL_AUSTIN_DRILL_1": {
+      "median": 1.0,
+      "share_zero": 0.0
+    },
+    "W_DRILL": {
+      "median": 3.0,
+      "share_zero": 0.0
+    },
+    "TERYL_AUSTIN_DRILL_2": {
+      "median": 1.0,
+      "share_zero": 0.0
+    },
+    "BOX_DRILL": {
+      "median": 3.0,
+      "share_zero": 0.0
+    },
+    "BACK_PEDAL_AND_90_DEGREE_BREAK_TO_BALL": {
+      "median": 0.0,
+      "share_zero": 0.806
+    },
+    "BACK_PEDAL_AND_TRANSITION_45_DEGREE_REACTION": {
+      "median": 0.0,
+      "share_zero": 0.656
+    }
+  },
+  "t_5yd_undefined_by_drill": {
+    "BACK_PEDAL_AND_90_DEGREE_BREAK_TO_BALL": 0,
+    "FORTY_YARD_DASH": 0,
+    "BACK_PEDAL_AND_TRANSITION_45_DEGREE_REACTION": 0
+  },
+  "n_features": 49,
+  "features_by_family": {
+    "cod": 16,
+    "efficiency": 24,
+    "start": 9
+  },
+  "eligible_missing_by_drill": {
+    "BACK_PEDAL_AND_90_DEGREE_BREAK_TO_BALL": 0,
+    "BACK_PEDAL_AND_TRANSITION_45_DEGREE_REACTION": 0,
+    "BOX_DRILL": 0,
+    "FORTY_YARD_DASH": 11,
+    "GAUNTLET_DRILL": 1,
+    "TERYL_AUSTIN_DRILL_1": 12,
+    "TERYL_AUSTIN_DRILL_2": 4,
+    "W_DRILL": 0
+  },
+  "sensitivity_min_spearman_by_param": {
+    "cut_anglex0.5": 0.27,
+    "cut_anglex1.5": 0.764,
+    "cut_min_dispx0.5": 0.965,
+    "cut_min_dispx1.5": 0.9,
+    "cut_windowx0.5": 0.152,
+    "cut_windowx1.5": 0.143,
+    "onset_speedx0.5": 0.971,
+    "onset_speedx1.5": 0.917
+  },
+  "sensitivity_median_spearman_by_param": {
+    "cut_anglex0.5": 1.0,
+    "cut_anglex1.5": 1.0,
+    "cut_min_dispx0.5": 1.0,
+    "cut_min_dispx1.5": 1.0,
+    "cut_windowx0.5": 1.0,
+    "cut_windowx1.5": 1.0,
+    "onset_speedx0.5": 1.0,
+    "onset_speedx1.5": 1.0
+  },
+  "qa_plots": [
+    "qa_1_back_pedal_and_90_degree_break_to_ball.png",
+    "qa_2_back_pedal_and_transition_45_degree_reaction.png",
+    "qa_3_box_drill.png",
+    "qa_4_forty_yard_dash.png",
+    "qa_5_gauntlet_drill.png",
+    "qa_6_teryl_austin_drill_1.png",
+    "qa_7_teryl_austin_drill_2.png",
+    "qa_8_w_drill.png"
+  ]
+}

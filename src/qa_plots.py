@@ -16,7 +16,7 @@ N = 5
 OUT = io.ROOT / "figures" / "qa"
 
 
-def plot_trace(g: pl.DataFrame, path) -> None:
+def plot_trace(g: pl.DataFrame, path, start_drills=START_DRILLS, cod_drills=COD_DRILLS) -> None:
     x, y, s = g["x"].to_numpy(), g["y"].to_numpy(), g["s"].to_numpy()
     p = Params()
     f = trace_features(x, y, s, p)
@@ -33,7 +33,7 @@ def plot_trace(g: pl.DataFrame, path) -> None:
     a1.plot(x[on], y[on], "r*", ms=14, label="onset")
     for d, mk in [(2, "s"), (5, "D")]:
         hit = np.flatnonzero(disp[on:] >= d)
-        if len(hit) and drill in START_DRILLS:
+        if len(hit) and drill in start_drills:
             a1.plot(x[on + hit[0]], y[on + hit[0]], mk, mfc="none", mec="k", ms=10, label=f"{d} yd")
     a1.plot(x[cuts], y[cuts], "x", color="crimson", ms=12, mew=2.5, label="cut")
     a1.plot([x[0], x[-1]], [y[0], y[-1]], "k--", lw=0.8, label="straight line")
@@ -47,16 +47,16 @@ def plot_trace(g: pl.DataFrame, path) -> None:
     a2.plot(t, ds, label="ds/dt (yd/s²)", alpha=0.8)
     a2.axhline(0, color="gray", lw=0.5)
     w = round(p.start_window / DT)
-    if drill in START_DRILLS:
+    if drill in start_drills:
         a2.axvspan(t[on], t[min(on + w, len(t) - 1)], color="orange", alpha=0.15, label="start window")
     for c in cuts:
         a2.axvline(t[c], color="crimson", ls=":", lw=1.2)
     a2.plot(t[np.argmin(ds)], ds.min(), "v", color="purple", ms=9, label="peak decel")
     a2.set_xlabel("time (s)"); a2.legend(fontsize=7, loc="upper left")
     shown = {k: v for k, v in f.items() if np.isfinite(v)}
-    if drill not in START_DRILLS:
+    if drill not in start_drills:
         shown = {k: v for k, v in shown.items() if k not in ("start_accel", "t_2yd", "t_5yd")}
-    if drill not in COD_DRILLS:
+    if drill not in cod_drills:
         shown = {k: v for k, v in shown.items() if not k.startswith("cut_") and k not in ("n_cuts", "peak_decel")}
     a2.text(1.01, 1.0, "\n".join(f"{k} = {v:.2f}" for k, v in shown.items()), transform=a2.transAxes,
             va="top", fontsize=8, family="monospace")

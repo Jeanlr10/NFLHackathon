@@ -24,6 +24,10 @@ SHORT = {  # short names used in feature columns
     "FORTY_YARD_DASH": "forty", "FRONT_START_WAVE_DRILL_AND_LATERAL_REACTION": "wave",
     "FOUR_BAG_AGILITY_DRILL": "bag", "PASS_RUSH_DRILL": "rush", "RUN_AND_CLUB_DRILL": "club",
     "RUN_THE_HOOP_DRILL": "hoop", "BODY_CONTROL_DRILL": "body",
+    # Study 2 (DB)
+    "BACK_PEDAL_AND_TRANSITION_45_DEGREE_REACTION": "bp45", "BACK_PEDAL_AND_90_DEGREE_BREAK_TO_BALL": "bp90",
+    "W_DRILL": "w", "BOX_DRILL": "box", "GAUNTLET_DRILL": "gauntlet", "TERYL_AUSTIN_DRILL_1": "ta1",
+    "TERYL_AUSTIN_DRILL_2": "ta2",
 }
 FAMILY = {"start": ["start_accel", "t_2yd", "t_5yd"],
           "cod": ["peak_decel", "cut_entry_speed", "cut_speed_kept", "cut_exit_accel"],
@@ -111,7 +115,8 @@ def per_trace(T: pl.DataFrame, p: Params = Params()) -> pl.DataFrame:
     return pl.DataFrame(rows)
 
 
-def per_player(tr: pl.DataFrame) -> pl.DataFrame:
+def per_player(tr: pl.DataFrame, start: list[str] = START_DRILLS, cod: list[str] = COD_DRILLS,
+               drills: list[str] = ALL_DRILLS) -> pl.DataFrame:
     """Wide table, one row per player. Mean over attempts; the 40 uses the attempt with the highest peak speed.
     Only the family features PREREG assigns to each drill are kept."""
     forty = (tr.filter(pl.col("drill_name") == "FORTY_YARD_DASH").sort("peak_speed", descending=True, nulls_last=True)
@@ -121,11 +126,11 @@ def per_player(tr: pl.DataFrame) -> pl.DataFrame:
     agg = pl.concat([forty.select("nfl_id", "drill_name", *feats),
                      rest.group_by("nfl_id", "drill_name").agg([pl.col(k).mean() for k in feats])])
     cols = []
-    for d in ALL_DRILLS:
+    for d in drills:
         keep = list(FAMILY["efficiency"])
-        if d in START_DRILLS:
+        if d in start:
             keep += FAMILY["start"]
-        if d in COD_DRILLS:
+        if d in cod:
             keep += FAMILY["cod"]
         cols.append(agg.filter(pl.col("drill_name") == d)
                        .select("nfl_id", *[pl.col(k).alias(f"{SHORT[d]}__{k}") for k in keep]))
@@ -140,9 +145,9 @@ def family_of(col: str) -> str:
     return next(f for f, ks in FAMILY.items() if k in ks)
 
 
-def load_traces(group: str = "DL") -> pl.DataFrame:
+def load_traces(group: str = "DL", drills: list[str] = ALL_DRILLS) -> pl.DataFrame:
     ids = io.combine_results().filter(pl.col("combine_position") == group).select("nfl_id")
-    return io.combine_tracking().join(ids, on="nfl_id").filter(pl.col("drill_name").is_in(ALL_DRILLS))
+    return io.combine_tracking().join(ids, on="nfl_id").filter(pl.col("drill_name").is_in(drills))
 
 
 def main() -> None:

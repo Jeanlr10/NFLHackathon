@@ -14,3 +14,4 @@ reports/**/*.blg
 reports/**/*.fdb_latexmk
 reports/**/*.fls
 reports/**/*.run.xml
+figures/qa_db/

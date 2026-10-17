@@ -124,3 +124,10 @@ the one reported as pre-registered. Exactly one variant is specified here, befor
   (MAE of kept prospects as the widest CV+ intervals are dropped) is descriptive only.
 - **Models on test.** Every Phase 4 model (enet B, B+F, B+C, B+C_noflags, B+E; LightGBM B, B+F) for both outcomes.
   Only enet B+C vs B on the primary outcome is confirmatory.
+- **Result (run once, `results/final.json`; no changes after).** Primary: test ΔR² (enet B+C − B) = −0.185,
+  95% CI [−0.451, −0.021]; R² B 0.067, B+C −0.118. Tracking composites hurt on the 18 test prospects. B+C without
+  the missing-drill flags: ΔR² −0.010 [−0.046, 0.043], so most of the loss comes from the flags (observation only;
+  not acted on). Family permutation tests: no family significant (Holm p 0.72 for all three). The PREREG CV+
+  abstention threshold from train CV abstained on 0 of 18 test prospects for the enet models (full-train intervals
+  are narrower than fold intervals). Exploratory normalized variant (B+C, primary): MAE abstained 0.40 (n = 4) vs
+  kept 0.31 (n = 14), same direction as train CV, too few prospects to read much into.

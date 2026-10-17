@@ -1,0 +1,1024 @@
+{
+  "note": "Phase 6, run once on the 18 sealed test prospects. Thresholds and hyperparameters from train only.",
+  "test_hash": "eadebe5ceaee6b98",
+  "n_train": 70,
+  "n_test": 18,
+  "primary": {
+    "comparison": "enet B+C vs enet B, first_step_accel",
+    "gain_r2": -0.1854,
+    "gain_ci95": [
+      -0.4513,
+      -0.0214
+    ],
+    "r2_B": 0.0672,
+    "r2_BC": -0.1182,
+    "verdict": "negative (CI below 0)"
+  },
+  "outcomes": {
+    "first_step_accel": {
+      "n_test": 18,
+      "train_mean": -0.0786,
+      "bust_cutoff": -0.2702,
+      "models": {
+        "enet": {
+          "B": {
+            "r2": 0.0672,
+            "r2_ci": [
+              -0.0851,
+              0.1739
+            ],
+            "spearman": 0.4076
+          },
+          "B+F": {
+            "r2": -0.1491,
+            "r2_ci": [
+              -0.485,
+              0.0551
+            ],
+            "gain_r2": -0.2163,
+            "gain_ci": [
+              -0.4962,
+              -0.022
+            ],
+            "boot_share_gain_gt0": 0.0115,
+            "spearman": -0.0155
+          },
+          "B+C": {
+            "r2": -0.1182,
+            "r2_ci": [
+              -0.4541,
+              0.0943
+            ],
+            "gain_r2": -0.1854,
+            "gain_ci": [
+              -0.4513,
+              -0.0214
+            ],
+            "boot_share_gain_gt0": 0.0046,
+            "spearman": 0.1703
+          },
+          "B+C_noflags": {
+            "r2": 0.0568,
+            "r2_ci": [
+              -0.0475,
+              0.1307
+            ],
+            "gain_r2": -0.0104,
+            "gain_ci": [
+              -0.0457,
+              0.0434
+            ],
+            "boot_share_gain_gt0": 0.2919,
+            "spearman": 0.3787
+          },
+          "B+E": {
+            "r2": 0.0935,
+            "r2_ci": [
+              -0.0716,
+              0.2011
+            ],
+            "gain_r2": 0.0263,
+            "gain_ci": [
+              -0.0689,
+              0.1
+            ],
+            "boot_share_gain_gt0": 0.7331,
+            "spearman": 0.356
+          }
+        },
+        "lgbm": {
+          "B": {
+            "r2": 0.0697,
+            "r2_ci": [
+              -0.0789,
+              0.2206
+            ],
+            "spearman": 0.3779
+          },
+          "B+F": {
+            "r2": -0.0078,
+            "r2_ci": [
+              -0.1013,
+              0.0782
+            ],
+            "gain_r2": -0.0775,
+            "gain_ci": [
+              -0.1755,
+              0.0062
+            ],
+            "boot_share_gain_gt0": 0.0338,
+            "spearman": 0.2412
+          }
+        }
+      },
+      "tuning": {
+        "enet B": {
+          "alpha": 2.5118864315095824,
+          "l1_ratio": 0.01
+        },
+        "enet B+F": {
+          "alpha": 3.981071705534973,
+          "l1_ratio": 0.01
+        },
+        "enet B+C": {
+          "alpha": 3.981071705534973,
+          "l1_ratio": 0.01
+        },
+        "enet B+C_noflags": {
+          "alpha": 3.981071705534973,
+          "l1_ratio": 0.01
+        },
+        "lgbm B": {
+          "n_estimators": 10.0
+        },
+        "lgbm B+F": {
+          "n_estimators": 5.0
+        },
+        "enet B+E": {
+          "alpha": 2.5118864315095824,
+          "l1_ratio": 0.01
+        }
+      },
+      "conformal": {
+        "enet B": {
+          "cvp_0.8": {
+            "coverage": 0.8333,
+            "width_mean": 1.0506,
+            "target": 0.8
+          },
+          "cvp_0.9": {
+            "coverage": 0.8889,
+            "width_mean": 1.1697,
+            "target": 0.9
+          },
+          "spl_0.8": {
+            "coverage": 0.7778,
+            "width_mean": 0.9628,
+            "target": 0.8
+          },
+          "spl_0.9": {
+            "coverage": 0.8889,
+            "width_mean": 1.273,
+            "target": 0.9
+          },
+          "nsp_0.8": {
+            "coverage": 0.8889,
+            "width_mean": 1.8187,
+            "target": 0.8
+          },
+          "nsp_0.9": {
+            "coverage": 1.0,
+            "width_mean": 2.1381,
+            "target": 0.9
+          },
+          "abstention_cvp": {
+            "threshold_from_train_cv": 1.0651,
+            "kept": 18,
+            "abstained": 0,
+            "mae_kept": 0.3059,
+            "mae_abstained": null
+          },
+          "abstention_nsp_exploratory": {
+            "threshold_from_train_cv": 1.3637,
+            "kept": 13,
+            "abstained": 5,
+            "mae_kept": 0.2783,
+            "mae_abstained": 0.366
+          },
+          "bust": {
+            "n_bust": 5,
+            "n": 18,
+            "auc": 0.6308,
+            "brier": 0.1918,
+            "brier_constant_one_third": 0.2037
+          },
+          "abstention_curve_cvp": [
+            {
+              "abstained": 0,
+              "mae_kept": 0.3059
+            },
+            {
+              "abstained": 1,
+              "mae_kept": 0.2924
+            },
+            {
+              "abstained": 2,
+              "mae_kept": 0.2908
+            },
+            {
+              "abstained": 3,
+              "mae_kept": 0.2636
+            },
+            {
+              "abstained": 4,
+              "mae_kept": 0.2539
+            },
+            {
+              "abstained": 5,
+              "mae_kept": 0.2162
+            },
+            {
+              "abstained": 6,
+              "mae_kept": 0.196
+            },
+            {
+              "abstained": 7,
+              "mae_kept": 0.2047
+            },
+            {
+              "abstained": 8,
+              "mae_kept": 0.1963
+            },
+            {
+              "abstained": 9,
+              "mae_kept": 0.1538
+            },
+            {
+              "abstained": 10,
+              "mae_kept": 0.1693
+            },
+            {
+              "abstained": 11,
+              "mae_kept": 0.1517
+            },
+            {
+              "abstained": 12,
+              "mae_kept": 0.1739
+            },
+            {
+              "abstained": 13,
+              "mae_kept": 0.191
+            },
+            {
+              "abstained": 14,
+              "mae_kept": 0.2049
+            },
+            {
+              "abstained": 15,
+              "mae_kept": 0.1673
+            }
+          ]
+        },
+        "enet B+C": {
+          "cvp_0.8": {
+            "coverage": 0.7778,
+            "width_mean": 1.0214,
+            "target": 0.8
+          },
+          "cvp_0.9": {
+            "coverage": 0.8333,
+            "width_mean": 1.1421,
+            "target": 0.9
+          },
+          "spl_0.8": {
+            "coverage": 0.7222,
+            "width_mean": 0.9059,
+            "target": 0.8
+          },
+          "spl_0.9": {
+            "coverage": 0.8333,
+            "width_mean": 1.2636,
+            "target": 0.9
+          },
+          "nsp_0.8": {
+            "coverage": 0.8333,
+            "width_mean": 1.9054,
+            "target": 0.8
+          },
+          "nsp_0.9": {
+            "coverage": 0.9444,
+            "width_mean": 2.8624,
+            "target": 0.9
+          },
+          "abstention_cvp": {
+            "threshold_from_train_cv": 1.0485,
+            "kept": 18,
+            "abstained": 0,
+            "mae_kept": 0.3307,
+            "mae_abstained": null
+          },
+          "abstention_nsp_exploratory": {
+            "threshold_from_train_cv": 1.3974,
+            "kept": 14,
+            "abstained": 4,
+            "mae_kept": 0.306,
+            "mae_abstained": 0.4
+          },
+          "bust": {
+            "n_bust": 5,
+            "n": 18,
+            "auc": 0.4846,
+            "brier": 0.2061,
+            "brier_constant_one_third": 0.2037
+          },
+          "abstention_curve_cvp": [
+            {
+              "abstained": 0,
+              "mae_kept": 0.3307
+            },
+            {
+              "abstained": 1,
+              "mae_kept": 0.3489
+            },
+            {
+              "abstained": 2,
+              "mae_kept": 0.361
+            },
+            {
+              "abstained": 3,
+              "mae_kept": 0.3785
+            },
+            {
+              "abstained": 4,
+              "mae_kept": 0.3998
+            },
+            {
+              "abstained": 5,
+              "mae_kept": 0.4248
+            },
+            {
+              "abstained": 6,
+              "mae_kept": 0.4591
+            },
+            {
+              "abstained": 7,
+              "mae_kept": 0.4316
+            },
+            {
+              "abstained": 8,
+              "mae_kept": 0.4467
+            },
+            {
+              "abstained": 9,
+              "mae_kept": 0.4171
+            },
+            {
+              "abstained": 10,
+              "mae_kept": 0.4357
+            },
+            {
+              "abstained": 11,
+              "mae_kept": 0.434
+            },
+            {
+              "abstained": 12,
+              "mae_kept": 0.4288
+            },
+            {
+              "abstained": 13,
+              "mae_kept": 0.4092
+            },
+            {
+              "abstained": 14,
+              "mae_kept": 0.4726
+            },
+            {
+              "abstained": 15,
+              "mae_kept": 0.5316
+            }
+          ]
+        },
+        "lgbm B+F": {
+          "cvp_0.8": {
+            "coverage": 0.8333,
+            "width_mean": 1.0173,
+            "target": 0.8
+          },
+          "cvp_0.9": {
+            "coverage": 0.8333,
+            "width_mean": 1.1569,
+            "target": 0.9
+          },
+          "spl_0.8": {
+            "coverage": 0.8333,
+            "width_mean": 1.0146,
+            "target": 0.8
+          },
+          "spl_0.9": {
+            "coverage": 0.8889,
+            "width_mean": 1.2288,
+            "target": 0.9
+          },
+          "nsp_0.8": {
+            "coverage": 0.8889,
+            "width_mean": 1.5985,
+            "target": 0.8
+          },
+          "nsp_0.9": {
+            "coverage": 0.8889,
+            "width_mean": 1.8495,
+            "target": 0.9
+          },
+          "abstention_cvp": {
+            "threshold_from_train_cv": 1.0398,
+            "kept": 18,
+            "abstained": 0,
+            "mae_kept": 0.3147,
+            "mae_abstained": null
+          },
+          "abstention_nsp_exploratory": {
+            "threshold_from_train_cv": 1.3523,
+            "kept": 13,
+            "abstained": 5,
+            "mae_kept": 0.308,
+            "mae_abstained": 0.2987
+          },
+          "bust": {
+            "n_bust": 5,
+            "n": 18,
+            "auc": 0.7231,
+            "brier": 0.195,
+            "brier_constant_one_third": 0.2037
+          },
+          "abstention_curve_cvp": [
+            {
+              "abstained": 0,
+              "mae_kept": 0.3147
+            },
+            {
+              "abstained": 1,
+              "mae_kept": 0.3056
+            },
+            {
+              "abstained": 2,
+              "mae_kept": 0.3229
+            },
+            {
+              "abstained": 3,
+              "mae_kept": 0.3178
+            },
+            {
+              "abstained": 4,
+              "mae_kept": 0.2844
+            },
+            {
+              "abstained": 5,
+              "mae_kept": 0.3049
+            },
+            {
+              "abstained": 6,
+              "mae_kept": 0.3119
+            },
+            {
+              "abstained": 7,
+              "mae_kept": 0.3239
+            },
+            {
+              "abstained": 8,
+              "mae_kept": 0.2796
+            },
+            {
+              "abstained": 9,
+              "mae_kept": 0.2995
+            },
+            {
+              "abstained": 10,
+              "mae_kept": 0.3132
+            },
+            {
+              "abstained": 11,
+              "mae_kept": 0.3289
+            },
+            {
+              "abstained": 12,
+              "mae_kept": 0.3001
+            },
+            {
+              "abstained": 13,
+              "mae_kept": 0.2447
+            },
+            {
+              "abstained": 14,
+              "mae_kept": 0.2717
+            },
+            {
+              "abstained": 15,
+              "mae_kept": 0.2804
+            }
+          ]
+        }
+      }
+    },
+    "player_get_off": {
+      "n_test": 18,
+      "train_mean": 0.0107,
+      "bust_cutoff": -0.021,
+      "models": {
+        "enet": {
+          "B": {
+            "r2": 0.054,
+            "r2_ci": [
+              -0.2316,
+              0.2944
+            ],
+            "spearman": 0.2116
+          },
+          "B+F": {
+            "r2": -0.0729,
+            "r2_ci": [
+              -0.4517,
+              0.2583
+            ],
+            "gain_r2": -0.1269,
+            "gain_ci": [
+              -0.3496,
+              0.0775
+            ],
+            "boot_share_gain_gt0": 0.1259,
+            "spearman": 0.0258
+          },
+          "B+C": {
+            "r2": 0.0287,
+            "r2_ci": [
+              -0.3286,
+              0.3288
+            ],
+            "gain_r2": -0.0253,
+            "gain_ci": [
+              -0.1578,
+              0.0857
+            ],
+            "boot_share_gain_gt0": 0.3554,
+            "spearman": 0.1909
+          },
+          "B+C_noflags": {
+            "r2": 0.0364,
+            "r2_ci": [
+              -0.2436,
+              0.279
+            ],
+            "gain_r2": -0.0176,
+            "gain_ci": [
+              -0.0487,
+              0.0135
+            ],
+            "boot_share_gain_gt0": 0.1401,
+            "spearman": 0.2095
+          },
+          "B+E": {
+            "r2": 0.128,
+            "r2_ci": [
+              -0.1109,
+              0.3431
+            ],
+            "gain_r2": 0.074,
+            "gain_ci": [
+              -0.0011,
+              0.1615
+            ],
+            "boot_share_gain_gt0": 0.9734,
+            "spearman": 0.2838
+          }
+        },
+        "lgbm": {
+          "B": {
+            "r2": -0.2326,
+            "r2_ci": [
+              -0.8078,
+              0.2456
+            ],
+            "spearman": 0.1538
+          },
+          "B+F": {
+            "r2": 0.0014,
+            "r2_ci": [
+              -0.3772,
+              0.3208
+            ],
+            "gain_r2": 0.234,
+            "gain_ci": [
+              -0.2771,
+              0.8134
+            ],
+            "boot_share_gain_gt0": 0.8097,
+            "spearman": -0.0072
+          }
+        }
+      },
+      "tuning": {
+        "enet B": {
+          "alpha": 1.0,
+          "l1_ratio": 0.01
+        },
+        "enet B+F": {
+          "alpha": 1.584893192461114,
+          "l1_ratio": 0.01
+        },
+        "enet B+C": {
+          "alpha": 1.584893192461114,
+          "l1_ratio": 0.01
+        },
+        "enet B+C_noflags": {
+          "alpha": 1.584893192461114,
+          "l1_ratio": 0.01
+        },
+        "lgbm B": {
+          "n_estimators": 150.0
+        },
+        "lgbm B+F": {
+          "n_estimators": 25.0
+        },
+        "enet B+E": {
+          "alpha": 1.0,
+          "l1_ratio": 0.01
+        }
+      },
+      "conformal": {
+        "enet B": {
+          "cvp_0.8": {
+            "coverage": 0.7222,
+            "width_mean": 0.168,
+            "target": 0.8
+          },
+          "cvp_0.9": {
+            "coverage": 0.7778,
+            "width_mean": 0.2166,
+            "target": 0.9
+          },
+          "spl_0.8": {
+            "coverage": 0.4444,
+            "width_mean": 0.139,
+            "target": 0.8
+          },
+          "spl_0.9": {
+            "coverage": 0.7778,
+            "width_mean": 0.2211,
+            "target": 0.9
+          },
+          "nsp_0.8": {
+            "coverage": 0.8333,
+            "width_mean": 0.2143,
+            "target": 0.8
+          },
+          "nsp_0.9": {
+            "coverage": 0.8889,
+            "width_mean": 0.3045,
+            "target": 0.9
+          },
+          "abstention_cvp": {
+            "threshold_from_train_cv": 0.1649,
+            "kept": 3,
+            "abstained": 15,
+            "mae_kept": 0.0803,
+            "mae_abstained": 0.0648
+          },
+          "abstention_nsp_exploratory": {
+            "threshold_from_train_cv": 0.2282,
+            "kept": 10,
+            "abstained": 8,
+            "mae_kept": 0.0672,
+            "mae_abstained": 0.0691
+          },
+          "bust": {
+            "n_bust": 7,
+            "n": 18,
+            "auc": 0.5714,
+            "brier": 0.2512,
+            "brier_constant_one_third": 0.2407
+          },
+          "abstention_curve_cvp": [
+            {
+              "abstained": 0,
+              "mae_kept": 0.0674
+            },
+            {
+              "abstained": 1,
+              "mae_kept": 0.0633
+            },
+            {
+              "abstained": 2,
+              "mae_kept": 0.0666
+            },
+            {
+              "abstained": 3,
+              "mae_kept": 0.071
+            },
+            {
+              "abstained": 4,
+              "mae_kept": 0.0698
+            },
+            {
+              "abstained": 5,
+              "mae_kept": 0.0748
+            },
+            {
+              "abstained": 6,
+              "mae_kept": 0.0774
+            },
+            {
+              "abstained": 7,
+              "mae_kept": 0.0775
+            },
+            {
+              "abstained": 8,
+              "mae_kept": 0.0784
+            },
+            {
+              "abstained": 9,
+              "mae_kept": 0.0797
+            },
+            {
+              "abstained": 10,
+              "mae_kept": 0.0811
+            },
+            {
+              "abstained": 11,
+              "mae_kept": 0.0918
+            },
+            {
+              "abstained": 12,
+              "mae_kept": 0.0844
+            },
+            {
+              "abstained": 13,
+              "mae_kept": 0.0856
+            },
+            {
+              "abstained": 14,
+              "mae_kept": 0.0751
+            },
+            {
+              "abstained": 15,
+              "mae_kept": 0.0803
+            }
+          ]
+        },
+        "enet B+C": {
+          "cvp_0.8": {
+            "coverage": 0.6667,
+            "width_mean": 0.1595,
+            "target": 0.8
+          },
+          "cvp_0.9": {
+            "coverage": 0.8333,
+            "width_mean": 0.2284,
+            "target": 0.9
+          },
+          "spl_0.8": {
+            "coverage": 0.3889,
+            "width_mean": 0.1339,
+            "target": 0.8
+          },
+          "spl_0.9": {
+            "coverage": 0.8333,
+            "width_mean": 0.2195,
+            "target": 0.9
+          },
+          "nsp_0.8": {
+            "coverage": 0.7778,
+            "width_mean": 0.1827,
+            "target": 0.8
+          },
+          "nsp_0.9": {
+            "coverage": 0.8889,
+            "width_mean": 0.2716,
+            "target": 0.9
+          },
+          "abstention_cvp": {
+            "threshold_from_train_cv": 0.1641,
+            "kept": 18,
+            "abstained": 0,
+            "mae_kept": 0.0679,
+            "mae_abstained": null
+          },
+          "abstention_nsp_exploratory": {
+            "threshold_from_train_cv": 0.2288,
+            "kept": 13,
+            "abstained": 5,
+            "mae_kept": 0.0694,
+            "mae_abstained": 0.0672
+          },
+          "bust": {
+            "n_bust": 7,
+            "n": 18,
+            "auc": 0.5909,
+            "brier": 0.2473,
+            "brier_constant_one_third": 0.2407
+          },
+          "abstention_curve_cvp": [
+            {
+              "abstained": 0,
+              "mae_kept": 0.0679
+            },
+            {
+              "abstained": 1,
+              "mae_kept": 0.0718
+            },
+            {
+              "abstained": 2,
+              "mae_kept": 0.0728
+            },
+            {
+              "abstained": 3,
+              "mae_kept": 0.0671
+            },
+            {
+              "abstained": 4,
+              "mae_kept": 0.0621
+            },
+            {
+              "abstained": 5,
+              "mae_kept": 0.0589
+            },
+            {
+              "abstained": 6,
+              "mae_kept": 0.0548
+            },
+            {
+              "abstained": 7,
+              "mae_kept": 0.0594
+            },
+            {
+              "abstained": 8,
+              "mae_kept": 0.0577
+            },
+            {
+              "abstained": 9,
+              "mae_kept": 0.0629
+            },
+            {
+              "abstained": 10,
+              "mae_kept": 0.0697
+            },
+            {
+              "abstained": 11,
+              "mae_kept": 0.0695
+            },
+            {
+              "abstained": 12,
+              "mae_kept": 0.0699
+            },
+            {
+              "abstained": 13,
+              "mae_kept": 0.0709
+            },
+            {
+              "abstained": 14,
+              "mae_kept": 0.0568
+            },
+            {
+              "abstained": 15,
+              "mae_kept": 0.0451
+            }
+          ]
+        },
+        "lgbm B+F": {
+          "cvp_0.8": {
+            "coverage": 0.7222,
+            "width_mean": 0.1693,
+            "target": 0.8
+          },
+          "cvp_0.9": {
+            "coverage": 0.8333,
+            "width_mean": 0.2362,
+            "target": 0.9
+          },
+          "spl_0.8": {
+            "coverage": 0.4444,
+            "width_mean": 0.1417,
+            "target": 0.8
+          },
+          "spl_0.9": {
+            "coverage": 0.6111,
+            "width_mean": 0.1512,
+            "target": 0.9
+          },
+          "nsp_0.8": {
+            "coverage": 0.5,
+            "width_mean": 0.1392,
+            "target": 0.8
+          },
+          "nsp_0.9": {
+            "coverage": 0.6667,
+            "width_mean": 0.1715,
+            "target": 0.9
+          },
+          "abstention_cvp": {
+            "threshold_from_train_cv": 0.1781,
+            "kept": 16,
+            "abstained": 2,
+            "mae_kept": 0.0682,
+            "mae_abstained": 0.0943
+          },
+          "abstention_nsp_exploratory": {
+            "threshold_from_train_cv": 0.2537,
+            "kept": 18,
+            "abstained": 0,
+            "mae_kept": 0.0737,
+            "mae_abstained": null
+          },
+          "bust": {
+            "n_bust": 7,
+            "n": 18,
+            "auc": 0.6169,
+            "brier": 0.2344,
+            "brier_constant_one_third": 0.2407
+          },
+          "abstention_curve_cvp": [
+            {
+              "abstained": 0,
+              "mae_kept": 0.0711
+            },
+            {
+              "abstained": 1,
+              "mae_kept": 0.0708
+            },
+            {
+              "abstained": 2,
+              "mae_kept": 0.0682
+            },
+            {
+              "abstained": 3,
+              "mae_kept": 0.0715
+            },
+            {
+              "abstained": 4,
+              "mae_kept": 0.0747
+            },
+            {
+              "abstained": 5,
+              "mae_kept": 0.0758
+            },
+            {
+              "abstained": 6,
+              "mae_kept": 0.0808
+            },
+            {
+              "abstained": 7,
+              "mae_kept": 0.0793
+            },
+            {
+              "abstained": 8,
+              "mae_kept": 0.0808
+            },
+            {
+              "abstained": 9,
+              "mae_kept": 0.0783
+            },
+            {
+              "abstained": 10,
+              "mae_kept": 0.085
+            },
+            {
+              "abstained": 11,
+              "mae_kept": 0.0779
+            },
+            {
+              "abstained": 12,
+              "mae_kept": 0.0852
+            },
+            {
+              "abstained": 13,
+              "mae_kept": 0.0676
+            },
+            {
+              "abstained": 14,
+              "mae_kept": 0.0629
+            },
+            {
+              "abstained": 15,
+              "mae_kept": 0.0588
+            }
+          ]
+        }
+      }
+    }
+  },
+  "family_permutation": {
+    "families": {
+      "start": {
+        "cv_r2_observed": 0.0365,
+        "null_mean": 0.0388,
+        "null_p95": 0.0491,
+        "gain_vs_null_mean": -0.0024,
+        "p": 0.6943,
+        "p_holm": 0.7163
+      },
+      "cod": {
+        "cv_r2_observed": 0.0365,
+        "null_mean": 0.0367,
+        "null_p95": 0.0473,
+        "gain_vs_null_mean": -0.0003,
+        "p": 0.2867,
+        "p_holm": 0.7163
+      },
+      "efficiency": {
+        "cv_r2_observed": 0.0365,
+        "null_mean": 0.0359,
+        "null_p95": 0.0462,
+        "gain_vs_null_mean": 0.0005,
+        "p": 0.2388,
+        "p_holm": 0.7163
+      }
+    },
+    "hyperparameters": {
+      "en__regressor__alpha": 3.981071705534973,
+      "en__regressor__l1_ratio": 0.01
+    },
+    "cv_folds": 50,
+    "permutations": 1000,
+    "note": "Train CV only. Each family's raw features permuted jointly across training prospects."
+  },
+  "bootstrap_draws": 10000,
+  "runtime_s": 220.2
+}

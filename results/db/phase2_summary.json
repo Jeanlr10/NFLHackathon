@@ -1,0 +1,67 @@
+{
+  "group": "DB",
+  "prospects": 122,
+  "link_status": {
+    "linked": 96,
+    "no_reg_plays": 26
+  },
+  "link_rate": 0.7869,
+  "unmatched": [
+    {
+      "draft_year": 2023,
+      "undrafted": true,
+      "len": 5
+    },
+    {
+      "draft_year": 2024,
+      "undrafted": false,
+      "len": 6
+    },
+    {
+      "draft_year": 2024,
+      "undrafted": true,
+      "len": 3
+    },
+    {
+      "draft_year": 2025,
+      "undrafted": false,
+      "len": 5
+    },
+    {
+      "draft_year": 2025,
+      "undrafted": true,
+      "len": 7
+    }
+  ],
+  "min_break_plays": 50,
+  "eligible": 72,
+  "eligible_by_year": {
+    "2023": 23,
+    "2024": 29,
+    "2025": 20
+  },
+  "train": 57,
+  "test": 15,
+  "train_hash": "0a15f058f41bface",
+  "test_hash": "fadbe0d1e41ca67b",
+  "test_by_year": {
+    "2023": 4,
+    "2024": 6,
+    "2025": 5
+  },
+  "outcome_available": {
+    "break_speed": 72,
+    "break_accel": 72,
+    "tackle_any": 72
+  },
+  "lined_up_positions": {
+    "CB": 27019,
+    "HIGH_SAFETY": 18345,
+    "SLOT_CB": 10539,
+    "OLB": 4639,
+    "MLB": 1178,
+    "EDGE": 1097,
+    "BOX_SAFETY": 210,
+    "INTERIOR_LINE": 103
+  }
+}

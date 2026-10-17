@@ -65,3 +65,19 @@ code before the first training run and not changed after:
 - 10% of encoder-training traces are held out only to monitor reconstruction loss. No early stopping.
 - Encoder training: 6,106 traces from all positions; the 201 traces of the 18 test-set DL prospects are excluded
   (`results/encoder_summary.json`). The PCA to 8 dimensions is fit inside each CV training fold.
+
+## 2026-10-17: Phase 5 implementation details (set in code before the first run)
+
+- **Validation.** Same outer CV as Phase 4 (10 × 5 folds over the 70 training prospects, outcome scores rebuilt
+  per fold). Intervals use only the outer training fold and are scored on the outer validation fold.
+- **Hyperparameters.** Tuned once per outer fold by the Phase 4 grid search, then held fixed for the CV+ fold
+  models and the split-conformal model (a full re-tune inside every CV+ fold would cost about 5× more).
+- **CV+** with 5 folds; my implementation matches MAPIE 1.5.0 `CrossConformalRegressor(method="plus")` exactly
+  (`tests/test_conformal.py`).
+- **Split conformal.** One third of the outer training fold (19 prospects) is the calibration set.
+- **Abstention.** Uses the CV+ 80% interval width, because split-conformal width is the same for every prospect
+  in a fold. Threshold = 70th percentile of the pooled validation widths (keeps 70%).
+- **Bust probability.** The share of the CV+ predictive set {fold-model prediction + signed residual} below the
+  bust cutoff (bottom third of the outer training fold's scores). AUC and Brier per repeat; reference Brier is a
+  constant 1/3.
+- **Models.** Elastic net B and B+C (primary pair) and LightGBM B+F (robustness check), for both outcomes.

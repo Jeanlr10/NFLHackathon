@@ -19,6 +19,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "mapie>=1.5.0",
     "pytest>=9.1.1",
 ]
 

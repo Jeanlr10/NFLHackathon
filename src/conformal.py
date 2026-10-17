@@ -1,0 +1,208 @@
+"""Phase 5: conformal prediction intervals, abstention, and the bust label (PREREG "Uncertainty", "Bust label").
+
+Own implementation of CV+ [barber2021] and split conformal [angelopoulos2021]; tests check CV+ against MAPIE.
+
+Validation (train only): inside each outer CV fold of src.models, the intervals are built from the outer
+training players only and evaluated on the outer validation players. Outcome scores are rebuilt per outer fold.
+
+Run: uv run python -m src.conformal   (writes results/conformal_val.json; per-player rows to data/interim/)
+"""
+import json
+import time
+
+import numpy as np
+import polars as pl
+from sklearn.base import clone
+from sklearn.metrics import roc_auc_score
+from sklearn.model_selection import KFold
+
+from src import io
+from src.models import EMB_PATH, design, elastic_net, fold_scores, lightgbm
+from src.prepare import PLAYS_CACHE, PRIMARY, SECONDARY
+from src.split import cv_folds
+
+LEVELS = (0.8, 0.9)
+K_CVPLUS = 5
+CAL_SHARE = 1 / 3          # split conformal: share of training players used for calibration
+KEEP = 0.70                # abstention keeps the 70% of prospects with the narrowest intervals
+BUST_Q = 1 / 3             # bust = bottom third of the training score distribution
+ABSTAIN_LEVEL = 0.8        # interval level whose width drives abstention
+MODELS = {("enet", "B"): elastic_net, ("enet", "B+C"): elastic_net, ("lgbm", "B+F"): lightgbm}
+ROWS_PATH = io.ROOT / "data" / "interim" / "conformal_val.parquet"
+
+
+# ---------- interval math (pure functions) ----------
+
+def _kth(v: np.ndarray, k: int) -> float:
+    """k-th smallest (1-based) of v; -inf if k < 1, +inf if k > len(v)."""
+    if k < 1:
+        return -np.inf
+    if k > len(v):
+        return np.inf
+    return float(np.partition(v, k - 1)[k - 1])
+
+
+def cv_plus_interval(mu_loo: np.ndarray, resid: np.ndarray, level: float) -> tuple[np.ndarray, np.ndarray]:
+    """CV+ (Barber et al. 2021, Sec. 3). mu_loo[j, i] = prediction for new point j from the model fit without
+    training point i's fold; resid[i] = |y_i - that model's prediction for i|. Returns (lower, upper)."""
+    n = len(resid)
+    a = 1 - level
+    k_lo, k_hi = int(np.floor(a * (n + 1))), int(np.ceil((1 - a) * (n + 1)))
+    lo = np.array([_kth(row - resid, k_lo) for row in mu_loo])
+    hi = np.array([_kth(row + resid, k_hi) for row in mu_loo])
+    return lo, hi
+
+
+def split_interval(pred: np.ndarray, cal_resid: np.ndarray, level: float) -> tuple[np.ndarray, np.ndarray]:
+    """Split conformal with absolute residuals: pred +/- the ceil((n+1) * level)-th smallest residual."""
+    q = _kth(np.abs(cal_resid), int(np.ceil((len(cal_resid) + 1) * level)))
+    return pred - q, pred + q
+
+
+def p_below(mu_loo: np.ndarray, signed_resid: np.ndarray, cutoff: float) -> np.ndarray:
+    """P(score < cutoff) from the CV+ predictive set {mu_loo[j, i] + e_i}."""
+    return np.mean(mu_loo + signed_resid[None, :] < cutoff, axis=1)
+
+
+# ---------- one outer fold ----------
+
+def fold_intervals(est, Xtr, ytr, Xva, seed: int) -> dict:
+    """est: an unfitted pipeline with fixed hyperparameters. Returns point predictions and intervals for Xva."""
+    n = len(ytr)
+    full = clone(est).fit(Xtr, ytr)
+    pred = full.predict(Xva)
+    # CV+
+    mu_loo = np.empty((len(Xva), n))
+    signed = np.empty(n)
+    for a, b in KFold(K_CVPLUS, shuffle=True, random_state=seed).split(Xtr):
+        m = clone(est).fit(Xtr.iloc[a], ytr[a])
+        signed[b] = ytr[b] - m.predict(Xtr.iloc[b])
+        mu_loo[:, b] = m.predict(Xva)[:, None]
+    out = dict(pred=pred, mu_loo=mu_loo, signed=signed)
+    for lv in LEVELS:
+        out[f"cvp_lo_{lv}"], out[f"cvp_hi_{lv}"] = cv_plus_interval(mu_loo, np.abs(signed), lv)
+    # split conformal
+    perm = np.random.default_rng(seed).permutation(n)
+    n_cal = int(round(n * CAL_SHARE))
+    cal, prop = perm[:n_cal], perm[n_cal:]
+    m = clone(est).fit(Xtr.iloc[prop], ytr[prop])
+    sp_pred = m.predict(Xva)
+    cal_resid = ytr[cal] - m.predict(Xtr.iloc[cal])
+    for lv in LEVELS:
+        out[f"spl_lo_{lv}"], out[f"spl_hi_{lv}"] = split_interval(sp_pred, cal_resid, lv)
+    out["n_cal"] = n_cal
+    return out
+
+
+def run(models=MODELS, n_repeats: int | None = None) -> pl.DataFrame:
+    seed = io.config()["seed"]
+    p = pl.read_parquet(io.ROOT / "data" / "interim" / "prospects.parquet").filter(pl.col("split") == "train")
+    train_ids = p["nfl_id"].to_list()
+    feats = pl.read_parquet(io.ROOT / "data" / "interim" / "features.parquet")
+    plays = pl.read_parquet(PLAYS_CACHE).filter(pl.col("nfl_id").is_in(train_ids))   # test players never read
+    X = design(p, feats)
+    cols = {"trk": [c for c in feats.columns if c != "nfl_id"], "miss": [c for c in X.columns if c.startswith("miss__")]}
+    if EMB_PATH.exists():
+        emb = pl.read_parquet(EMB_PATH)
+        X = X.join(emb, on="nfl_id", how="left")
+        cols["emb"] = [c for c in emb.columns if c != "nfl_id"]
+    Xpd = X.to_pandas().set_index("nfl_id")
+
+    recs = []
+    for rep, fold, tr, va in cv_folds(p, seed):
+        if n_repeats is not None and rep >= n_repeats:
+            break
+        ys = fold_scores(plays, tr, train_ids)
+        for o in (PRIMARY, SECONDARY):
+            tr_o = [i for i in tr if ys[o].get(i) is not None]
+            va_o = [i for i in va if ys[o].get(i) is not None]
+            ytr = np.array([ys[o][i] for i in tr_o])
+            cutoff = float(np.quantile(ytr, BUST_Q))
+            for (learner, fs), build in models.items():
+                gs = build(fs, cols, seed).fit(Xpd.loc[tr_o], ytr)      # tuning on the outer training fold
+                est = clone(gs.best_estimator_)                          # hyperparameters then held fixed
+                r = fold_intervals(est, Xpd.loc[tr_o], ytr, Xpd.loc[va_o], seed + 1000 * rep + fold)
+                pb = p_below(r["mu_loo"], r["signed"], cutoff)
+                for j, i in enumerate(va_o):
+                    rec = dict(outcome=o, learner=learner, feature_set=fs, repeat=rep, fold=fold, nfl_id=i,
+                               y=float(ys[o][i]), pred=float(r["pred"][j]), cutoff=cutoff,
+                               p_bust=float(pb[j]), n_train=len(tr_o), n_cal=r["n_cal"])
+                    for lv in LEVELS:
+                        for meth in ("cvp", "spl"):
+                            rec[f"{meth}_lo_{lv}"] = float(r[f"{meth}_lo_{lv}"][j])
+                            rec[f"{meth}_hi_{lv}"] = float(r[f"{meth}_hi_{lv}"][j])
+                    recs.append(rec)
+        print(f"repeat {rep} fold {fold} done", flush=True)
+    return pl.DataFrame(recs)
+
+
+# ---------- summaries ----------
+
+def _per_repeat(g: pl.DataFrame, fn) -> tuple[float, float]:
+    vals = [fn(r) for _, r in g.group_by("repeat")]
+    return round(float(np.mean(vals)), 4), round(float(np.std(vals, ddof=1)), 4)
+
+
+def summarize(rows: pl.DataFrame) -> dict:
+    out = {}
+    for (o, l, f), g in sorted(rows.group_by("outcome", "learner", "feature_set"), key=lambda kv: kv[0]):
+        y = g["y"].to_numpy()
+        res = {}
+        for meth in ("cvp", "spl"):
+            for lv in LEVELS:
+                lo, hi = g[f"{meth}_lo_{lv}"].to_numpy(), g[f"{meth}_hi_{lv}"].to_numpy()
+                cov = lambda r: float(np.mean((r["y"].to_numpy() >= r[f"{meth}_lo_{lv}"].to_numpy())
+                                              & (r["y"].to_numpy() <= r[f"{meth}_hi_{lv}"].to_numpy())))
+                cm, cs = _per_repeat(g, cov)
+                w = hi - lo
+                res[f"{meth}_{lv}"] = dict(coverage_mean=cm, coverage_sd=cs, target=lv,
+                                           width_mean=round(float(np.mean(w[np.isfinite(w)])), 4),
+                                           width_sd_across_players=round(float(np.std(w[np.isfinite(w)])), 4),
+                                           infinite=int((~np.isfinite(w)).sum()))
+        # abstention on CV+ width at ABSTAIN_LEVEL; threshold = KEEP quantile of the pooled CV widths
+        w = (g[f"cvp_hi_{ABSTAIN_LEVEL}"] - g[f"cvp_lo_{ABSTAIN_LEVEL}"]).to_numpy()
+        thr = float(np.quantile(w, KEEP))
+        keep = w <= thr
+        err = np.abs(y - g["pred"].to_numpy())
+        cov80 = (y >= g[f"cvp_lo_{ABSTAIN_LEVEL}"].to_numpy()) & (y <= g[f"cvp_hi_{ABSTAIN_LEVEL}"].to_numpy())
+        res["abstention"] = dict(
+            interval=f"cvp_{ABSTAIN_LEVEL}", width_threshold=round(thr, 4), kept_share=round(float(keep.mean()), 3),
+            mae_kept=round(float(err[keep].mean()), 4), mae_abstained=round(float(err[~keep].mean()), 4),
+            coverage_kept=round(float(cov80[keep].mean()), 3), coverage_abstained=round(float(cov80[~keep].mean()), 3),
+            spearman_width_vs_error=round(float(pl.DataFrame(dict(w=w, e=err)).select(pl.corr("w", "e", method="spearman")).item()), 3))
+        # bust label
+        lab = lambda r: (r["y"] < r["cutoff"]).to_numpy()
+        auc = lambda r: float(roc_auc_score(lab(r), r["p_bust"].to_numpy())) if 0 < lab(r).mean() < 1 else np.nan
+        brier = lambda r: float(np.mean((r["p_bust"].to_numpy() - lab(r)) ** 2))
+        ref = lambda r: float(np.mean((BUST_Q - lab(r)) ** 2))
+        res["bust"] = dict(auc=_per_repeat(g, auc), brier=_per_repeat(g, brier),
+                           brier_constant_one_third=_per_repeat(g, ref),
+                           bust_share=round(float(np.mean(y < g["cutoff"].to_numpy())), 3),
+                           note="(mean, sd) across repeats; p_bust from the CV+ predictive set")
+        out.setdefault(o, {}).setdefault(l, {})[f] = res
+    return out
+
+
+def main(summarize_only: bool = False) -> None:
+    """--summarize: rebuild results/conformal_val.json from the saved rows without refitting."""
+    t0 = time.time()
+    if summarize_only:
+        rows = pl.read_parquet(ROWS_PATH)
+    else:
+        rows = run()
+        rows.write_parquet(ROWS_PATH)
+    res = dict(
+        note="Validation inside the 70 training prospects (outer CV of src.models). Test set not used.",
+        levels=list(LEVELS), cvplus_folds=K_CVPLUS, split_calibration_share=round(CAL_SHARE, 3),
+        abstention=dict(keep=KEEP, level=ABSTAIN_LEVEL, method="CV+ width"), bust_quantile=round(BUST_Q, 3),
+        n_cal_split=sorted(set(rows["n_cal"].to_list())),
+        results=summarize(rows),
+        runtime_s=round(time.time() - t0, 1),
+    )
+    (io.ROOT / "results" / "conformal_val.json").write_text(json.dumps(res, indent=2))
+    print(json.dumps(res["results"], indent=2))
+
+
+if __name__ == "__main__":
+    import sys
+    main(summarize_only="--summarize" in sys.argv)

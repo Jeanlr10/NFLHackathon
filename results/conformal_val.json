@@ -1,0 +1,393 @@
+{
+  "note": "Validation inside the 70 training prospects (outer CV of src.models). Test set not used.",
+  "levels": [
+    0.8,
+    0.9
+  ],
+  "cvplus_folds": 5,
+  "split_calibration_share": 0.333,
+  "abstention": {
+    "keep": 0.7,
+    "level": 0.8,
+    "method": "CV+ width"
+  },
+  "bust_quantile": 0.333,
+  "n_cal_split": [
+    19
+  ],
+  "results": {
+    "first_step_accel": {
+      "enet": {
+        "B": {
+          "cvp_0.8": {
+            "coverage_mean": 0.7643,
+            "coverage_sd": 0.0427,
+            "target": 0.8,
+            "width_mean": 1.0341,
+            "width_sd_across_players": 0.0562,
+            "infinite": 0
+          },
+          "cvp_0.9": {
+            "coverage_mean": 0.8914,
+            "coverage_sd": 0.0394,
+            "target": 0.9,
+            "width_mean": 1.2362,
+            "width_sd_across_players": 0.0565,
+            "infinite": 0
+          },
+          "spl_0.8": {
+            "coverage_mean": 0.7757,
+            "coverage_sd": 0.049,
+            "target": 0.8,
+            "width_mean": 1.0436,
+            "width_sd_across_players": 0.156,
+            "infinite": 0
+          },
+          "spl_0.9": {
+            "coverage_mean": 0.86,
+            "coverage_sd": 0.0414,
+            "target": 0.9,
+            "width_mean": 1.2027,
+            "width_sd_across_players": 0.1472,
+            "infinite": 0
+          },
+          "abstention": {
+            "interval": "cvp_0.8",
+            "width_threshold": 1.0651,
+            "kept_share": 0.7,
+            "mae_kept": 0.3312,
+            "mae_abstained": 0.2676,
+            "coverage_kept": 0.7,
+            "coverage_abstained": 0.914,
+            "spearman_width_vs_error": -0.154
+          },
+          "bust": {
+            "auc": [
+              0.464,
+              0.059
+            ],
+            "brier": [
+              0.239,
+              0.0125
+            ],
+            "brier_constant_one_third": [
+              0.2254,
+              0.005
+            ],
+            "bust_share": 0.343,
+            "note": "(mean, sd) across repeats; p_bust from the CV+ predictive set"
+          }
+        },
+        "B+C": {
+          "cvp_0.8": {
+            "coverage_mean": 0.76,
+            "coverage_sd": 0.0335,
+            "target": 0.8,
+            "width_mean": 1.0174,
+            "width_sd_across_players": 0.0604,
+            "infinite": 0
+          },
+          "cvp_0.9": {
+            "coverage_mean": 0.8943,
+            "coverage_sd": 0.0345,
+            "target": 0.9,
+            "width_mean": 1.2281,
+            "width_sd_across_players": 0.0571,
+            "infinite": 0
+          },
+          "spl_0.8": {
+            "coverage_mean": 0.7671,
+            "coverage_sd": 0.0526,
+            "target": 0.8,
+            "width_mean": 1.0231,
+            "width_sd_across_players": 0.1471,
+            "infinite": 0
+          },
+          "spl_0.9": {
+            "coverage_mean": 0.8614,
+            "coverage_sd": 0.0363,
+            "target": 0.9,
+            "width_mean": 1.2021,
+            "width_sd_across_players": 0.1496,
+            "infinite": 0
+          },
+          "abstention": {
+            "interval": "cvp_0.8",
+            "width_threshold": 1.0485,
+            "kept_share": 0.711,
+            "mae_kept": 0.3267,
+            "mae_abstained": 0.2662,
+            "coverage_kept": 0.703,
+            "coverage_abstained": 0.901,
+            "spearman_width_vs_error": -0.111
+          },
+          "bust": {
+            "auc": [
+              0.4781,
+              0.0365
+            ],
+            "brier": [
+              0.238,
+              0.01
+            ],
+            "brier_constant_one_third": [
+              0.2254,
+              0.005
+            ],
+            "bust_share": 0.343,
+            "note": "(mean, sd) across repeats; p_bust from the CV+ predictive set"
+          }
+        }
+      },
+      "lgbm": {
+        "B+F": {
+          "cvp_0.8": {
+            "coverage_mean": 0.8029,
+            "coverage_sd": 0.0461,
+            "target": 0.8,
+            "width_mean": 1.003,
+            "width_sd_across_players": 0.0892,
+            "infinite": 0
+          },
+          "cvp_0.9": {
+            "coverage_mean": 0.9143,
+            "coverage_sd": 0.0337,
+            "target": 0.9,
+            "width_mean": 1.2483,
+            "width_sd_across_players": 0.1172,
+            "infinite": 0
+          },
+          "spl_0.8": {
+            "coverage_mean": 0.8057,
+            "coverage_sd": 0.0448,
+            "target": 0.8,
+            "width_mean": 1.0362,
+            "width_sd_across_players": 0.1822,
+            "infinite": 0
+          },
+          "spl_0.9": {
+            "coverage_mean": 0.8843,
+            "coverage_sd": 0.0365,
+            "target": 0.9,
+            "width_mean": 1.2524,
+            "width_sd_across_players": 0.1916,
+            "infinite": 0
+          },
+          "abstention": {
+            "interval": "cvp_0.8",
+            "width_threshold": 1.0398,
+            "kept_share": 0.7,
+            "mae_kept": 0.305,
+            "mae_abstained": 0.2727,
+            "coverage_kept": 0.771,
+            "coverage_abstained": 0.876,
+            "spearman_width_vs_error": -0.068
+          },
+          "bust": {
+            "auc": [
+              0.5802,
+              0.0386
+            ],
+            "brier": [
+              0.2235,
+              0.0106
+            ],
+            "brier_constant_one_third": [
+              0.2254,
+              0.005
+            ],
+            "bust_share": 0.343,
+            "note": "(mean, sd) across repeats; p_bust from the CV+ predictive set"
+          }
+        }
+      }
+    },
+    "player_get_off": {
+      "enet": {
+        "B": {
+          "cvp_0.8": {
+            "coverage_mean": 0.8,
+            "coverage_sd": 0.0252,
+            "target": 0.8,
+            "width_mean": 0.1586,
+            "width_sd_across_players": 0.0101,
+            "infinite": 0
+          },
+          "cvp_0.9": {
+            "coverage_mean": 0.8986,
+            "coverage_sd": 0.0142,
+            "target": 0.9,
+            "width_mean": 0.2243,
+            "width_sd_across_players": 0.0164,
+            "infinite": 0
+          },
+          "spl_0.8": {
+            "coverage_mean": 0.7714,
+            "coverage_sd": 0.0431,
+            "target": 0.8,
+            "width_mean": 0.1562,
+            "width_sd_across_players": 0.0318,
+            "infinite": 0
+          },
+          "spl_0.9": {
+            "coverage_mean": 0.8829,
+            "coverage_sd": 0.0349,
+            "target": 0.9,
+            "width_mean": 0.2159,
+            "width_sd_across_players": 0.0444,
+            "infinite": 0
+          },
+          "abstention": {
+            "interval": "cvp_0.8",
+            "width_threshold": 0.1649,
+            "kept_share": 0.7,
+            "mae_kept": 0.0495,
+            "mae_abstained": 0.0408,
+            "coverage_kept": 0.767,
+            "coverage_abstained": 0.876,
+            "spearman_width_vs_error": -0.129
+          },
+          "bust": {
+            "auc": [
+              0.7755,
+              0.0229
+            ],
+            "brier": [
+              0.1891,
+              0.0052
+            ],
+            "brier_constant_one_third": [
+              0.2263,
+              0.0038
+            ],
+            "bust_share": 0.346,
+            "note": "(mean, sd) across repeats; p_bust from the CV+ predictive set"
+          }
+        },
+        "B+C": {
+          "cvp_0.8": {
+            "coverage_mean": 0.7957,
+            "coverage_sd": 0.0166,
+            "target": 0.8,
+            "width_mean": 0.1578,
+            "width_sd_across_players": 0.012,
+            "infinite": 0
+          },
+          "cvp_0.9": {
+            "coverage_mean": 0.91,
+            "coverage_sd": 0.0136,
+            "target": 0.9,
+            "width_mean": 0.2316,
+            "width_sd_across_players": 0.0138,
+            "infinite": 0
+          },
+          "spl_0.8": {
+            "coverage_mean": 0.7757,
+            "coverage_sd": 0.0387,
+            "target": 0.8,
+            "width_mean": 0.1579,
+            "width_sd_across_players": 0.0351,
+            "infinite": 0
+          },
+          "spl_0.9": {
+            "coverage_mean": 0.8857,
+            "coverage_sd": 0.0261,
+            "target": 0.9,
+            "width_mean": 0.2195,
+            "width_sd_across_players": 0.045,
+            "infinite": 0
+          },
+          "abstention": {
+            "interval": "cvp_0.8",
+            "width_threshold": 0.1641,
+            "kept_share": 0.7,
+            "mae_kept": 0.0503,
+            "mae_abstained": 0.0396,
+            "coverage_kept": 0.745,
+            "coverage_abstained": 0.914,
+            "spearman_width_vs_error": -0.13
+          },
+          "bust": {
+            "auc": [
+              0.7583,
+              0.0228
+            ],
+            "brier": [
+              0.1928,
+              0.0073
+            ],
+            "brier_constant_one_third": [
+              0.2263,
+              0.0038
+            ],
+            "bust_share": 0.346,
+            "note": "(mean, sd) across repeats; p_bust from the CV+ predictive set"
+          }
+        }
+      },
+      "lgbm": {
+        "B+F": {
+          "cvp_0.8": {
+            "coverage_mean": 0.8057,
+            "coverage_sd": 0.0254,
+            "target": 0.8,
+            "width_mean": 0.1705,
+            "width_sd_across_players": 0.0133,
+            "infinite": 0
+          },
+          "cvp_0.9": {
+            "coverage_mean": 0.91,
+            "coverage_sd": 0.0213,
+            "target": 0.9,
+            "width_mean": 0.2386,
+            "width_sd_across_players": 0.0206,
+            "infinite": 0
+          },
+          "spl_0.8": {
+            "coverage_mean": 0.7943,
+            "coverage_sd": 0.0427,
+            "target": 0.8,
+            "width_mean": 0.1719,
+            "width_sd_across_players": 0.0331,
+            "infinite": 0
+          },
+          "spl_0.9": {
+            "coverage_mean": 0.8743,
+            "coverage_sd": 0.0456,
+            "target": 0.9,
+            "width_mean": 0.2299,
+            "width_sd_across_players": 0.0508,
+            "infinite": 0
+          },
+          "abstention": {
+            "interval": "cvp_0.8",
+            "width_threshold": 0.1781,
+            "kept_share": 0.7,
+            "mae_kept": 0.0531,
+            "mae_abstained": 0.0465,
+            "coverage_kept": 0.778,
+            "coverage_abstained": 0.871,
+            "spearman_width_vs_error": -0.062
+          },
+          "bust": {
+            "auc": [
+              0.6726,
+              0.0442
+            ],
+            "brier": [
+              0.2133,
+              0.0113
+            ],
+            "brier_constant_one_third": [
+              0.2263,
+              0.0038
+            ],
+            "bust_share": 0.346,
+            "note": "(mean, sd) across repeats; p_bust from the CV+ predictive set"
+          }
+        }
+      }
+    }
+  },
+  "runtime_s": 0.1
+}

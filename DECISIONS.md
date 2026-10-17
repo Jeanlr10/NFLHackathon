@@ -106,3 +106,21 @@ the one reported as pre-registered. Exactly one variant is specified here, befor
   primary pair: B+C elastic net, primary outcome, MAE abstained 0.341 vs kept 0.296, Spearman(width, |error|) 0.063
   (per repeat 0.066 ± 0.068). Coverage 0.80 / 0.91; mean 80% width 1.30 vs 1.02 for CV+. It does not hold for
   LightGBM or the secondary outcome. It is carried into Phase 6 as an exploratory secondary analysis, unchanged.
+
+## 2026-10-17: Phase 6 implementation details (set in code before the one test run)
+
+- **Fit.** Each model is tuned by the Phase 4 grid search on all 70 training prospects, then predicts the 18 test
+  prospects. Test outcome scores are the ones in `prospects.parquet`, whose parameters were fit on train only.
+  R² on test is against the training mean.
+- **Bootstrap.** 10,000 percentile-bootstrap draws over test prospects, paired across models (seed 2027).
+- **Family permutation tests (train CV only).** Hyperparameters of the B+C elastic net are fixed at the full-train
+  tuning (re-tuning per permutation would cost ~25× more). Statistic: mean over the 10 repeats of pooled CV R² of
+  B+C (same 10 × 5 folds, outcome scores rebuilt per fold). Null: the same statistic with that family's raw features
+  permuted jointly across training prospects (equivalent to permuting the composite, which is built from them inside
+  each fold; missing flags stay in place). p = (1 + #null ≥ observed) / 1001; Holm across the 3 families.
+- **Conformal on test.** CV+ and split intervals fit on the 70 training prospects. Abstention thresholds are the
+  train-CV widths in `results/conformal_val.json` (PREREG rule) and `results/conformal_normalized_val.json`
+  (exploratory variant), applied unchanged. Bust cutoff = bottom third of the 70 training scores. Abstention curve
+  (MAE of kept prospects as the widest CV+ intervals are dropped) is descriptive only.
+- **Models on test.** Every Phase 4 model (enet B, B+F, B+C, B+C_noflags, B+E; LightGBM B, B+F) for both outcomes.
+  Only enet B+C vs B on the primary outcome is confirmatory.

@@ -1,4 +1,4 @@
-"""Phase 7 figures (DECISIONS 2026-10-18). One function per figure. Grayscale styling throughout.
+"""Phase 7 figures (DECISIONS 2026-10-17). One function per figure. Grayscale styling throughout.
 
 Run: uv run python -m src.figures   (writes figures/fig*.png and figures/alt_text.json)
 """

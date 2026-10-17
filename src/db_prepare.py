@@ -1,6 +1,6 @@
 """Study 2 (DB), Phase 2: link, apply the play threshold, seal the test split, build shrunk outcome scores.
 
-Same rules as study 1 (src.prepare): threshold 50 valid break plays (owner's choice, 2026-10-18, from the
+Same rules as study 1 (src.prepare): threshold 50 valid break plays (owner's choice, 2026-10-17, from the
 play-count distribution only), 20% test split stratified by draft year x round tier (seed 2027), role adjustment
 and empirical-Bayes shrinkage with every parameter fit on the training prospects only.
 

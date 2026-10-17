@@ -1,7 +1,7 @@
 # Phase 8 Working Report: Combine Drill Tracking and NFL Movement
 
 Document: BDB-DOC-005  
-Revision: 0.3  
+Revision: 0.4  
 Date: 2026-10-17  
 Status: Draft (working notes for the course report and Kaggle writeup)  
 Owner role: Author (Jean-Luc Robitaille)  
@@ -125,7 +125,7 @@ Sources: `results/conformal_val.json`, `results/db/conformal_val.json`, `results
 
 ## 8. What Combine tracking does tell us (exploratory Study 3)
 
-Pre-specified in `DECISIONS.md` (2026-10-18) before it ran; **exploratory**, with no sealed test set.
+Pre-specified in `DECISIONS.md` (2026-10-17) before it ran; **exploratory**, with no sealed test set.
 It pools all five positions through the tracked 40-yard dash: 392 prospects, excluding both studies' 33 test
 prospects. Source: `results/explore/explore.json`.
 
@@ -208,6 +208,7 @@ They may partly reflect the drill protocol (cue timing, break direction per atte
 
 | Revision | Date | Change |
 | --- | --- | --- |
-| 0.1 | 2026-10-18 | First draft: Studies 1 and 2 |
-| 0.2 | 2026-10-18 | Section 8: exploratory Study 3 results |
+| 0.1 | 2026-10-17 | First draft: Studies 1 and 2 |
+| 0.2 | 2026-10-17 | Section 8: exploratory Study 3 results |
 | 0.3 | 2026-10-17 | Section 8: Study 3b, reliability vs overlap for every drill and position |
+| 0.4 | 2026-10-17 | Date correction: 2026-10-18 changed to 2026-10-17 to match the git history |

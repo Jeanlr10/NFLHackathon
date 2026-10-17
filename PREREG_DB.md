@@ -1,9 +1,9 @@
 # Pre-registration, Study 2: Combine movement and the NFL break on the ball (DB)
 
 Document: BDB-DOC-004  
-Revision: 0.2  
-Date: 2026-10-18  
-Status: Approved (owner, 2026-10-18)  
+Revision: 0.3  
+Date: 2026-10-17  
+Status: Approved (owner, 2026-10-17)  
 Owner role: Author (Jean-Luc Robitaille)  
 Applies to: Study 2 (Combine position `DB`); analysis code from the commit that adds this file
 
@@ -28,7 +28,7 @@ position, body size, and standard drill times?
 
 ## 3. Population and linkage
 
-- **Group:** Combine position `DB`, 122 prospects, draft classes 2023 to 2025. Chosen by the owner on 2026-10-18.
+- **Group:** Combine position `DB`, 122 prospects, draft classes 2023 to 2025. Chosen by the owner on 2026-10-17.
   No Combine-to-NFL association for DBs had been computed at that time.
 - **Linkage:** join on `nfl_id` (`src/link.py`). 96 of 122 linked (78.7%). The 26 unmatched have no
   regular-season plays (15 undrafted, 11 drafted).
@@ -133,5 +133,6 @@ For example, a drill with no cuts leaves the change-of-direction family. Any rea
 
 | Revision | Date | Change |
 | --- | --- | --- |
-| 0.1 | 2026-10-18 | First draft for owner review |
-| 0.2 | 2026-10-18 | Approved by the owner; committed before any DB feature or model |
+| 0.1 | 2026-10-17 | First draft for owner review |
+| 0.2 | 2026-10-17 | Approved by the owner; committed before any DB feature or model |
+| 0.3 | 2026-10-17 | Date correction only: 2026-10-18 changed to 2026-10-17 to match the git history. No design change |

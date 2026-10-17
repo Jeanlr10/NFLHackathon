@@ -18,7 +18,7 @@ from src.qa_plots import plot_trace
 
 GROUP = "DB"
 START = ["FORTY_YARD_DASH", "BACK_PEDAL_AND_TRANSITION_45_DEGREE_REACTION", "BACK_PEDAL_AND_90_DEGREE_BREAK_TO_BALL"]
-# Backpedal drills left this family at QA (DECISIONS 2026-10-18): their turns are rounded hip turns with no cut.
+# Backpedal drills left this family at QA (DECISIONS 2026-10-17): their turns are rounded hip turns with no cut.
 COD = ["W_DRILL", "BOX_DRILL", "TERYL_AUSTIN_DRILL_1", "TERYL_AUSTIN_DRILL_2"]
 COD_PREREG = ["BACK_PEDAL_AND_TRANSITION_45_DEGREE_REACTION", "BACK_PEDAL_AND_90_DEGREE_BREAK_TO_BALL"] + COD
 DRILLS = sorted(set(START + COD + ["GAUNTLET_DRILL"]))

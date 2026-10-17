@@ -132,7 +132,7 @@ the one reported as pre-registered. Exactly one variant is specified here, befor
   are narrower than fold intervals). Exploratory normalized variant (B+C, primary): MAE abstained 0.40 (n = 4) vs
   kept 0.31 (n = 14), same direction as train CV, too few prospects to read much into.
 
-## 2026-10-18: Phase 7 figure definitions (descriptive; after the test run, no numbers change)
+## 2026-10-17: Phase 7 figure definitions (descriptive; after the test run, no numbers change)
 
 The recipe lists four figures. Where it leaves a choice open, these are the definitions used:
 
@@ -153,7 +153,7 @@ The recipe lists four figures. Where it leaves a choice open, these are the defi
 All figures use grayscale styling (line style and marker, not color, carry meaning). Alt text in
 `figures/alt_text.json`.
 
-## 2026-10-18: Study 2 (DB) Phase 3 QA: backpedal drills leave the change-of-direction family
+## 2026-10-17: Study 2 (DB) Phase 3 QA: backpedal drills leave the change-of-direction family
 
 Owner approved the DB QA plots (`figures/qa_db/`, gitignored) and this reassignment, before any DB model was fit.
 Allowed by PREREG_DB Section 6 (a drill leaves a family when its traces show the movement is absent).
@@ -165,7 +165,7 @@ Allowed by PREREG_DB Section 6 (a drill leaves a family when its traces show the
   show. Their cut features would be mostly imputed. Box, W, and both Teryl Austin drills show clean cuts.
 - **Not changed:** feature code, thresholds, other drills, and the other families.
 
-## 2026-10-18: Study 2 (DB) implementation details (set before the DB test run)
+## 2026-10-17: Study 2 (DB) implementation details (set before the DB test run)
 
 - **One pipeline, two studies.** `src/study.py` picks the study from the `STUDY` environment variable (default
   `dl`). Study 1 keeps its file locations. After the refactor, one CV repeat of Study 1 reproduced the saved
@@ -191,7 +191,7 @@ Allowed by PREREG_DB Section 6 (a drill leaves a family when its traces show the
     (0.0138 vs 0.0086); no abstention for `break_speed` (all intervals the same width). CV+ 80% coverage on test
     0.87 to 0.93.
 
-## 2026-10-18: Exploratory Study 3 "What Combine tracking does tell you" (pre-specified before running)
+## 2026-10-17: Exploratory Study 3 "What Combine tracking does tell you" (pre-specified before running)
 
 Requested by the owner after Studies 1 and 2 were null. **Exploratory**: no sealed test set; evidence is
 repeated CV plus a permutation test. Written before any of these analyses runs. Results go in
@@ -261,3 +261,9 @@ attempts per position, and before computing any feature correlation. Code `src/e
   - Caveat, not checked: backpedal-45 duration and path efficiency may be set partly by the drill protocol, such as
     the coach's cue timing and break direction per attempt, rather than by the athlete. Some retests are negative
     (e.g. DB line-drill duration −0.28), which fits attempts that differ by direction.
+
+## 2026-10-17: Date correction (no design or result change)
+
+Four entries above, `PREREG_DB.md`, and `reports/phase8report.md` were dated 2026-10-18 in error. The 18th is the
+course proposal due date. Git shows that all of this work was committed on 2026-10-17, so the dates were changed to
+match. No text other than the dates changed.

@@ -1,4 +1,4 @@
-"""Exploratory Study 3: what Combine tracking does tell you (DECISIONS 2026-10-18; pre-specified, exploratory).
+"""Exploratory Study 3: what Combine tracking does tell you (DECISIONS 2026-10-17; pre-specified, exploratory).
 
 Pooled over all positions, using the tracked 40-yard dash (T40). Excludes the 33 sealed test prospects of
 Studies 1 and 2. No sealed test set: evidence is nested repeated CV plus a permutation test.
@@ -181,7 +181,7 @@ def main() -> None:
     pos = [c for c in d.columns if c.startswith("pos_")]
     yrs = ["year_2024", "year_2025"]
     base_draft = pos + yrs + SIZE_DRILLS
-    res = dict(note="EXPLORATORY Study 3 (DECISIONS 2026-10-18). Repeated nested CV; no sealed test set.",
+    res = dict(note="EXPLORATORY Study 3 (DECISIONS 2026-10-17). Repeated nested CV; no sealed test set.",
                n_prospects=d.height, by_position=dict(d.group_by("combine_position").len().sort("combine_position").iter_rows()),
                excluded_sealed_test=len(sealed_ids()))
     e1 = {}

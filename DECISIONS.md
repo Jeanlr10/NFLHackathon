@@ -29,3 +29,25 @@ No outcome model had been fit. Changes to PREREG "Models" and "Metrics":
 - `n_cuts` removed from the features. In fixed-layout drills it measures the drill and the threshold more than
   the athlete (sensitivity Spearman near 0 when the window is halved; `results/features_sensitivity.csv`).
   Decided from the Combine data only; no outcome was looked at.
+
+## 2026-10-16: Phase 4 implementation details (before any validation metric was read)
+
+Choices PREREG did not fix, made from tuning diagnostics only (chosen hyperparameters, grid edges), not from R² or
+Spearman:
+- **Nested validation.** Outer: PREREG's 10× repeated stratified 5-fold CV over the 70 training prospects.
+  Inside each outer fold, the outcome scores are rebuilt with `outcomes.player_scores(fit_ids=fold train)`, so role
+  means and the empirical-Bayes prior never use the validation players. Hyperparameters come from an inner 5-fold
+  grid search over the whole pipeline (imputation, scaling, composites, model), so tuning refits the transforms too.
+  The inner folds reuse the outer fold's outcome scores (a small leak into tuning only, not into the outer estimate).
+- **Out-of-sample R²** is pooled within each repeat against each fold's training mean; Spearman is pooled OOF per
+  repeat. Gains are paired by repeat (same folds for every model).
+- **Draft year** enters as two dummies (2024, 2025), since exposure differs by class.
+- **All columns standardized**, including 0/1 columns (undrafted, year dummies, missing flags). A first version
+  passed 0/1 columns through unscaled, so the elastic net penalized them far more than the other features;
+  PREREG says "elastic net on standardized features".
+- **Grids.** Elastic-net α: 26 log-spaced values in [0.001, 100] on standardized y (first draft [0.001, 10] hit the
+  top edge). LightGBM trees: {5, 10, 25, 50, 100, 150, 200, 300} (first draft started at 25 and hit that edge in
+  most folds). At learning rate 0.05, 5 trees is close to predicting the mean, so it is a natural floor.
+- **Diagnostic set `B+C_noflags`.** B+C includes the 7 per-drill missing flags (PREREG "Missing drills"). Because a
+  missing drill could itself carry signal (for example, injury), B+C without the flags is also reported. It is a
+  diagnostic, not a new primary comparison.

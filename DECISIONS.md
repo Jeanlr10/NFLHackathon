@@ -179,3 +179,14 @@ Allowed by PREREG_DB Section 6 (a drill leaves a family when its traces show the
   - family permutation tests for all 3 outcomes, Holm across the 9;
   - primary abstention keeps the 70% of test prospects with the narrowest CV+ 80% widths. Also reported: the
     train-CV threshold, and normalized split conformal under both thresholds.
+- **Result (run once, `results/db/final.json`; no changes after).** All three co-primary outcomes are null
+  (Holm p = 1.00 each); Study 2 replicates Study 1's null.
+  - `break_speed`: the full-train tuning (α 0.40, l1_ratio 0.9) zeroes every coefficient, so all elastic-net
+    models predict the training mean. ΔR² = 0 exactly; the model found nothing to fit.
+  - `break_accel`: ΔR² −0.002 [−0.073, 0.064]. `tackle_any`: ΔR² −0.013 [−0.064, 0.051].
+  - Family permutation tests: none significant (Holm-adjusted p = 1.00 for all 9).
+  - Secondary, unadjusted: `B+E` on `break_accel` ΔR² +0.106 [0.013, 0.236], one-sided p 0.012. Its CV gain was
+    −0.014, and it is one of about 15 secondary comparisons. Reported, not treated as a finding.
+  - Abstention (primary rule, B+C): fails for `break_accel` (MAE kept 0.122 vs abstained 0.114) and `tackle_any`
+    (0.0138 vs 0.0086); no abstention for `break_speed` (all intervals the same width). CV+ 80% coverage on test
+    0.87 to 0.93.

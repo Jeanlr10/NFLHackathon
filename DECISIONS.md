@@ -131,3 +131,24 @@ the one reported as pre-registered. Exactly one variant is specified here, befor
   abstention threshold from train CV abstained on 0 of 18 test prospects for the enet models (full-train intervals
   are narrower than fold intervals). Exploratory normalized variant (B+C, primary): MAE abstained 0.40 (n = 4) vs
   kept 0.31 (n = 14), same direction as train CV, too few prospects to read much into.
+
+## 2026-10-18: Phase 7 figure definitions (descriptive; after the test run, no numbers change)
+
+The recipe lists four figures. Where it leaves a choice open, these are the definitions used:
+
+1. **Abstention curve.** MAE of the kept prospects as the widest 80% intervals are dropped, for the primary
+   outcome and the B+C elastic net. Train CV (pooled out-of-fold rows, all 10 repeats) and test (18 prospects),
+   for the PREREG rule (CV+ width) and the exploratory normalized variant (labeled exploratory). The 30%
+   abstention rate (the PREREG target) is marked.
+2. **Gain over baseline.** (a) ΔR² vs the matching baseline on the primary outcome for every feature set:
+   train-CV mean ± 1 sd over repeats and test value with its 95% bootstrap CI. (b) Family permutation tests:
+   observed CV R² of B+C vs each family's null mean and 95th percentile.
+3. **Average drill trace.** Speed vs time since movement onset (speed > 0.3 yd/s), first 2.5 s, for the 40-yard
+   dash and the pass-rush drill. Training prospects only, split into the top and bottom thirds of the training
+   primary scores. Per player: mean over attempts. Bands: group mean ± 1.96 SE across players.
+4. **Partial dependence.** LightGBM B+F (the only model with a CV gain), refit on the 70 training prospects with
+   the Phase 6 tuning. Top movement feature = largest total split gain among tracking features. Partial
+   dependence over the 5th to 95th percentile of that feature, with ICE lines and the training points.
+
+All figures use grayscale styling (line style and marker, not color, carry meaning). Alt text in
+`figures/alt_text.json`.

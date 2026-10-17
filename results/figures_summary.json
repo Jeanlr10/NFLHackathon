@@ -1,0 +1,15 @@
+{
+  "partial_dependence": {
+    "model": "lgbm B+F, refit on 70 training prospects",
+    "n_estimators": 5,
+    "top_feature": "bag__path_eff",
+    "top_gain_share_of_tracking": 0.3546,
+    "tracking_gain_share_of_total": 0.5612,
+    "pd_range": 0.0315,
+    "outcome_sd": 0.3623,
+    "grid": [
+      0.496,
+      0.6313
+    ]
+  }
+}

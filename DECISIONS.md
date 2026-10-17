@@ -248,3 +248,16 @@ attempts per position, and before computing any feature correlation. Code `src/e
 - **Reading, fixed now:** the E2 pattern generalizes if no reliable-and-new feature appears in any cell with a
   retest estimate. Each reliable-and-new feature is listed as a lead for future work, not as a finding.
   The Spearman ρ between retest and overlap across all estimable (cell, feature) pairs is reported as a summary.
+- **Result (`results/explore/reliability_overlap.json`).** 56 cells. Only 12 have retest estimates, because most
+  drills are run once per prospect.
+  - **Classes:** of 96 (cell, feature) pairs, 79 are unreliable and new, 8 reliable and redundant,
+    5 unreliable and redundant, 4 reliable and new.
+  - Spearman of retest vs overlap is 0.31: the more reliable a feature, the more it repeats the stopwatch.
+  - **Pattern does not fully generalize (pre-set reading).** Reliable and new: DB backpedal-45 path efficiency
+    (retest 0.86, overlap 0.48), duration (0.87, 0.50), peak deceleration (0.73, 0.33); TE gauntlet duration
+    (0.86, 0.34; 40 prospects).
+  - Study 2 used the backpedal-45 path efficiency and duration (efficiency family) and was still null. For DBs, the
+    null is therefore not explained by feature unreliability alone.
+  - Caveat, not checked: backpedal-45 duration and path efficiency may be set partly by the drill protocol, such as
+    the coach's cue timing and break direction per attempt, rather than by the athlete. Some retests are negative
+    (e.g. DB line-drill duration −0.28), which fits attempts that differ by direction.

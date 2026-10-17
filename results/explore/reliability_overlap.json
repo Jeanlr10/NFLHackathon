@@ -1,0 +1,3533 @@
+{
+  "note": "EXPLORATORY Study 3b (DECISIONS 2026-10-17). Descriptive; no outcomes used.",
+  "excluded_sealed_test": 33,
+  "n_cells": 56,
+  "cells_with_retest": 12,
+  "n_pairs_retest_and_overlap": 96,
+  "class_counts": {
+    "unreliable_new": 79,
+    "reliable_new": 4,
+    "reliable_redundant": 8,
+    "unreliable_redundant": 5
+  },
+  "spearman_retest_vs_overlap": 0.313,
+  "reliable_and_new": [
+    {
+      "cell": "DB|BACK_PEDAL_AND_TRANSITION_45_DEGREE_REACTION",
+      "feature": "peak_decel",
+      "retest": 0.73,
+      "retest_ci": [
+        0.633,
+        0.794
+      ],
+      "overlap": 0.331,
+      "overlap_with": "short_shuttle"
+    },
+    {
+      "cell": "DB|BACK_PEDAL_AND_TRANSITION_45_DEGREE_REACTION",
+      "feature": "path_eff",
+      "retest": 0.865,
+      "retest_ci": [
+        0.813,
+        0.895
+      ],
+      "overlap": 0.483,
+      "overlap_with": "short_shuttle"
+    },
+    {
+      "cell": "DB|BACK_PEDAL_AND_TRANSITION_45_DEGREE_REACTION",
+      "feature": "duration",
+      "retest": 0.866,
+      "retest_ci": [
+        0.805,
+        0.901
+      ],
+      "overlap": 0.497,
+      "overlap_with": "short_shuttle"
+    },
+    {
+      "cell": "TE|GAUNTLET_DRILL",
+      "feature": "duration",
+      "retest": 0.863,
+      "retest_ci": [
+        0.726,
+        0.934
+      ],
+      "overlap": 0.342,
+      "overlap_with": "forty"
+    }
+  ],
+  "generalizes": false,
+  "cells": {
+    "DB|BACK_PEDAL_AND_90_DEGREE_BREAK_TO_BALL": {
+      "n_prospects": 107,
+      "n_two_attempts": 2,
+      "features": {
+        "start_accel": {
+          "n": 107,
+          "overlap": 0.428,
+          "overlap_with": "short_shuttle"
+        },
+        "t_2yd": {
+          "n": 107,
+          "overlap": 0.375,
+          "overlap_with": "short_shuttle"
+        },
+        "t_5yd": {
+          "n": 107,
+          "overlap": 0.368,
+          "overlap_with": "short_shuttle"
+        },
+        "peak_decel": {
+          "n": 107,
+          "overlap": 0.168,
+          "overlap_with": "ten_yd_split"
+        },
+        "path_eff": {
+          "n": 107,
+          "overlap": 0.358,
+          "overlap_with": "three_cone"
+        },
+        "peak_speed": {
+          "n": 107,
+          "overlap": 0.572,
+          "overlap_with": "three_cone"
+        },
+        "duration": {
+          "n": 107,
+          "overlap": 0.259,
+          "overlap_with": "ten_yd_split"
+        }
+      }
+    },
+    "DB|BACK_PEDAL_AND_TRANSITION_45_DEGREE_REACTION": {
+      "n_prospects": 107,
+      "n_two_attempts": 104,
+      "features": {
+        "start_accel": {
+          "n": 107,
+          "overlap": 0.216,
+          "overlap_with": "combine_height",
+          "retest": 0.298,
+          "retest_ci": [
+            0.098,
+            0.471
+          ],
+          "retest_n": 104,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "t_2yd": {
+          "n": 107,
+          "overlap": 0.162,
+          "overlap_with": "forty",
+          "retest": 0.496,
+          "retest_ci": [
+            0.341,
+            0.617
+          ],
+          "retest_n": 104,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "t_5yd": {
+          "n": 107,
+          "overlap": 0.193,
+          "overlap_with": "combine_weight",
+          "retest": 0.44,
+          "retest_ci": [
+            0.267,
+            0.584
+          ],
+          "retest_n": 104,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "peak_decel": {
+          "n": 107,
+          "overlap": 0.331,
+          "overlap_with": "short_shuttle",
+          "retest": 0.73,
+          "retest_ci": [
+            0.633,
+            0.794
+          ],
+          "retest_n": 104,
+          "class": "reliable_new",
+          "reliable_and_new": true
+        },
+        "cut_entry_speed": {
+          "n": 51,
+          "overlap": 0.133,
+          "overlap_with": "vertical",
+          "retest": 0.387,
+          "retest_ci": [
+            0.202,
+            0.569
+          ],
+          "retest_n": 104,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "cut_speed_kept": {
+          "n": 51,
+          "overlap": 0.247,
+          "overlap_with": "forty",
+          "retest": 0.35,
+          "retest_ci": [
+            0.159,
+            0.537
+          ],
+          "retest_n": 104,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "cut_exit_accel": {
+          "n": 51,
+          "overlap": 0.284,
+          "overlap_with": "bench_reps",
+          "retest": 0.362,
+          "retest_ci": [
+            0.169,
+            0.544
+          ],
+          "retest_n": 104,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "path_eff": {
+          "n": 107,
+          "overlap": 0.483,
+          "overlap_with": "short_shuttle",
+          "retest": 0.865,
+          "retest_ci": [
+            0.813,
+            0.895
+          ],
+          "retest_n": 104,
+          "class": "reliable_new",
+          "reliable_and_new": true
+        },
+        "peak_speed": {
+          "n": 107,
+          "overlap": 0.328,
+          "overlap_with": "three_cone",
+          "retest": 0.47,
+          "retest_ci": [
+            0.306,
+            0.618
+          ],
+          "retest_n": 104,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "duration": {
+          "n": 107,
+          "overlap": 0.497,
+          "overlap_with": "short_shuttle",
+          "retest": 0.866,
+          "retest_ci": [
+            0.805,
+            0.901
+          ],
+          "retest_n": 104,
+          "class": "reliable_new",
+          "reliable_and_new": true
+        }
+      }
+    },
+    "DB|BOX_DRILL": {
+      "n_prospects": 107,
+      "n_two_attempts": 3,
+      "features": {
+        "start_accel": {
+          "n": 107,
+          "overlap": 0.466,
+          "overlap_with": "short_shuttle"
+        },
+        "t_2yd": {
+          "n": 107,
+          "overlap": 0.512,
+          "overlap_with": "short_shuttle"
+        },
+        "t_5yd": {
+          "n": 107,
+          "overlap": 0.215,
+          "overlap_with": "short_shuttle"
+        },
+        "peak_decel": {
+          "n": 107,
+          "overlap": 0.276,
+          "overlap_with": "short_shuttle"
+        },
+        "cut_entry_speed": {
+          "n": 107,
+          "overlap": 0.367,
+          "overlap_with": "broad_jump"
+        },
+        "cut_speed_kept": {
+          "n": 107,
+          "overlap": 0.296,
+          "overlap_with": "three_cone"
+        },
+        "cut_exit_accel": {
+          "n": 107,
+          "overlap": 0.319,
+          "overlap_with": "broad_jump"
+        },
+        "path_eff": {
+          "n": 107,
+          "overlap": 0.284,
+          "overlap_with": "broad_jump"
+        },
+        "peak_speed": {
+          "n": 107,
+          "overlap": 0.195,
+          "overlap_with": "broad_jump"
+        },
+        "duration": {
+          "n": 107,
+          "overlap": 0.218,
+          "overlap_with": "combine_weight"
+        }
+      }
+    },
+    "DB|FORTY_YARD_DASH": {
+      "n_prospects": 92,
+      "n_two_attempts": 83,
+      "features": {
+        "start_accel": {
+          "n": 92,
+          "overlap": 0.259,
+          "overlap_with": "bench_reps",
+          "retest": 0.302,
+          "retest_ci": [
+            0.08,
+            0.506
+          ],
+          "retest_n": 83,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "t_2yd": {
+          "n": 92,
+          "overlap": 0.323,
+          "overlap_with": "short_shuttle",
+          "retest": 0.358,
+          "retest_ci": [
+            0.152,
+            0.548
+          ],
+          "retest_n": 83,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "t_5yd": {
+          "n": 92,
+          "overlap": 0.339,
+          "overlap_with": "short_shuttle",
+          "retest": 0.396,
+          "retest_ci": [
+            0.203,
+            0.568
+          ],
+          "retest_n": 83,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "peak_decel": {
+          "n": 92,
+          "overlap": 0.223,
+          "overlap_with": "bench_reps",
+          "retest": 0.539,
+          "retest_ci": [
+            0.337,
+            0.702
+          ],
+          "retest_n": 83,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "path_eff": {
+          "n": 92,
+          "overlap": 0.198,
+          "overlap_with": "bench_reps",
+          "retest": 0.573,
+          "retest_ci": [
+            0.382,
+            0.711
+          ],
+          "retest_n": 83,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "peak_speed": {
+          "n": 92,
+          "overlap": 0.779,
+          "overlap_with": "forty",
+          "retest": 0.899,
+          "retest_ci": [
+            0.837,
+            0.937
+          ],
+          "retest_n": 83,
+          "class": "reliable_redundant",
+          "reliable_and_new": false
+        },
+        "duration": {
+          "n": 92,
+          "overlap": 0.327,
+          "overlap_with": "vertical",
+          "retest": 0.618,
+          "retest_ci": [
+            0.471,
+            0.753
+          ],
+          "retest_n": 83,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        }
+      }
+    },
+    "DB|GAUNTLET_DRILL": {
+      "n_prospects": 104,
+      "n_two_attempts": 4,
+      "features": {
+        "start_accel": {
+          "n": 104,
+          "overlap": 0.244,
+          "overlap_with": "broad_jump"
+        },
+        "t_2yd": {
+          "n": 104,
+          "overlap": 0.314,
+          "overlap_with": "short_shuttle"
+        },
+        "t_5yd": {
+          "n": 104,
+          "overlap": 0.241,
+          "overlap_with": "short_shuttle"
+        },
+        "peak_decel": {
+          "n": 104,
+          "overlap": 0.088,
+          "overlap_with": "combine_weight"
+        },
+        "path_eff": {
+          "n": 104,
+          "overlap": 0.151,
+          "overlap_with": "short_shuttle"
+        },
+        "peak_speed": {
+          "n": 104,
+          "overlap": 0.402,
+          "overlap_with": "short_shuttle"
+        },
+        "duration": {
+          "n": 104,
+          "overlap": 0.203,
+          "overlap_with": "forty"
+        }
+      }
+    },
+    "DB|LINE_DRILL": {
+      "n_prospects": 74,
+      "n_two_attempts": 71,
+      "features": {
+        "start_accel": {
+          "n": 74,
+          "overlap": 0.165,
+          "overlap_with": "combine_height",
+          "retest": 0.286,
+          "retest_ci": [
+            0.047,
+            0.499
+          ],
+          "retest_n": 71,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "t_2yd": {
+          "n": 74,
+          "overlap": 0.113,
+          "overlap_with": "vertical",
+          "retest": 0.201,
+          "retest_ci": [
+            -0.056,
+            0.433
+          ],
+          "retest_n": 71,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "t_5yd": {
+          "n": 74,
+          "overlap": 0.14,
+          "overlap_with": "broad_jump",
+          "retest": 0.229,
+          "retest_ci": [
+            -0.001,
+            0.458
+          ],
+          "retest_n": 71,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "peak_decel": {
+          "n": 74,
+          "overlap": 0.274,
+          "overlap_with": "bench_reps",
+          "retest": 0.042,
+          "retest_ci": [
+            -0.216,
+            0.286
+          ],
+          "retest_n": 71,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "path_eff": {
+          "n": 74,
+          "overlap": 0.262,
+          "overlap_with": "bench_reps",
+          "retest": 0.206,
+          "retest_ci": [
+            -0.055,
+            0.442
+          ],
+          "retest_n": 71,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "peak_speed": {
+          "n": 74,
+          "overlap": 0.273,
+          "overlap_with": "ten_yd_split",
+          "retest": 0.528,
+          "retest_ci": [
+            0.346,
+            0.68
+          ],
+          "retest_n": 71,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "duration": {
+          "n": 74,
+          "overlap": 0.249,
+          "overlap_with": "bench_reps",
+          "retest": -0.283,
+          "retest_ci": [
+            -0.485,
+            -0.03
+          ],
+          "retest_n": 71,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        }
+      }
+    },
+    "DB|TERYL_AUSTIN_DRILL_1": {
+      "n_prospects": 87,
+      "n_two_attempts": 1,
+      "features": {
+        "start_accel": {
+          "n": 87,
+          "overlap": 0.191,
+          "overlap_with": "bench_reps"
+        },
+        "t_2yd": {
+          "n": 87,
+          "overlap": 0.517,
+          "overlap_with": "short_shuttle"
+        },
+        "t_5yd": {
+          "n": 87,
+          "overlap": 0.438,
+          "overlap_with": "short_shuttle"
+        },
+        "peak_decel": {
+          "n": 87,
+          "overlap": 0.227,
+          "overlap_with": "short_shuttle"
+        },
+        "cut_entry_speed": {
+          "n": 87,
+          "overlap": 0.353,
+          "overlap_with": "short_shuttle"
+        },
+        "cut_speed_kept": {
+          "n": 87,
+          "overlap": 0.135,
+          "overlap_with": "ten_yd_split"
+        },
+        "cut_exit_accel": {
+          "n": 87,
+          "overlap": 0.354,
+          "overlap_with": "bench_reps"
+        },
+        "path_eff": {
+          "n": 87,
+          "overlap": 0.355,
+          "overlap_with": "short_shuttle"
+        },
+        "peak_speed": {
+          "n": 87,
+          "overlap": 0.41,
+          "overlap_with": "vertical"
+        },
+        "duration": {
+          "n": 87,
+          "overlap": 0.536,
+          "overlap_with": "short_shuttle"
+        }
+      }
+    },
+    "DB|TERYL_AUSTIN_DRILL_2": {
+      "n_prospects": 99,
+      "n_two_attempts": 1,
+      "features": {
+        "start_accel": {
+          "n": 99,
+          "overlap": 0.287,
+          "overlap_with": "short_shuttle"
+        },
+        "t_2yd": {
+          "n": 99,
+          "overlap": 0.267,
+          "overlap_with": "vertical"
+        },
+        "t_5yd": {
+          "n": 99,
+          "overlap": 0.525,
+          "overlap_with": "three_cone"
+        },
+        "peak_decel": {
+          "n": 99,
+          "overlap": 0.244,
+          "overlap_with": "forty"
+        },
+        "cut_entry_speed": {
+          "n": 99,
+          "overlap": 0.186,
+          "overlap_with": "bench_reps"
+        },
+        "cut_speed_kept": {
+          "n": 99,
+          "overlap": 0.176,
+          "overlap_with": "forty"
+        },
+        "cut_exit_accel": {
+          "n": 99,
+          "overlap": 0.253,
+          "overlap_with": "ten_yd_split"
+        },
+        "path_eff": {
+          "n": 99,
+          "overlap": 0.265,
+          "overlap_with": "combine_weight"
+        },
+        "peak_speed": {
+          "n": 99,
+          "overlap": 0.198,
+          "overlap_with": "short_shuttle"
+        },
+        "duration": {
+          "n": 99,
+          "overlap": 0.284,
+          "overlap_with": "three_cone"
+        }
+      }
+    },
+    "DB|W_DRILL": {
+      "n_prospects": 106,
+      "n_two_attempts": 3,
+      "features": {
+        "start_accel": {
+          "n": 106,
+          "overlap": 0.077,
+          "overlap_with": "combine_height"
+        },
+        "t_2yd": {
+          "n": 106,
+          "overlap": 0.19,
+          "overlap_with": "three_cone"
+        },
+        "t_5yd": {
+          "n": 106,
+          "overlap": 0.263,
+          "overlap_with": "short_shuttle"
+        },
+        "peak_decel": {
+          "n": 106,
+          "overlap": 0.188,
+          "overlap_with": "three_cone"
+        },
+        "cut_entry_speed": {
+          "n": 106,
+          "overlap": 0.108,
+          "overlap_with": "broad_jump"
+        },
+        "cut_speed_kept": {
+          "n": 106,
+          "overlap": 0.114,
+          "overlap_with": "bench_reps"
+        },
+        "cut_exit_accel": {
+          "n": 106,
+          "overlap": 0.147,
+          "overlap_with": "bench_reps"
+        },
+        "path_eff": {
+          "n": 106,
+          "overlap": 0.197,
+          "overlap_with": "bench_reps"
+        },
+        "peak_speed": {
+          "n": 106,
+          "overlap": 0.525,
+          "overlap_with": "short_shuttle"
+        },
+        "duration": {
+          "n": 106,
+          "overlap": 0.249,
+          "overlap_with": "short_shuttle"
+        }
+      }
+    },
+    "DL|BACK_PEDAL_AND_REACT": {
+      "n_prospects": 50,
+      "n_two_attempts": 2,
+      "features": {
+        "start_accel": {
+          "n": 50,
+          "overlap": 0.179,
+          "overlap_with": "vertical"
+        },
+        "t_2yd": {
+          "n": 50,
+          "overlap": 0.318,
+          "overlap_with": "forty"
+        },
+        "t_5yd": {
+          "n": 50,
+          "overlap": 0.346,
+          "overlap_with": "forty"
+        },
+        "peak_decel": {
+          "n": 50,
+          "overlap": 0.279,
+          "overlap_with": "broad_jump"
+        },
+        "cut_entry_speed": {
+          "n": 50,
+          "overlap": 0.321,
+          "overlap_with": "broad_jump"
+        },
+        "cut_speed_kept": {
+          "n": 50,
+          "overlap": 0.212,
+          "overlap_with": "forty"
+        },
+        "cut_exit_accel": {
+          "n": 50,
+          "overlap": 0.191,
+          "overlap_with": "combine_weight"
+        },
+        "path_eff": {
+          "n": 50,
+          "overlap": 0.208,
+          "overlap_with": "bench_reps"
+        },
+        "peak_speed": {
+          "n": 50,
+          "overlap": 0.427,
+          "overlap_with": "forty"
+        },
+        "duration": {
+          "n": 50,
+          "overlap": 0.168,
+          "overlap_with": "vertical"
+        }
+      }
+    },
+    "DL|BODY_CONTROL_DRILL": {
+      "n_prospects": 95,
+      "n_two_attempts": 2,
+      "features": {
+        "start_accel": {
+          "n": 95,
+          "overlap": 0.383,
+          "overlap_with": "combine_weight"
+        },
+        "t_2yd": {
+          "n": 95,
+          "overlap": 0.352,
+          "overlap_with": "bench_reps"
+        },
+        "t_5yd": {
+          "n": 95,
+          "overlap": 0.312,
+          "overlap_with": "forty"
+        },
+        "peak_decel": {
+          "n": 95,
+          "overlap": 0.314,
+          "overlap_with": "combine_weight"
+        },
+        "cut_entry_speed": {
+          "n": 85,
+          "overlap": 0.402,
+          "overlap_with": "ten_yd_split"
+        },
+        "cut_speed_kept": {
+          "n": 85,
+          "overlap": 0.259,
+          "overlap_with": "short_shuttle"
+        },
+        "cut_exit_accel": {
+          "n": 85,
+          "overlap": 0.336,
+          "overlap_with": "combine_weight"
+        },
+        "path_eff": {
+          "n": 95,
+          "overlap": 0.258,
+          "overlap_with": "combine_weight"
+        },
+        "peak_speed": {
+          "n": 95,
+          "overlap": 0.813,
+          "overlap_with": "forty"
+        },
+        "duration": {
+          "n": 95,
+          "overlap": 0.13,
+          "overlap_with": "three_cone"
+        }
+      }
+    },
+    "DL|FORTY_YARD_DASH": {
+      "n_prospects": 77,
+      "n_two_attempts": 71,
+      "features": {
+        "start_accel": {
+          "n": 77,
+          "overlap": 0.509,
+          "overlap_with": "broad_jump",
+          "retest": 0.653,
+          "retest_ci": [
+            0.476,
+            0.792
+          ],
+          "retest_n": 71,
+          "class": "unreliable_redundant",
+          "reliable_and_new": false
+        },
+        "t_2yd": {
+          "n": 77,
+          "overlap": 0.267,
+          "overlap_with": "three_cone",
+          "retest": 0.501,
+          "retest_ci": [
+            0.292,
+            0.689
+          ],
+          "retest_n": 71,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "t_5yd": {
+          "n": 77,
+          "overlap": 0.389,
+          "overlap_with": "three_cone",
+          "retest": 0.533,
+          "retest_ci": [
+            0.313,
+            0.714
+          ],
+          "retest_n": 71,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "peak_decel": {
+          "n": 77,
+          "overlap": 0.313,
+          "overlap_with": "forty",
+          "retest": 0.485,
+          "retest_ci": [
+            0.278,
+            0.646
+          ],
+          "retest_n": 71,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "path_eff": {
+          "n": 77,
+          "overlap": 0.264,
+          "overlap_with": "three_cone",
+          "retest": 0.422,
+          "retest_ci": [
+            0.166,
+            0.616
+          ],
+          "retest_n": 71,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "peak_speed": {
+          "n": 77,
+          "overlap": 0.972,
+          "overlap_with": "forty",
+          "retest": 0.967,
+          "retest_ci": [
+            0.93,
+            0.982
+          ],
+          "retest_n": 71,
+          "class": "reliable_redundant",
+          "reliable_and_new": false
+        },
+        "duration": {
+          "n": 77,
+          "overlap": 0.841,
+          "overlap_with": "forty",
+          "retest": 0.871,
+          "retest_ci": [
+            0.785,
+            0.925
+          ],
+          "retest_n": 71,
+          "class": "reliable_redundant",
+          "reliable_and_new": false
+        }
+      }
+    },
+    "DL|FOUR_BAG_AGILITY_DRILL": {
+      "n_prospects": 96,
+      "n_two_attempts": 0,
+      "features": {
+        "start_accel": {
+          "n": 96,
+          "overlap": 0.412,
+          "overlap_with": "bench_reps"
+        },
+        "t_2yd": {
+          "n": 96,
+          "overlap": 0.299,
+          "overlap_with": "bench_reps"
+        },
+        "t_5yd": {
+          "n": 96,
+          "overlap": 0.362,
+          "overlap_with": "bench_reps"
+        },
+        "peak_decel": {
+          "n": 96,
+          "overlap": 0.326,
+          "overlap_with": "forty"
+        },
+        "cut_entry_speed": {
+          "n": 96,
+          "overlap": 0.262,
+          "overlap_with": "forty"
+        },
+        "cut_speed_kept": {
+          "n": 96,
+          "overlap": 0.337,
+          "overlap_with": "bench_reps"
+        },
+        "cut_exit_accel": {
+          "n": 96,
+          "overlap": 0.5,
+          "overlap_with": "forty"
+        },
+        "path_eff": {
+          "n": 96,
+          "overlap": 0.177,
+          "overlap_with": "forty"
+        },
+        "peak_speed": {
+          "n": 96,
+          "overlap": 0.774,
+          "overlap_with": "forty"
+        },
+        "duration": {
+          "n": 96,
+          "overlap": 0.294,
+          "overlap_with": "bench_reps"
+        }
+      }
+    },
+    "DL|FRONT_START_WAVE_DRILL_AND_LATERAL_REACTION": {
+      "n_prospects": 96,
+      "n_two_attempts": 0,
+      "features": {
+        "start_accel": {
+          "n": 96,
+          "overlap": 0.282,
+          "overlap_with": "ten_yd_split"
+        },
+        "t_2yd": {
+          "n": 96,
+          "overlap": 0.236,
+          "overlap_with": "ten_yd_split"
+        },
+        "t_5yd": {
+          "n": 96,
+          "overlap": 0.148,
+          "overlap_with": "bench_reps"
+        },
+        "peak_decel": {
+          "n": 96,
+          "overlap": 0.359,
+          "overlap_with": "combine_weight"
+        },
+        "cut_entry_speed": {
+          "n": 96,
+          "overlap": 0.462,
+          "overlap_with": "combine_weight"
+        },
+        "cut_speed_kept": {
+          "n": 96,
+          "overlap": 0.213,
+          "overlap_with": "short_shuttle"
+        },
+        "cut_exit_accel": {
+          "n": 96,
+          "overlap": 0.323,
+          "overlap_with": "broad_jump"
+        },
+        "path_eff": {
+          "n": 96,
+          "overlap": 0.233,
+          "overlap_with": "combine_weight"
+        },
+        "peak_speed": {
+          "n": 96,
+          "overlap": 0.703,
+          "overlap_with": "broad_jump"
+        },
+        "duration": {
+          "n": 96,
+          "overlap": 0.239,
+          "overlap_with": "three_cone"
+        }
+      }
+    },
+    "DL|PASS_RUSH_DRILL": {
+      "n_prospects": 100,
+      "n_two_attempts": 90,
+      "features": {
+        "start_accel": {
+          "n": 100,
+          "overlap": 0.23,
+          "overlap_with": "combine_weight",
+          "retest": 0.342,
+          "retest_ci": [
+            0.133,
+            0.5
+          ],
+          "retest_n": 90,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "t_2yd": {
+          "n": 100,
+          "overlap": 0.217,
+          "overlap_with": "short_shuttle",
+          "retest": 0.536,
+          "retest_ci": [
+            0.35,
+            0.695
+          ],
+          "retest_n": 90,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "t_5yd": {
+          "n": 100,
+          "overlap": 0.145,
+          "overlap_with": "short_shuttle",
+          "retest": 0.589,
+          "retest_ci": [
+            0.413,
+            0.729
+          ],
+          "retest_n": 90,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "peak_decel": {
+          "n": 100,
+          "overlap": 0.249,
+          "overlap_with": "three_cone",
+          "retest": 0.459,
+          "retest_ci": [
+            0.283,
+            0.633
+          ],
+          "retest_n": 90,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "cut_entry_speed": {
+          "n": 40,
+          "overlap": 0.423,
+          "overlap_with": "combine_weight",
+          "retest": 0.131,
+          "retest_ci": [
+            -0.09,
+            0.352
+          ],
+          "retest_n": 90,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "cut_speed_kept": {
+          "n": 40,
+          "overlap": 0.448,
+          "overlap_with": "broad_jump",
+          "retest": 0.131,
+          "retest_ci": [
+            -0.085,
+            0.359
+          ],
+          "retest_n": 90,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "cut_exit_accel": {
+          "n": 40,
+          "overlap": 0.125,
+          "overlap_with": "broad_jump",
+          "retest": 0.084,
+          "retest_ci": [
+            -0.11,
+            0.298
+          ],
+          "retest_n": 90,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "path_eff": {
+          "n": 100,
+          "overlap": 0.365,
+          "overlap_with": "three_cone",
+          "retest": 0.186,
+          "retest_ci": [
+            -0.031,
+            0.388
+          ],
+          "retest_n": 90,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "peak_speed": {
+          "n": 100,
+          "overlap": 0.721,
+          "overlap_with": "forty",
+          "retest": 0.705,
+          "retest_ci": [
+            0.557,
+            0.809
+          ],
+          "retest_n": 90,
+          "class": "reliable_redundant",
+          "reliable_and_new": false
+        },
+        "duration": {
+          "n": 100,
+          "overlap": 0.291,
+          "overlap_with": "combine_weight",
+          "retest": 0.601,
+          "retest_ci": [
+            0.433,
+            0.728
+          ],
+          "retest_n": 90,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        }
+      }
+    },
+    "DL|RUN_AND_CLUB_DRILL": {
+      "n_prospects": 96,
+      "n_two_attempts": 1,
+      "features": {
+        "start_accel": {
+          "n": 96,
+          "overlap": 0.315,
+          "overlap_with": "forty"
+        },
+        "t_2yd": {
+          "n": 96,
+          "overlap": 0.162,
+          "overlap_with": "three_cone"
+        },
+        "t_5yd": {
+          "n": 96,
+          "overlap": 0.156,
+          "overlap_with": "ten_yd_split"
+        },
+        "peak_decel": {
+          "n": 96,
+          "overlap": 0.421,
+          "overlap_with": "ten_yd_split"
+        },
+        "cut_entry_speed": {
+          "n": 96,
+          "overlap": 0.313,
+          "overlap_with": "forty"
+        },
+        "cut_speed_kept": {
+          "n": 96,
+          "overlap": 0.305,
+          "overlap_with": "short_shuttle"
+        },
+        "cut_exit_accel": {
+          "n": 96,
+          "overlap": 0.431,
+          "overlap_with": "forty"
+        },
+        "path_eff": {
+          "n": 96,
+          "overlap": 0.36,
+          "overlap_with": "bench_reps"
+        },
+        "peak_speed": {
+          "n": 96,
+          "overlap": 0.556,
+          "overlap_with": "forty"
+        },
+        "duration": {
+          "n": 96,
+          "overlap": 0.397,
+          "overlap_with": "forty"
+        }
+      }
+    },
+    "DL|RUN_THE_HOOP_DRILL": {
+      "n_prospects": 93,
+      "n_two_attempts": 8,
+      "features": {
+        "start_accel": {
+          "n": 93,
+          "overlap": 0.259,
+          "overlap_with": "combine_weight"
+        },
+        "t_2yd": {
+          "n": 93,
+          "overlap": 0.176,
+          "overlap_with": "combine_weight"
+        },
+        "t_5yd": {
+          "n": 93,
+          "overlap": 0.334,
+          "overlap_with": "combine_weight"
+        },
+        "peak_decel": {
+          "n": 93,
+          "overlap": 0.404,
+          "overlap_with": "combine_weight"
+        },
+        "cut_entry_speed": {
+          "n": 93,
+          "overlap": 0.254,
+          "overlap_with": "combine_weight"
+        },
+        "cut_speed_kept": {
+          "n": 93,
+          "overlap": 0.255,
+          "overlap_with": "three_cone"
+        },
+        "cut_exit_accel": {
+          "n": 93,
+          "overlap": 0.32,
+          "overlap_with": "combine_weight"
+        },
+        "path_eff": {
+          "n": 93,
+          "overlap": 0.465,
+          "overlap_with": "broad_jump"
+        },
+        "peak_speed": {
+          "n": 93,
+          "overlap": 0.733,
+          "overlap_with": "forty"
+        },
+        "duration": {
+          "n": 93,
+          "overlap": 0.586,
+          "overlap_with": "combine_weight"
+        }
+      }
+    },
+    "DL|SHORT_SHUTTLE": {
+      "n_prospects": 32,
+      "n_two_attempts": 2,
+      "features": {
+        "start_accel": {
+          "n": 32,
+          "overlap": 0.516,
+          "overlap_with": "combine_weight"
+        },
+        "t_2yd": {
+          "n": 32,
+          "overlap": 0.204,
+          "overlap_with": "bench_reps"
+        },
+        "peak_decel": {
+          "n": 32,
+          "overlap": 0.571,
+          "overlap_with": "forty"
+        },
+        "cut_entry_speed": {
+          "n": 32,
+          "overlap": 0.681,
+          "overlap_with": "vertical"
+        },
+        "cut_speed_kept": {
+          "n": 32,
+          "overlap": 0.303,
+          "overlap_with": "ten_yd_split"
+        },
+        "cut_exit_accel": {
+          "n": 32,
+          "overlap": 0.604,
+          "overlap_with": "combine_weight"
+        },
+        "path_eff": {
+          "n": 32,
+          "overlap": 0.386,
+          "overlap_with": "broad_jump"
+        },
+        "peak_speed": {
+          "n": 32,
+          "overlap": 0.457,
+          "overlap_with": "bench_reps"
+        },
+        "duration": {
+          "n": 32,
+          "overlap": 0.73,
+          "overlap_with": "short_shuttle"
+        }
+      }
+    },
+    "DL|SHORT_ZONE_BREAKS": {
+      "n_prospects": 35,
+      "n_two_attempts": 34,
+      "features": {
+        "start_accel": {
+          "n": 35,
+          "overlap": 0.407,
+          "overlap_with": "bench_reps",
+          "retest": 0.482,
+          "retest_ci": [
+            0.137,
+            0.733
+          ],
+          "retest_n": 34,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "t_2yd": {
+          "n": 35,
+          "overlap": 0.527,
+          "overlap_with": "vertical",
+          "retest": 0.181,
+          "retest_ci": [
+            -0.179,
+            0.511
+          ],
+          "retest_n": 34,
+          "class": "unreliable_redundant",
+          "reliable_and_new": false
+        },
+        "t_5yd": {
+          "n": 35,
+          "overlap": 0.581,
+          "overlap_with": "bench_reps",
+          "retest": 0.272,
+          "retest_ci": [
+            -0.095,
+            0.612
+          ],
+          "retest_n": 34,
+          "class": "unreliable_redundant",
+          "reliable_and_new": false
+        },
+        "peak_decel": {
+          "n": 35,
+          "overlap": 0.523,
+          "overlap_with": "ten_yd_split",
+          "retest": -0.225,
+          "retest_ci": [
+            -0.543,
+            0.128
+          ],
+          "retest_n": 34,
+          "class": "unreliable_redundant",
+          "reliable_and_new": false
+        },
+        "cut_entry_speed": {
+          "n": 33,
+          "overlap": 0.502,
+          "overlap_with": "vertical",
+          "retest": -0.174,
+          "retest_ci": [
+            -0.579,
+            0.258
+          ],
+          "retest_n": 34,
+          "class": "unreliable_redundant",
+          "reliable_and_new": false
+        },
+        "cut_speed_kept": {
+          "n": 33,
+          "overlap": 0.377,
+          "overlap_with": "combine_weight",
+          "retest": -0.592,
+          "retest_ci": [
+            -0.749,
+            -0.365
+          ],
+          "retest_n": 34,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "cut_exit_accel": {
+          "n": 33,
+          "overlap": 0.41,
+          "overlap_with": "combine_weight",
+          "retest": 0.258,
+          "retest_ci": [
+            -0.11,
+            0.559
+          ],
+          "retest_n": 34,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "path_eff": {
+          "n": 35,
+          "overlap": 0.403,
+          "overlap_with": "bench_reps",
+          "retest": 0.119,
+          "retest_ci": [
+            -0.255,
+            0.468
+          ],
+          "retest_n": 34,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "peak_speed": {
+          "n": 35,
+          "overlap": 0.3,
+          "overlap_with": "vertical",
+          "retest": 0.191,
+          "retest_ci": [
+            -0.15,
+            0.488
+          ],
+          "retest_n": 34,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "duration": {
+          "n": 35,
+          "overlap": 0.24,
+          "overlap_with": "forty",
+          "retest": 0.384,
+          "retest_ci": [
+            0.025,
+            0.681
+          ],
+          "retest_n": 34,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        }
+      }
+    },
+    "DL|THREE_CONE_DRILL": {
+      "n_prospects": 39,
+      "n_two_attempts": 11,
+      "features": {
+        "start_accel": {
+          "n": 39,
+          "overlap": 0.309,
+          "overlap_with": "bench_reps"
+        },
+        "t_2yd": {
+          "n": 39,
+          "overlap": 0.313,
+          "overlap_with": "bench_reps"
+        },
+        "t_5yd": {
+          "n": 39,
+          "overlap": 0.731,
+          "overlap_with": "short_shuttle"
+        },
+        "peak_decel": {
+          "n": 39,
+          "overlap": 0.31,
+          "overlap_with": "vertical"
+        },
+        "cut_entry_speed": {
+          "n": 39,
+          "overlap": 0.206,
+          "overlap_with": "three_cone"
+        },
+        "cut_speed_kept": {
+          "n": 39,
+          "overlap": 0.28,
+          "overlap_with": "bench_reps"
+        },
+        "cut_exit_accel": {
+          "n": 39,
+          "overlap": 0.291,
+          "overlap_with": "bench_reps"
+        },
+        "path_eff": {
+          "n": 39,
+          "overlap": 0.266,
+          "overlap_with": "bench_reps"
+        },
+        "peak_speed": {
+          "n": 39,
+          "overlap": 0.252,
+          "overlap_with": "three_cone"
+        },
+        "duration": {
+          "n": 39,
+          "overlap": 0.693,
+          "overlap_with": "three_cone"
+        }
+      }
+    },
+    "OL|FIVE_YARD_WAVE_DRILL_SLIDE_AND_SHUFFLE": {
+      "n_prospects": 120,
+      "n_two_attempts": 0,
+      "features": {
+        "start_accel": {
+          "n": 120,
+          "overlap": 0.198,
+          "overlap_with": "short_shuttle"
+        },
+        "t_2yd": {
+          "n": 120,
+          "overlap": 0.151,
+          "overlap_with": "broad_jump"
+        },
+        "t_5yd": {
+          "n": 120,
+          "overlap": 0.161,
+          "overlap_with": "ten_yd_split"
+        },
+        "peak_decel": {
+          "n": 120,
+          "overlap": 0.23,
+          "overlap_with": "three_cone"
+        },
+        "cut_entry_speed": {
+          "n": 120,
+          "overlap": 0.253,
+          "overlap_with": "three_cone"
+        },
+        "cut_speed_kept": {
+          "n": 120,
+          "overlap": 0.163,
+          "overlap_with": "three_cone"
+        },
+        "cut_exit_accel": {
+          "n": 120,
+          "overlap": 0.103,
+          "overlap_with": "ten_yd_split"
+        },
+        "path_eff": {
+          "n": 120,
+          "overlap": 0.224,
+          "overlap_with": "three_cone"
+        },
+        "peak_speed": {
+          "n": 120,
+          "overlap": 0.462,
+          "overlap_with": "ten_yd_split"
+        },
+        "duration": {
+          "n": 120,
+          "overlap": 0.21,
+          "overlap_with": "bench_reps"
+        }
+      }
+    },
+    "OL|FORTY_YARD_DASH": {
+      "n_prospects": 95,
+      "n_two_attempts": 84,
+      "features": {
+        "start_accel": {
+          "n": 95,
+          "overlap": 0.434,
+          "overlap_with": "three_cone",
+          "retest": 0.519,
+          "retest_ci": [
+            0.319,
+            0.688
+          ],
+          "retest_n": 84,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "t_2yd": {
+          "n": 95,
+          "overlap": 0.22,
+          "overlap_with": "three_cone",
+          "retest": 0.333,
+          "retest_ci": [
+            0.092,
+            0.526
+          ],
+          "retest_n": 84,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "t_5yd": {
+          "n": 95,
+          "overlap": 0.351,
+          "overlap_with": "three_cone",
+          "retest": 0.436,
+          "retest_ci": [
+            0.221,
+            0.61
+          ],
+          "retest_n": 84,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "peak_decel": {
+          "n": 95,
+          "overlap": 0.168,
+          "overlap_with": "broad_jump",
+          "retest": 0.463,
+          "retest_ci": [
+            0.259,
+            0.631
+          ],
+          "retest_n": 84,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "path_eff": {
+          "n": 95,
+          "overlap": 0.249,
+          "overlap_with": "ten_yd_split",
+          "retest": 0.367,
+          "retest_ci": [
+            0.15,
+            0.566
+          ],
+          "retest_n": 84,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "peak_speed": {
+          "n": 95,
+          "overlap": 0.887,
+          "overlap_with": "forty",
+          "retest": 0.908,
+          "retest_ci": [
+            0.855,
+            0.941
+          ],
+          "retest_n": 84,
+          "class": "reliable_redundant",
+          "reliable_and_new": false
+        },
+        "duration": {
+          "n": 95,
+          "overlap": 0.65,
+          "overlap_with": "forty",
+          "retest": 0.711,
+          "retest_ci": [
+            0.575,
+            0.805
+          ],
+          "retest_n": 84,
+          "class": "reliable_redundant",
+          "reliable_and_new": false
+        }
+      }
+    },
+    "OL|OL_PULL_DRILL_DEEP_SHORT_PULL_LEFT": {
+      "n_prospects": 98,
+      "n_two_attempts": 0,
+      "features": {
+        "start_accel": {
+          "n": 98,
+          "overlap": 0.295,
+          "overlap_with": "vertical"
+        },
+        "t_2yd": {
+          "n": 98,
+          "overlap": 0.186,
+          "overlap_with": "vertical"
+        },
+        "t_5yd": {
+          "n": 98,
+          "overlap": 0.117,
+          "overlap_with": "vertical"
+        },
+        "peak_decel": {
+          "n": 98,
+          "overlap": 0.259,
+          "overlap_with": "three_cone"
+        },
+        "path_eff": {
+          "n": 98,
+          "overlap": 0.15,
+          "overlap_with": "three_cone"
+        },
+        "peak_speed": {
+          "n": 98,
+          "overlap": 0.583,
+          "overlap_with": "forty"
+        },
+        "duration": {
+          "n": 98,
+          "overlap": 0.298,
+          "overlap_with": "ten_yd_split"
+        }
+      }
+    },
+    "OL|OL_PULL_DRILL_FOLD_BLOCK_RIGHT": {
+      "n_prospects": 119,
+      "n_two_attempts": 0,
+      "features": {
+        "start_accel": {
+          "n": 119,
+          "overlap": 0.189,
+          "overlap_with": "broad_jump"
+        },
+        "t_2yd": {
+          "n": 119,
+          "overlap": 0.303,
+          "overlap_with": "bench_reps"
+        },
+        "t_5yd": {
+          "n": 119,
+          "overlap": 0.144,
+          "overlap_with": "bench_reps"
+        },
+        "peak_decel": {
+          "n": 119,
+          "overlap": 0.162,
+          "overlap_with": "short_shuttle"
+        },
+        "cut_entry_speed": {
+          "n": 91,
+          "overlap": 0.133,
+          "overlap_with": "forty"
+        },
+        "cut_speed_kept": {
+          "n": 91,
+          "overlap": 0.157,
+          "overlap_with": "short_shuttle"
+        },
+        "cut_exit_accel": {
+          "n": 91,
+          "overlap": 0.269,
+          "overlap_with": "bench_reps"
+        },
+        "path_eff": {
+          "n": 119,
+          "overlap": 0.125,
+          "overlap_with": "bench_reps"
+        },
+        "peak_speed": {
+          "n": 119,
+          "overlap": 0.311,
+          "overlap_with": "forty"
+        },
+        "duration": {
+          "n": 119,
+          "overlap": 0.194,
+          "overlap_with": "ten_yd_split"
+        }
+      }
+    },
+    "OL|OL_PULL_DRILL_LONG_PULL_RIGHT": {
+      "n_prospects": 93,
+      "n_two_attempts": 0,
+      "features": {
+        "start_accel": {
+          "n": 93,
+          "overlap": 0.362,
+          "overlap_with": "bench_reps"
+        },
+        "t_2yd": {
+          "n": 93,
+          "overlap": 0.18,
+          "overlap_with": "broad_jump"
+        },
+        "t_5yd": {
+          "n": 93,
+          "overlap": 0.186,
+          "overlap_with": "broad_jump"
+        },
+        "peak_decel": {
+          "n": 93,
+          "overlap": 0.153,
+          "overlap_with": "combine_weight"
+        },
+        "cut_entry_speed": {
+          "n": 90,
+          "overlap": 0.15,
+          "overlap_with": "short_shuttle"
+        },
+        "cut_speed_kept": {
+          "n": 90,
+          "overlap": 0.11,
+          "overlap_with": "three_cone"
+        },
+        "cut_exit_accel": {
+          "n": 90,
+          "overlap": 0.225,
+          "overlap_with": "combine_height"
+        },
+        "path_eff": {
+          "n": 93,
+          "overlap": 0.181,
+          "overlap_with": "vertical"
+        },
+        "peak_speed": {
+          "n": 93,
+          "overlap": 0.405,
+          "overlap_with": "forty"
+        },
+        "duration": {
+          "n": 93,
+          "overlap": 0.214,
+          "overlap_with": "short_shuttle"
+        }
+      }
+    },
+    "OL|PASS_PRO-MIRROR_DRILL": {
+      "n_prospects": 84,
+      "n_two_attempts": 0,
+      "features": {
+        "start_accel": {
+          "n": 84,
+          "overlap": 0.298,
+          "overlap_with": "bench_reps"
+        },
+        "t_2yd": {
+          "n": 84,
+          "overlap": 0.16,
+          "overlap_with": "three_cone"
+        },
+        "t_5yd": {
+          "n": 84,
+          "overlap": 0.146,
+          "overlap_with": "vertical"
+        },
+        "peak_decel": {
+          "n": 84,
+          "overlap": 0.369,
+          "overlap_with": "broad_jump"
+        },
+        "cut_entry_speed": {
+          "n": 84,
+          "overlap": 0.332,
+          "overlap_with": "bench_reps"
+        },
+        "cut_speed_kept": {
+          "n": 84,
+          "overlap": 0.21,
+          "overlap_with": "three_cone"
+        },
+        "cut_exit_accel": {
+          "n": 84,
+          "overlap": 0.33,
+          "overlap_with": "ten_yd_split"
+        },
+        "path_eff": {
+          "n": 84,
+          "overlap": 0.175,
+          "overlap_with": "three_cone"
+        },
+        "peak_speed": {
+          "n": 84,
+          "overlap": 0.339,
+          "overlap_with": "ten_yd_split"
+        },
+        "duration": {
+          "n": 84,
+          "overlap": 0.166,
+          "overlap_with": "combine_height"
+        }
+      }
+    },
+    "OL|PASS_PRO_MIRROR_DRILL": {
+      "n_prospects": 37,
+      "n_two_attempts": 0,
+      "features": {
+        "start_accel": {
+          "n": 37,
+          "overlap": 0.238,
+          "overlap_with": "combine_height"
+        },
+        "t_2yd": {
+          "n": 37,
+          "overlap": 0.356,
+          "overlap_with": "vertical"
+        },
+        "t_5yd": {
+          "n": 37,
+          "overlap": 0.351,
+          "overlap_with": "vertical"
+        },
+        "peak_decel": {
+          "n": 37,
+          "overlap": 0.33,
+          "overlap_with": "three_cone"
+        },
+        "cut_entry_speed": {
+          "n": 37,
+          "overlap": 0.397,
+          "overlap_with": "three_cone"
+        },
+        "cut_speed_kept": {
+          "n": 37,
+          "overlap": 0.357,
+          "overlap_with": "broad_jump"
+        },
+        "cut_exit_accel": {
+          "n": 37,
+          "overlap": 0.268,
+          "overlap_with": "three_cone"
+        },
+        "path_eff": {
+          "n": 37,
+          "overlap": 0.414,
+          "overlap_with": "ten_yd_split"
+        },
+        "peak_speed": {
+          "n": 37,
+          "overlap": 0.184,
+          "overlap_with": "combine_weight"
+        },
+        "duration": {
+          "n": 37,
+          "overlap": 0.343,
+          "overlap_with": "vertical"
+        }
+      }
+    },
+    "OL|PASS_RUSH_DROP": {
+      "n_prospects": 120,
+      "n_two_attempts": 118,
+      "features": {
+        "start_accel": {
+          "n": 120,
+          "overlap": 0.329,
+          "overlap_with": "short_shuttle",
+          "retest": 0.013,
+          "retest_ci": [
+            -0.178,
+            0.198
+          ],
+          "retest_n": 118,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "t_2yd": {
+          "n": 120,
+          "overlap": 0.182,
+          "overlap_with": "vertical",
+          "retest": -0.048,
+          "retest_ci": [
+            -0.234,
+            0.144
+          ],
+          "retest_n": 118,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "t_5yd": {
+          "n": 120,
+          "overlap": 0.21,
+          "overlap_with": "combine_weight",
+          "retest": 0.15,
+          "retest_ci": [
+            -0.033,
+            0.326
+          ],
+          "retest_n": 118,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "peak_decel": {
+          "n": 120,
+          "overlap": 0.117,
+          "overlap_with": "short_shuttle",
+          "retest": -0.016,
+          "retest_ci": [
+            -0.184,
+            0.162
+          ],
+          "retest_n": 118,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "cut_entry_speed": {
+          "n": 114,
+          "overlap": 0.264,
+          "overlap_with": "combine_weight",
+          "retest": 0.278,
+          "retest_ci": [
+            0.1,
+            0.431
+          ],
+          "retest_n": 118,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "cut_speed_kept": {
+          "n": 114,
+          "overlap": 0.277,
+          "overlap_with": "bench_reps",
+          "retest": 0.024,
+          "retest_ci": [
+            -0.173,
+            0.207
+          ],
+          "retest_n": 118,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "cut_exit_accel": {
+          "n": 114,
+          "overlap": 0.155,
+          "overlap_with": "bench_reps",
+          "retest": -0.14,
+          "retest_ci": [
+            -0.308,
+            0.033
+          ],
+          "retest_n": 118,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "path_eff": {
+          "n": 120,
+          "overlap": 0.172,
+          "overlap_with": "combine_weight",
+          "retest": 0.197,
+          "retest_ci": [
+            0.017,
+            0.358
+          ],
+          "retest_n": 118,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "peak_speed": {
+          "n": 120,
+          "overlap": 0.435,
+          "overlap_with": "forty",
+          "retest": 0.586,
+          "retest_ci": [
+            0.443,
+            0.703
+          ],
+          "retest_n": 118,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "duration": {
+          "n": 120,
+          "overlap": 0.247,
+          "overlap_with": "forty",
+          "retest": 0.309,
+          "retest_ci": [
+            0.139,
+            0.475
+          ],
+          "retest_n": 118,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        }
+      }
+    },
+    "OL|SCREEN_DRILL": {
+      "n_prospects": 119,
+      "n_two_attempts": 1,
+      "features": {
+        "start_accel": {
+          "n": 119,
+          "overlap": 0.113,
+          "overlap_with": "combine_height"
+        },
+        "t_2yd": {
+          "n": 119,
+          "overlap": 0.279,
+          "overlap_with": "bench_reps"
+        },
+        "t_5yd": {
+          "n": 119,
+          "overlap": 0.202,
+          "overlap_with": "bench_reps"
+        },
+        "peak_decel": {
+          "n": 119,
+          "overlap": 0.229,
+          "overlap_with": "bench_reps"
+        },
+        "cut_entry_speed": {
+          "n": 105,
+          "overlap": 0.212,
+          "overlap_with": "bench_reps"
+        },
+        "cut_speed_kept": {
+          "n": 105,
+          "overlap": 0.121,
+          "overlap_with": "vertical"
+        },
+        "cut_exit_accel": {
+          "n": 105,
+          "overlap": 0.14,
+          "overlap_with": "combine_height"
+        },
+        "path_eff": {
+          "n": 119,
+          "overlap": 0.171,
+          "overlap_with": "short_shuttle"
+        },
+        "peak_speed": {
+          "n": 119,
+          "overlap": 0.342,
+          "overlap_with": "forty"
+        },
+        "duration": {
+          "n": 119,
+          "overlap": 0.217,
+          "overlap_with": "bench_reps"
+        }
+      }
+    },
+    "OL|SHORT_SHUTTLE": {
+      "n_prospects": 54,
+      "n_two_attempts": 13,
+      "features": {
+        "start_accel": {
+          "n": 54,
+          "overlap": 0.324,
+          "overlap_with": "bench_reps"
+        },
+        "t_2yd": {
+          "n": 53,
+          "overlap": 0.359,
+          "overlap_with": "short_shuttle"
+        },
+        "peak_decel": {
+          "n": 54,
+          "overlap": 0.376,
+          "overlap_with": "short_shuttle"
+        },
+        "cut_entry_speed": {
+          "n": 53,
+          "overlap": 0.426,
+          "overlap_with": "short_shuttle"
+        },
+        "cut_speed_kept": {
+          "n": 53,
+          "overlap": 0.247,
+          "overlap_with": "short_shuttle"
+        },
+        "cut_exit_accel": {
+          "n": 53,
+          "overlap": 0.444,
+          "overlap_with": "short_shuttle"
+        },
+        "path_eff": {
+          "n": 54,
+          "overlap": 0.274,
+          "overlap_with": "three_cone"
+        },
+        "peak_speed": {
+          "n": 54,
+          "overlap": 0.434,
+          "overlap_with": "ten_yd_split"
+        },
+        "duration": {
+          "n": 54,
+          "overlap": 0.469,
+          "overlap_with": "short_shuttle"
+        }
+      }
+    },
+    "OL|THREE_CONE_DRILL": {
+      "n_prospects": 48,
+      "n_two_attempts": 7,
+      "features": {
+        "start_accel": {
+          "n": 47,
+          "overlap": 0.245,
+          "overlap_with": "combine_height"
+        },
+        "t_2yd": {
+          "n": 47,
+          "overlap": 0.159,
+          "overlap_with": "broad_jump"
+        },
+        "t_5yd": {
+          "n": 47,
+          "overlap": 0.447,
+          "overlap_with": "three_cone"
+        },
+        "peak_decel": {
+          "n": 47,
+          "overlap": 0.281,
+          "overlap_with": "three_cone"
+        },
+        "cut_entry_speed": {
+          "n": 47,
+          "overlap": 0.25,
+          "overlap_with": "bench_reps"
+        },
+        "cut_speed_kept": {
+          "n": 47,
+          "overlap": 0.255,
+          "overlap_with": "forty"
+        },
+        "cut_exit_accel": {
+          "n": 47,
+          "overlap": 0.219,
+          "overlap_with": "bench_reps"
+        },
+        "path_eff": {
+          "n": 47,
+          "overlap": 0.282,
+          "overlap_with": "vertical"
+        },
+        "peak_speed": {
+          "n": 47,
+          "overlap": 0.445,
+          "overlap_with": "bench_reps"
+        },
+        "duration": {
+          "n": 47,
+          "overlap": 0.643,
+          "overlap_with": "three_cone"
+        }
+      }
+    },
+    "TE|BLOCK_EXPLOSION": {
+      "n_prospects": 39,
+      "n_two_attempts": 1,
+      "features": {
+        "start_accel": {
+          "n": 39,
+          "overlap": 0.282,
+          "overlap_with": "broad_jump"
+        },
+        "t_2yd": {
+          "n": 38,
+          "overlap": 0.312,
+          "overlap_with": "forty"
+        },
+        "peak_decel": {
+          "n": 39,
+          "overlap": 0.295,
+          "overlap_with": "combine_weight"
+        },
+        "path_eff": {
+          "n": 39,
+          "overlap": 0.451,
+          "overlap_with": "forty"
+        },
+        "peak_speed": {
+          "n": 39,
+          "overlap": 0.334,
+          "overlap_with": "forty"
+        },
+        "duration": {
+          "n": 39,
+          "overlap": 0.32,
+          "overlap_with": "ten_yd_split"
+        }
+      }
+    },
+    "TE|CORNER_ROUTE": {
+      "n_prospects": 30,
+      "n_two_attempts": 29,
+      "features": {
+        "start_accel": {
+          "n": 30,
+          "overlap": 0.209,
+          "overlap_with": "combine_weight"
+        },
+        "t_2yd": {
+          "n": 30,
+          "overlap": 0.422,
+          "overlap_with": "forty"
+        },
+        "t_5yd": {
+          "n": 30,
+          "overlap": 0.343,
+          "overlap_with": "forty"
+        },
+        "peak_decel": {
+          "n": 30,
+          "overlap": 0.452,
+          "overlap_with": "combine_weight"
+        },
+        "path_eff": {
+          "n": 30,
+          "overlap": 0.396,
+          "overlap_with": "forty"
+        },
+        "peak_speed": {
+          "n": 30,
+          "overlap": 0.283,
+          "overlap_with": "ten_yd_split"
+        },
+        "duration": {
+          "n": 30,
+          "overlap": 0.327,
+          "overlap_with": "ten_yd_split"
+        }
+      }
+    },
+    "TE|FLAT_ROUTE_LEFT": {
+      "n_prospects": 42,
+      "n_two_attempts": 0,
+      "features": {
+        "start_accel": {
+          "n": 42,
+          "overlap": 0.37,
+          "overlap_with": "forty"
+        },
+        "t_2yd": {
+          "n": 42,
+          "overlap": 0.255,
+          "overlap_with": "short_shuttle"
+        },
+        "t_5yd": {
+          "n": 42,
+          "overlap": 0.258,
+          "overlap_with": "forty"
+        },
+        "peak_decel": {
+          "n": 42,
+          "overlap": 0.402,
+          "overlap_with": "combine_height"
+        },
+        "path_eff": {
+          "n": 42,
+          "overlap": 0.404,
+          "overlap_with": "combine_height"
+        },
+        "peak_speed": {
+          "n": 42,
+          "overlap": 0.192,
+          "overlap_with": "short_shuttle"
+        },
+        "duration": {
+          "n": 42,
+          "overlap": 0.233,
+          "overlap_with": "forty"
+        }
+      }
+    },
+    "TE|FORTY_YARD_DASH": {
+      "n_prospects": 34,
+      "n_two_attempts": 32,
+      "features": {
+        "start_accel": {
+          "n": 34,
+          "overlap": 0.332,
+          "overlap_with": "forty",
+          "retest": 0.118,
+          "retest_ci": [
+            -0.24,
+            0.46
+          ],
+          "retest_n": 32,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "t_2yd": {
+          "n": 34,
+          "overlap": 0.161,
+          "overlap_with": "broad_jump",
+          "retest": 0.024,
+          "retest_ci": [
+            -0.391,
+            0.422
+          ],
+          "retest_n": 32,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "t_5yd": {
+          "n": 34,
+          "overlap": 0.138,
+          "overlap_with": "broad_jump",
+          "retest": 0.043,
+          "retest_ci": [
+            -0.382,
+            0.456
+          ],
+          "retest_n": 32,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "peak_decel": {
+          "n": 34,
+          "overlap": 0.209,
+          "overlap_with": "ten_yd_split",
+          "retest": 0.512,
+          "retest_ci": [
+            0.163,
+            0.758
+          ],
+          "retest_n": 32,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "path_eff": {
+          "n": 34,
+          "overlap": 0.375,
+          "overlap_with": "forty",
+          "retest": 0.322,
+          "retest_ci": [
+            -0.046,
+            0.645
+          ],
+          "retest_n": 32,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "peak_speed": {
+          "n": 34,
+          "overlap": 0.907,
+          "overlap_with": "forty",
+          "retest": 0.88,
+          "retest_ci": [
+            0.716,
+            0.963
+          ],
+          "retest_n": 32,
+          "class": "reliable_redundant",
+          "reliable_and_new": false
+        },
+        "duration": {
+          "n": 34,
+          "overlap": 0.433,
+          "overlap_with": "forty",
+          "retest": 0.416,
+          "retest_ci": [
+            0.068,
+            0.708
+          ],
+          "retest_n": 32,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        }
+      }
+    },
+    "TE|GAUNTLET_DRILL": {
+      "n_prospects": 41,
+      "n_two_attempts": 40,
+      "features": {
+        "start_accel": {
+          "n": 41,
+          "overlap": 0.278,
+          "overlap_with": "broad_jump",
+          "retest": 0.173,
+          "retest_ci": [
+            -0.193,
+            0.496
+          ],
+          "retest_n": 40,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "t_2yd": {
+          "n": 41,
+          "overlap": 0.342,
+          "overlap_with": "ten_yd_split",
+          "retest": -0.045,
+          "retest_ci": [
+            -0.333,
+            0.248
+          ],
+          "retest_n": 40,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "t_5yd": {
+          "n": 41,
+          "overlap": 0.285,
+          "overlap_with": "ten_yd_split",
+          "retest": 0.042,
+          "retest_ci": [
+            -0.309,
+            0.399
+          ],
+          "retest_n": 40,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "peak_decel": {
+          "n": 41,
+          "overlap": 0.358,
+          "overlap_with": "ten_yd_split",
+          "retest": 0.341,
+          "retest_ci": [
+            0.008,
+            0.62
+          ],
+          "retest_n": 40,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "path_eff": {
+          "n": 41,
+          "overlap": 0.24,
+          "overlap_with": "ten_yd_split",
+          "retest": 0.607,
+          "retest_ci": [
+            0.352,
+            0.791
+          ],
+          "retest_n": 40,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "peak_speed": {
+          "n": 41,
+          "overlap": 0.383,
+          "overlap_with": "forty",
+          "retest": 0.661,
+          "retest_ci": [
+            0.411,
+            0.823
+          ],
+          "retest_n": 40,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "duration": {
+          "n": 41,
+          "overlap": 0.342,
+          "overlap_with": "forty",
+          "retest": 0.863,
+          "retest_ci": [
+            0.726,
+            0.934
+          ],
+          "retest_n": 40,
+          "class": "reliable_new",
+          "reliable_and_new": true
+        }
+      }
+    },
+    "TE|HOOK_ROUTE_RIGHT": {
+      "n_prospects": 41,
+      "n_two_attempts": 4,
+      "features": {
+        "start_accel": {
+          "n": 41,
+          "overlap": 0.159,
+          "overlap_with": "combine_weight"
+        },
+        "t_2yd": {
+          "n": 41,
+          "overlap": 0.27,
+          "overlap_with": "forty"
+        },
+        "t_5yd": {
+          "n": 41,
+          "overlap": 0.254,
+          "overlap_with": "forty"
+        },
+        "peak_decel": {
+          "n": 41,
+          "overlap": 0.335,
+          "overlap_with": "short_shuttle"
+        },
+        "cut_entry_speed": {
+          "n": 41,
+          "overlap": 0.281,
+          "overlap_with": "combine_height"
+        },
+        "cut_speed_kept": {
+          "n": 41,
+          "overlap": 0.5,
+          "overlap_with": "short_shuttle"
+        },
+        "cut_exit_accel": {
+          "n": 41,
+          "overlap": 0.427,
+          "overlap_with": "vertical"
+        },
+        "path_eff": {
+          "n": 41,
+          "overlap": 0.184,
+          "overlap_with": "ten_yd_split"
+        },
+        "peak_speed": {
+          "n": 41,
+          "overlap": 0.365,
+          "overlap_with": "vertical"
+        },
+        "duration": {
+          "n": 41,
+          "overlap": 0.229,
+          "overlap_with": "broad_jump"
+        }
+      }
+    },
+    "TE|IN_ROUTE_LEFT": {
+      "n_prospects": 40,
+      "n_two_attempts": 3,
+      "features": {
+        "start_accel": {
+          "n": 40,
+          "overlap": 0.333,
+          "overlap_with": "ten_yd_split"
+        },
+        "t_2yd": {
+          "n": 40,
+          "overlap": 0.222,
+          "overlap_with": "combine_weight"
+        },
+        "t_5yd": {
+          "n": 40,
+          "overlap": 0.173,
+          "overlap_with": "combine_weight"
+        },
+        "peak_decel": {
+          "n": 40,
+          "overlap": 0.291,
+          "overlap_with": "combine_height"
+        },
+        "path_eff": {
+          "n": 40,
+          "overlap": 0.196,
+          "overlap_with": "ten_yd_split"
+        },
+        "peak_speed": {
+          "n": 40,
+          "overlap": 0.31,
+          "overlap_with": "vertical"
+        },
+        "duration": {
+          "n": 40,
+          "overlap": 0.244,
+          "overlap_with": "forty"
+        }
+      }
+    },
+    "TE|OVER_SHOULDER_ADJUST": {
+      "n_prospects": 30,
+      "n_two_attempts": 4,
+      "features": {
+        "start_accel": {
+          "n": 30,
+          "overlap": 0.306,
+          "overlap_with": "combine_height"
+        },
+        "t_2yd": {
+          "n": 30,
+          "overlap": 0.266,
+          "overlap_with": "forty"
+        },
+        "t_5yd": {
+          "n": 30,
+          "overlap": 0.304,
+          "overlap_with": "broad_jump"
+        },
+        "peak_decel": {
+          "n": 30,
+          "overlap": 0.202,
+          "overlap_with": "broad_jump"
+        },
+        "path_eff": {
+          "n": 30,
+          "overlap": 0.455,
+          "overlap_with": "broad_jump"
+        },
+        "peak_speed": {
+          "n": 30,
+          "overlap": 0.471,
+          "overlap_with": "forty"
+        },
+        "duration": {
+          "n": 30,
+          "overlap": 0.343,
+          "overlap_with": "forty"
+        }
+      }
+    },
+    "TE|WHEEL_ROUTE_LEFT": {
+      "n_prospects": 40,
+      "n_two_attempts": 5,
+      "features": {
+        "start_accel": {
+          "n": 40,
+          "overlap": 0.22,
+          "overlap_with": "ten_yd_split"
+        },
+        "t_2yd": {
+          "n": 40,
+          "overlap": 0.185,
+          "overlap_with": "ten_yd_split"
+        },
+        "t_5yd": {
+          "n": 40,
+          "overlap": 0.102,
+          "overlap_with": "combine_height"
+        },
+        "peak_decel": {
+          "n": 40,
+          "overlap": 0.188,
+          "overlap_with": "forty"
+        },
+        "path_eff": {
+          "n": 40,
+          "overlap": 0.458,
+          "overlap_with": "broad_jump"
+        },
+        "peak_speed": {
+          "n": 40,
+          "overlap": 0.494,
+          "overlap_with": "forty"
+        },
+        "duration": {
+          "n": 40,
+          "overlap": 0.336,
+          "overlap_with": "forty"
+        }
+      }
+    },
+    "WR|CIRCUS_ROUTE_LEFT": {
+      "n_prospects": 37,
+      "n_two_attempts": 6,
+      "features": {
+        "start_accel": {
+          "n": 37,
+          "overlap": 0.551,
+          "overlap_with": "ten_yd_split"
+        },
+        "t_2yd": {
+          "n": 37,
+          "overlap": 0.235,
+          "overlap_with": "broad_jump"
+        },
+        "t_5yd": {
+          "n": 37,
+          "overlap": 0.229,
+          "overlap_with": "forty"
+        },
+        "peak_decel": {
+          "n": 37,
+          "overlap": 0.247,
+          "overlap_with": "ten_yd_split"
+        },
+        "path_eff": {
+          "n": 37,
+          "overlap": 0.275,
+          "overlap_with": "ten_yd_split"
+        },
+        "peak_speed": {
+          "n": 37,
+          "overlap": 0.251,
+          "overlap_with": "vertical"
+        },
+        "duration": {
+          "n": 37,
+          "overlap": 0.35,
+          "overlap_with": "vertical"
+        }
+      }
+    },
+    "WR|COMEBACK_ROUTE_RIGHT": {
+      "n_prospects": 98,
+      "n_two_attempts": 12,
+      "features": {
+        "start_accel": {
+          "n": 98,
+          "overlap": 0.356,
+          "overlap_with": "broad_jump"
+        },
+        "t_2yd": {
+          "n": 98,
+          "overlap": 0.16,
+          "overlap_with": "ten_yd_split"
+        },
+        "t_5yd": {
+          "n": 98,
+          "overlap": 0.166,
+          "overlap_with": "ten_yd_split"
+        },
+        "peak_decel": {
+          "n": 98,
+          "overlap": 0.263,
+          "overlap_with": "three_cone"
+        },
+        "cut_entry_speed": {
+          "n": 98,
+          "overlap": 0.255,
+          "overlap_with": "short_shuttle"
+        },
+        "cut_speed_kept": {
+          "n": 98,
+          "overlap": 0.194,
+          "overlap_with": "combine_weight"
+        },
+        "cut_exit_accel": {
+          "n": 98,
+          "overlap": 0.254,
+          "overlap_with": "ten_yd_split"
+        },
+        "path_eff": {
+          "n": 98,
+          "overlap": 0.381,
+          "overlap_with": "three_cone"
+        },
+        "peak_speed": {
+          "n": 98,
+          "overlap": 0.218,
+          "overlap_with": "broad_jump"
+        },
+        "duration": {
+          "n": 98,
+          "overlap": 0.252,
+          "overlap_with": "vertical"
+        }
+      }
+    },
+    "WR|CURL_ROUTE_RIGHT": {
+      "n_prospects": 103,
+      "n_two_attempts": 7,
+      "features": {
+        "start_accel": {
+          "n": 103,
+          "overlap": 0.264,
+          "overlap_with": "three_cone"
+        },
+        "t_2yd": {
+          "n": 103,
+          "overlap": 0.246,
+          "overlap_with": "short_shuttle"
+        },
+        "t_5yd": {
+          "n": 103,
+          "overlap": 0.304,
+          "overlap_with": "short_shuttle"
+        },
+        "peak_decel": {
+          "n": 103,
+          "overlap": 0.296,
+          "overlap_with": "short_shuttle"
+        },
+        "cut_entry_speed": {
+          "n": 103,
+          "overlap": 0.463,
+          "overlap_with": "three_cone"
+        },
+        "cut_speed_kept": {
+          "n": 103,
+          "overlap": 0.147,
+          "overlap_with": "broad_jump"
+        },
+        "cut_exit_accel": {
+          "n": 103,
+          "overlap": 0.55,
+          "overlap_with": "three_cone"
+        },
+        "path_eff": {
+          "n": 103,
+          "overlap": 0.325,
+          "overlap_with": "three_cone"
+        },
+        "peak_speed": {
+          "n": 103,
+          "overlap": 0.212,
+          "overlap_with": "three_cone"
+        },
+        "duration": {
+          "n": 103,
+          "overlap": 0.245,
+          "overlap_with": "forty"
+        }
+      }
+    },
+    "WR|DAGGER_ROUTE_LEFT": {
+      "n_prospects": 107,
+      "n_two_attempts": 8,
+      "features": {
+        "start_accel": {
+          "n": 107,
+          "overlap": 0.318,
+          "overlap_with": "bench_reps"
+        },
+        "t_2yd": {
+          "n": 107,
+          "overlap": 0.182,
+          "overlap_with": "bench_reps"
+        },
+        "t_5yd": {
+          "n": 107,
+          "overlap": 0.302,
+          "overlap_with": "bench_reps"
+        },
+        "peak_decel": {
+          "n": 107,
+          "overlap": 0.206,
+          "overlap_with": "broad_jump"
+        },
+        "path_eff": {
+          "n": 107,
+          "overlap": 0.27,
+          "overlap_with": "short_shuttle"
+        },
+        "peak_speed": {
+          "n": 107,
+          "overlap": 0.343,
+          "overlap_with": "three_cone"
+        },
+        "duration": {
+          "n": 107,
+          "overlap": 0.249,
+          "overlap_with": "three_cone"
+        }
+      }
+    },
+    "WR|FORTY_YARD_DASH": {
+      "n_prospects": 94,
+      "n_two_attempts": 82,
+      "features": {
+        "start_accel": {
+          "n": 94,
+          "overlap": 0.201,
+          "overlap_with": "broad_jump",
+          "retest": 0.275,
+          "retest_ci": [
+            0.035,
+            0.491
+          ],
+          "retest_n": 82,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "t_2yd": {
+          "n": 94,
+          "overlap": 0.291,
+          "overlap_with": "short_shuttle",
+          "retest": 0.129,
+          "retest_ci": [
+            -0.116,
+            0.363
+          ],
+          "retest_n": 82,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "t_5yd": {
+          "n": 94,
+          "overlap": 0.182,
+          "overlap_with": "short_shuttle",
+          "retest": 0.245,
+          "retest_ci": [
+            0.012,
+            0.478
+          ],
+          "retest_n": 82,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "peak_decel": {
+          "n": 94,
+          "overlap": 0.291,
+          "overlap_with": "short_shuttle",
+          "retest": 0.547,
+          "retest_ci": [
+            0.363,
+            0.699
+          ],
+          "retest_n": 82,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "path_eff": {
+          "n": 94,
+          "overlap": 0.419,
+          "overlap_with": "bench_reps",
+          "retest": 0.461,
+          "retest_ci": [
+            0.256,
+            0.615
+          ],
+          "retest_n": 82,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "peak_speed": {
+          "n": 94,
+          "overlap": 0.826,
+          "overlap_with": "forty",
+          "retest": 0.871,
+          "retest_ci": [
+            0.79,
+            0.921
+          ],
+          "retest_n": 82,
+          "class": "reliable_redundant",
+          "reliable_and_new": false
+        },
+        "duration": {
+          "n": 94,
+          "overlap": 0.325,
+          "overlap_with": "forty",
+          "retest": 0.253,
+          "retest_ci": [
+            0.017,
+            0.485
+          ],
+          "retest_n": 82,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        }
+      }
+    },
+    "WR|GAUNTLET_DRILL": {
+      "n_prospects": 107,
+      "n_two_attempts": 93,
+      "features": {
+        "start_accel": {
+          "n": 107,
+          "overlap": 0.213,
+          "overlap_with": "bench_reps",
+          "retest": 0.269,
+          "retest_ci": [
+            0.053,
+            0.461
+          ],
+          "retest_n": 93,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "t_2yd": {
+          "n": 107,
+          "overlap": 0.195,
+          "overlap_with": "three_cone",
+          "retest": -0.065,
+          "retest_ci": [
+            -0.258,
+            0.158
+          ],
+          "retest_n": 93,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "t_5yd": {
+          "n": 107,
+          "overlap": 0.22,
+          "overlap_with": "forty",
+          "retest": 0.009,
+          "retest_ci": [
+            -0.199,
+            0.225
+          ],
+          "retest_n": 93,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "peak_decel": {
+          "n": 107,
+          "overlap": 0.21,
+          "overlap_with": "three_cone",
+          "retest": 0.606,
+          "retest_ci": [
+            0.44,
+            0.738
+          ],
+          "retest_n": 93,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "path_eff": {
+          "n": 107,
+          "overlap": 0.224,
+          "overlap_with": "bench_reps",
+          "retest": 0.43,
+          "retest_ci": [
+            0.251,
+            0.592
+          ],
+          "retest_n": 93,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "peak_speed": {
+          "n": 107,
+          "overlap": 0.144,
+          "overlap_with": "three_cone",
+          "retest": 0.586,
+          "retest_ci": [
+            0.408,
+            0.717
+          ],
+          "retest_n": 93,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        },
+        "duration": {
+          "n": 107,
+          "overlap": 0.162,
+          "overlap_with": "bench_reps",
+          "retest": 0.358,
+          "retest_ci": [
+            0.17,
+            0.528
+          ],
+          "retest_n": 93,
+          "class": "unreliable_new",
+          "reliable_and_new": false
+        }
+      }
+    },
+    "WR|GO_ROUTE_RIGHT": {
+      "n_prospects": 98,
+      "n_two_attempts": 7,
+      "features": {
+        "start_accel": {
+          "n": 98,
+          "overlap": 0.282,
+          "overlap_with": "short_shuttle"
+        },
+        "t_2yd": {
+          "n": 98,
+          "overlap": 0.421,
+          "overlap_with": "short_shuttle"
+        },
+        "t_5yd": {
+          "n": 98,
+          "overlap": 0.326,
+          "overlap_with": "forty"
+        },
+        "peak_decel": {
+          "n": 98,
+          "overlap": 0.205,
+          "overlap_with": "vertical"
+        },
+        "path_eff": {
+          "n": 98,
+          "overlap": 0.246,
+          "overlap_with": "bench_reps"
+        },
+        "peak_speed": {
+          "n": 98,
+          "overlap": 0.409,
+          "overlap_with": "forty"
+        },
+        "duration": {
+          "n": 98,
+          "overlap": 0.302,
+          "overlap_with": "forty"
+        }
+      }
+    },
+    "WR|OVER_SHOULDER_ADJUST": {
+      "n_prospects": 100,
+      "n_two_attempts": 1,
+      "features": {
+        "start_accel": {
+          "n": 100,
+          "overlap": 0.401,
+          "overlap_with": "bench_reps"
+        },
+        "t_2yd": {
+          "n": 100,
+          "overlap": 0.283,
+          "overlap_with": "forty"
+        },
+        "t_5yd": {
+          "n": 100,
+          "overlap": 0.218,
+          "overlap_with": "forty"
+        },
+        "peak_decel": {
+          "n": 100,
+          "overlap": 0.115,
+          "overlap_with": "broad_jump"
+        },
+        "path_eff": {
+          "n": 100,
+          "overlap": 0.172,
+          "overlap_with": "combine_height"
+        },
+        "peak_speed": {
+          "n": 100,
+          "overlap": 0.477,
+          "overlap_with": "bench_reps"
+        },
+        "duration": {
+          "n": 100,
+          "overlap": 0.174,
+          "overlap_with": "short_shuttle"
+        }
+      }
+    },
+    "WR|POST_CORNER_ROUTE_LEFT": {
+      "n_prospects": 70,
+      "n_two_attempts": 10,
+      "features": {
+        "start_accel": {
+          "n": 70,
+          "overlap": 0.281,
+          "overlap_with": "bench_reps"
+        },
+        "t_2yd": {
+          "n": 70,
+          "overlap": 0.528,
+          "overlap_with": "bench_reps"
+        },
+        "t_5yd": {
+          "n": 70,
+          "overlap": 0.653,
+          "overlap_with": "bench_reps"
+        },
+        "peak_decel": {
+          "n": 70,
+          "overlap": 0.256,
+          "overlap_with": "three_cone"
+        },
+        "path_eff": {
+          "n": 70,
+          "overlap": 0.172,
+          "overlap_with": "three_cone"
+        },
+        "peak_speed": {
+          "n": 70,
+          "overlap": 0.273,
+          "overlap_with": "short_shuttle"
+        },
+        "duration": {
+          "n": 70,
+          "overlap": 0.453,
+          "overlap_with": "bench_reps"
+        }
+      }
+    },
+    "WR|POST_CORNER_ROUTE_RIGHT": {
+      "n_prospects": 96,
+      "n_two_attempts": 15,
+      "features": {
+        "start_accel": {
+          "n": 96,
+          "overlap": 0.478,
+          "overlap_with": "three_cone"
+        },
+        "t_2yd": {
+          "n": 96,
+          "overlap": 0.348,
+          "overlap_with": "short_shuttle"
+        },
+        "t_5yd": {
+          "n": 96,
+          "overlap": 0.332,
+          "overlap_with": "short_shuttle"
+        },
+        "peak_decel": {
+          "n": 96,
+          "overlap": 0.376,
+          "overlap_with": "three_cone"
+        },
+        "path_eff": {
+          "n": 96,
+          "overlap": 0.25,
+          "overlap_with": "three_cone"
+        },
+        "peak_speed": {
+          "n": 96,
+          "overlap": 0.387,
+          "overlap_with": "three_cone"
+        },
+        "duration": {
+          "n": 96,
+          "overlap": 0.246,
+          "overlap_with": "bench_reps"
+        }
+      }
+    },
+    "WR|RED_ZONE_FADE_RIGHT": {
+      "n_prospects": 98,
+      "n_two_attempts": 13,
+      "features": {
+        "start_accel": {
+          "n": 98,
+          "overlap": 0.313,
+          "overlap_with": "three_cone"
+        },
+        "t_2yd": {
+          "n": 98,
+          "overlap": 0.352,
+          "overlap_with": "three_cone"
+        },
+        "t_5yd": {
+          "n": 98,
+          "overlap": 0.394,
+          "overlap_with": "three_cone"
+        },
+        "peak_decel": {
+          "n": 98,
+          "overlap": 0.235,
+          "overlap_with": "forty"
+        },
+        "path_eff": {
+          "n": 98,
+          "overlap": 0.157,
+          "overlap_with": "combine_height"
+        },
+        "peak_speed": {
+          "n": 98,
+          "overlap": 0.405,
+          "overlap_with": "three_cone"
+        },
+        "duration": {
+          "n": 98,
+          "overlap": 0.309,
+          "overlap_with": "three_cone"
+        }
+      }
+    },
+    "WR|SLANT_ROUTE_LEFT": {
+      "n_prospects": 107,
+      "n_two_attempts": 3,
+      "features": {
+        "start_accel": {
+          "n": 107,
+          "overlap": 0.309,
+          "overlap_with": "bench_reps"
+        },
+        "t_2yd": {
+          "n": 107,
+          "overlap": 0.244,
+          "overlap_with": "vertical"
+        },
+        "t_5yd": {
+          "n": 107,
+          "overlap": 0.184,
+          "overlap_with": "vertical"
+        },
+        "peak_decel": {
+          "n": 107,
+          "overlap": 0.332,
+          "overlap_with": "three_cone"
+        },
+        "path_eff": {
+          "n": 107,
+          "overlap": 0.206,
+          "overlap_with": "broad_jump"
+        },
+        "peak_speed": {
+          "n": 107,
+          "overlap": 0.332,
+          "overlap_with": "bench_reps"
+        },
+        "duration": {
+          "n": 107,
+          "overlap": 0.264,
+          "overlap_with": "three_cone"
+        }
+      }
+    },
+    "WR|SLOT_SAIL_ROUTE_RIGHT": {
+      "n_prospects": 98,
+      "n_two_attempts": 8,
+      "features": {
+        "start_accel": {
+          "n": 98,
+          "overlap": 0.24,
+          "overlap_with": "three_cone"
+        },
+        "t_2yd": {
+          "n": 98,
+          "overlap": 0.254,
+          "overlap_with": "short_shuttle"
+        },
+        "t_5yd": {
+          "n": 98,
+          "overlap": 0.205,
+          "overlap_with": "bench_reps"
+        },
+        "peak_decel": {
+          "n": 98,
+          "overlap": 0.143,
+          "overlap_with": "bench_reps"
+        },
+        "path_eff": {
+          "n": 98,
+          "overlap": 0.229,
+          "overlap_with": "three_cone"
+        },
+        "peak_speed": {
+          "n": 98,
+          "overlap": 0.337,
+          "overlap_with": "short_shuttle"
+        },
+        "duration": {
+          "n": 98,
+          "overlap": 0.305,
+          "overlap_with": "bench_reps"
+        }
+      }
+    },
+    "WR|SLOT_STRIKE_ROUTE_LEFT": {
+      "n_prospects": 101,
+      "n_two_attempts": 1,
+      "features": {
+        "start_accel": {
+          "n": 101,
+          "overlap": 0.291,
+          "overlap_with": "vertical"
+        },
+        "t_2yd": {
+          "n": 101,
+          "overlap": 0.235,
+          "overlap_with": "three_cone"
+        },
+        "t_5yd": {
+          "n": 101,
+          "overlap": 0.284,
+          "overlap_with": "three_cone"
+        },
+        "peak_decel": {
+          "n": 101,
+          "overlap": 0.337,
+          "overlap_with": "short_shuttle"
+        },
+        "cut_entry_speed": {
+          "n": 100,
+          "overlap": 0.296,
+          "overlap_with": "bench_reps"
+        },
+        "cut_speed_kept": {
+          "n": 100,
+          "overlap": 0.24,
+          "overlap_with": "three_cone"
+        },
+        "cut_exit_accel": {
+          "n": 100,
+          "overlap": 0.406,
+          "overlap_with": "short_shuttle"
+        },
+        "path_eff": {
+          "n": 101,
+          "overlap": 0.169,
+          "overlap_with": "short_shuttle"
+        },
+        "peak_speed": {
+          "n": 101,
+          "overlap": 0.357,
+          "overlap_with": "bench_reps"
+        },
+        "duration": {
+          "n": 101,
+          "overlap": 0.316,
+          "overlap_with": "bench_reps"
+        }
+      }
+    },
+    "WR|SPEED_OUT_LEFT": {
+      "n_prospects": 31,
+      "n_two_attempts": 6,
+      "features": {
+        "start_accel": {
+          "n": 31,
+          "overlap": 0.402,
+          "overlap_with": "combine_height"
+        },
+        "t_2yd": {
+          "n": 31,
+          "overlap": 0.303,
+          "overlap_with": "forty"
+        },
+        "t_5yd": {
+          "n": 31,
+          "overlap": 0.265,
+          "overlap_with": "vertical"
+        },
+        "peak_decel": {
+          "n": 31,
+          "overlap": 0.342,
+          "overlap_with": "combine_height"
+        },
+        "path_eff": {
+          "n": 31,
+          "overlap": 0.177,
+          "overlap_with": "combine_height"
+        },
+        "peak_speed": {
+          "n": 31,
+          "overlap": 0.164,
+          "overlap_with": "combine_weight"
+        },
+        "duration": {
+          "n": 31,
+          "overlap": 0.351,
+          "overlap_with": "forty"
+        }
+      }
+    },
+    "WR|SPEED_OUT_ROUTE_LEFT": {
+      "n_prospects": 76,
+      "n_two_attempts": 11,
+      "features": {
+        "start_accel": {
+          "n": 76,
+          "overlap": 0.209,
+          "overlap_with": "combine_weight"
+        },
+        "t_2yd": {
+          "n": 76,
+          "overlap": 0.228,
+          "overlap_with": "forty"
+        },
+        "t_5yd": {
+          "n": 76,
+          "overlap": 0.23,
+          "overlap_with": "vertical"
+        },
+        "peak_decel": {
+          "n": 76,
+          "overlap": 0.363,
+          "overlap_with": "forty"
+        },
+        "path_eff": {
+          "n": 76,
+          "overlap": 0.173,
+          "overlap_with": "short_shuttle"
+        },
+        "peak_speed": {
+          "n": 76,
+          "overlap": 0.317,
+          "overlap_with": "short_shuttle"
+        },
+        "duration": {
+          "n": 76,
+          "overlap": 0.426,
+          "overlap_with": "three_cone"
+        }
+      }
+    }
+  },
+  "runtime_s": 13.6
+}

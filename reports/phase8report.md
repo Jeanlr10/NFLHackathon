@@ -1,11 +1,11 @@
 # Phase 8 Working Report: Combine Drill Tracking and NFL Movement
 
 Document: BDB-DOC-005  
-Revision: 0.2  
-Date: 2026-10-18  
+Revision: 0.3  
+Date: 2026-10-17  
 Status: Draft (working notes for the course report and Kaggle writeup)  
 Owner role: Author (Jean-Luc Robitaille)  
-Applies to: Studies 1 and 2 (commit bc5d55f) and exploratory Study 3
+Applies to: Studies 1 and 2 (commit bc5d55f) and exploratory Studies 3 and 3b
 
 ## 1. Purpose
 
@@ -163,10 +163,33 @@ The group trial showed the same pattern in the DL and DB drills (`results/group_
 
 The tracked 40 adds nothing to the timed 40 for predicting where a player is drafted or how often he starts.
 
+**Study 3b, every drill and position (exploratory, descriptive).** Pre-specified in `DECISIONS.md` (2026-10-17).
+The E2 analysis was repeated for all 56 (position, drill) cells with at least 30 prospects and all ten trace features.
+Source: `results/explore/reliability_overlap.json`.
+
+- **Retest is measurable in only 12 cells.** Most drills are run once per prospect.
+- Of the 96 (cell, feature) pairs with both measures: 79 unreliable and new, 8 reliable and redundant,
+  5 unreliable and redundant, **4 reliable and new**. "Reliable" means retest ρ ≥ 0.70; "new" means overlap < 0.50.
+- Across pairs, retest and overlap correlate at ρ = 0.31: the reliable features tend to repeat the stopwatch.
+
+| Reliable and new feature | Retest ρ [95% CI] | Overlap (measure) | Prospects with 2 attempts |
+| --- | --- | --- | --- |
+| DB backpedal-45 duration | 0.87 [0.81, 0.90] | 0.50 (shuttle) | 104 |
+| DB backpedal-45 path efficiency | 0.86 [0.81, 0.90] | 0.48 (shuttle) | 104 |
+| DB backpedal-45 peak deceleration | 0.73 [0.63, 0.79] | 0.33 (shuttle) | 104 |
+| TE gauntlet duration | 0.86 [0.73, 0.93] | 0.34 (40) | 40 |
+
+**Reading.** The tradeoff from E2 holds for almost every drill, but not all.
+Study 2 used the backpedal-45 duration and path efficiency (efficiency family) and was still null.
+So for DBs, the null comes from the outcomes and the small sample, not from unreliable features alone.
+These four features are leads for future work, not findings.
+They may partly reflect the drill protocol (cue timing, break direction per attempt), which was not checked.
+
 ## 9. Lessons for the writeups
 
 1. **What tracking does tell you:** the same thing as the stopwatch, very accurately (R² 0.96 for the 40). Its
-   extra information is mostly attempt-to-attempt noise. This explains the nulls instead of just reporting them.
+   extra information is mostly attempt-to-attempt noise (92 of 96 drill-feature pairs). This explains most of the
+   nulls. The exception: a few DB backpedal features are reliable and new, and Study 2 was null anyway.
 2. **Replicated null.** Two groups, different drills and outcomes, one pre-registered design: tracking adds nothing
    over the baseline for these outcomes.
 3. **The baseline is weak too.** For DBs, Combine information as a whole explains about none of the NFL movement.
@@ -187,3 +210,4 @@ The tracked 40 adds nothing to the timed 40 for predicting where a player is dra
 | --- | --- | --- |
 | 0.1 | 2026-10-18 | First draft: Studies 1 and 2 |
 | 0.2 | 2026-10-18 | Section 8: exploratory Study 3 results |
+| 0.3 | 2026-10-17 | Section 8: Study 3b, reliability vs overlap for every drill and position |

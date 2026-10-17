@@ -1,0 +1,118 @@
+{
+  "note": "EXPLORATORY Study 3c (DECISIONS 2026-10-17). Descriptive; no outcomes used.",
+  "leads": {
+    "DB|BACK_PEDAL_AND_TRANSITION_45_DEGREE_REACTION|duration": {
+      "n_traces": 211,
+      "retest": 0.866,
+      "retest_n": 104,
+      "eta2_day": 0.888,
+      "eta2_year": 0.888,
+      "n_days": 4,
+      "retest_day_demeaned": 0.161,
+      "parts": {
+        "pre_onset": {
+          "mean_s": 0.01,
+          "share": 0.001,
+          "retest": 0.212
+        },
+        "active": {
+          "mean_s": 8.94,
+          "share": 0.999,
+          "retest": 0.868
+        },
+        "post_stop": {
+          "mean_s": 0.0,
+          "share": 0.0,
+          "retest": null
+        }
+      },
+      "side": {
+        "opposite_share": 0.981,
+        "n_same": 2,
+        "n_opposite": 102,
+        "retest_opposite": 0.86
+      },
+      "c4_n": 107,
+      "c4_cv_r2_all_measures": 0.117,
+      "verdict": "not confirmed",
+      "failed": [
+        "C1 day-demeaned retest < 0.70"
+      ]
+    },
+    "DB|BACK_PEDAL_AND_TRANSITION_45_DEGREE_REACTION|path_eff": {
+      "n_traces": 211,
+      "retest": 0.865,
+      "retest_n": 104,
+      "eta2_day": 0.955,
+      "eta2_year": 0.955,
+      "n_days": 4,
+      "retest_day_demeaned": 0.149,
+      "side": {
+        "opposite_share": 0.981,
+        "n_same": 2,
+        "n_opposite": 102,
+        "retest_opposite": 0.859
+      },
+      "c4_n": 107,
+      "c4_cv_r2_all_measures": 0.124,
+      "verdict": "not confirmed",
+      "failed": [
+        "C1 day-demeaned retest < 0.70"
+      ]
+    },
+    "DB|BACK_PEDAL_AND_TRANSITION_45_DEGREE_REACTION|peak_decel": {
+      "n_traces": 211,
+      "retest": 0.73,
+      "retest_n": 104,
+      "eta2_day": 0.784,
+      "eta2_year": 0.782,
+      "n_days": 4,
+      "retest_day_demeaned": -0.019,
+      "side": {
+        "opposite_share": 0.981,
+        "n_same": 2,
+        "n_opposite": 102,
+        "retest_opposite": 0.724
+      },
+      "c4_n": 107,
+      "c4_cv_r2_all_measures": 0.04,
+      "verdict": "not confirmed",
+      "failed": [
+        "C1 day-demeaned retest < 0.70"
+      ]
+    },
+    "TE|GAUNTLET_DRILL|duration": {
+      "n_traces": 81,
+      "retest": 0.863,
+      "retest_n": 40,
+      "eta2_day": 0.845,
+      "eta2_year": 0.845,
+      "n_days": 3,
+      "retest_day_demeaned": 0.364,
+      "parts": {
+        "pre_onset": {
+          "mean_s": 0.83,
+          "share": 0.087,
+          "retest": 0.747
+        },
+        "active": {
+          "mean_s": 8.69,
+          "share": 0.913,
+          "retest": 0.536
+        },
+        "post_stop": {
+          "mean_s": 0.0,
+          "share": 0.0,
+          "retest": null
+        }
+      },
+      "c4_n": 41,
+      "c4_cv_r2_all_measures": -0.074,
+      "verdict": "not confirmed",
+      "failed": [
+        "C1 day-demeaned retest < 0.70",
+        "C2 active-part retest < 0.70"
+      ]
+    }
+  }
+}

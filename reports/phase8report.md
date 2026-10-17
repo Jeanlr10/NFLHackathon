@@ -1,11 +1,11 @@
 # Phase 8 Working Report: Combine Drill Tracking and NFL Movement
 
 Document: BDB-DOC-005  
-Revision: 0.4  
+Revision: 0.5  
 Date: 2026-10-17  
 Status: Draft (working notes for the course report and Kaggle writeup)  
 Owner role: Author (Jean-Luc Robitaille)  
-Applies to: Studies 1 and 2 (commit bc5d55f) and exploratory Studies 3 and 3b
+Applies to: Studies 1 and 2 (commit bc5d55f) and exploratory Studies 3, 3b, and 3c
 
 ## 1. Purpose
 
@@ -179,23 +179,42 @@ Source: `results/explore/reliability_overlap.json`.
 | DB backpedal-45 peak deceleration | 0.73 [0.63, 0.79] | 0.33 (shuttle) | 104 |
 | TE gauntlet duration | 0.86 [0.73, 0.93] | 0.34 (40) | 40 |
 
-**Reading.** The tradeoff from E2 holds for almost every drill, but not all.
+**Reading (revised by Study 3c below).** The tradeoff from E2 holds for almost every drill, but not all.
 Study 2 used the backpedal-45 duration and path efficiency (efficiency family) and was still null.
 So for DBs, the null comes from the outcomes and the small sample, not from unreliable features alone.
 These four features are leads for future work, not findings.
 They may partly reflect the drill protocol (cue timing, break direction per attempt), which was not checked.
 
+**Study 3c, are the four leads athlete or setup? (exploratory, descriptive).** Pre-specified in `DECISIONS.md`
+(2026-10-17). Source: `results/explore/leads.json`.
+
+| Lead | Raw retest | Share of variance from combine day (η²) | Retest within day | Verdict |
+| --- | --- | --- | --- | --- |
+| DB backpedal-45 duration | 0.87 | 0.89 | 0.16 | not confirmed |
+| DB backpedal-45 path efficiency | 0.87 | 0.96 | 0.15 | not confirmed |
+| DB backpedal-45 peak deceleration | 0.73 | 0.78 | −0.02 | not confirmed |
+| TE gauntlet duration | 0.86 | 0.85 | 0.36 | not confirmed |
+
+- Day and draft year explain the same share, so **the drill was set up differently each year**.
+  The features repeat because both attempts were run under the same year's setup, not because of the athlete.
+- Other checks: break direction does not explain it (98% of pairs break in opposite directions, retest unchanged).
+  TE gauntlet duration is partly pre-movement time (retest 0.75), which is also setup.
+- **Revised reading of 3b:** no reliable, athlete-driven feature that is new relative to the stopwatch remains.
+  The reliability–redundancy tradeoff holds for every drill checked. Retests that do not remove year effects
+  can overstate reliability.
+
 ## 9. Lessons for the writeups
 
 1. **What tracking does tell you:** the same thing as the stopwatch, very accurately (R² 0.96 for the 40). Its
-   extra information is mostly attempt-to-attempt noise (92 of 96 drill-feature pairs). This explains most of the
-   nulls. The exception: a few DB backpedal features are reliable and new, and Study 2 was null anyway.
-2. **Replicated null.** Two groups, different drills and outcomes, one pre-registered design: tracking adds nothing
+   extra information is attempt-to-attempt noise (92 of 96 drill-feature pairs). The four apparent exceptions were
+   year-to-year differences in drill setup (Study 3c). This explains the nulls instead of just reporting them.
+2. **Check reliability within setup.** A drill run differently each year looks reliable across prospects.
+3. **Replicated null.** Two groups, different drills and outcomes, one pre-registered design: tracking adds nothing
    over the baseline for these outcomes.
-3. **The baseline is weak too.** For DBs, Combine information as a whole explains about none of the NFL movement.
-4. **CV optimism.** LightGBM gained +0.079 in DL CV and lost on test.
-5. **Missing-drill flags are a trap.** They looked harmless in CV and drove the DL test loss.
-6. **Width-based abstention can invert.** Calibrated intervals still flagged the easiest prospects as uncertain.
+4. **The baseline is weak too.** For DBs, Combine information as a whole explains about none of the NFL movement.
+5. **CV optimism.** LightGBM gained +0.079 in DL CV and lost on test.
+6. **Missing-drill flags are a trap.** They looked harmless in CV and drove the DL test loss.
+7. **Width-based abstention can invert.** Calibrated intervals still flagged the easiest prospects as uncertain.
 
 ## 10. Limits
 
@@ -212,3 +231,4 @@ They may partly reflect the drill protocol (cue timing, break direction per atte
 | 0.2 | 2026-10-17 | Section 8: exploratory Study 3 results |
 | 0.3 | 2026-10-17 | Section 8: Study 3b, reliability vs overlap for every drill and position |
 | 0.4 | 2026-10-17 | Date correction: 2026-10-18 changed to 2026-10-17 to match the git history |
+| 0.5 | 2026-10-17 | Section 8: Study 3c; the four 3b leads are year-to-year setup differences |

@@ -297,3 +297,16 @@ about one player each, and 2023 uses a different ID format. Code `src/explore_le
   - the C4 R² is < 0.25.
   Otherwise it is *not confirmed*, naming the check that failed. C3 is descriptive only. A different direction
   between attempts would lower the retest, not inflate it.
+- **Result (`results/explore/leads.json`). All four leads: not confirmed (C1 fails).**
+  - The raw retests reproduce Study 3b: 0.87, 0.87, 0.73, 0.86.
+  - Day explains most of each feature's variance (η²): 0.89 / 0.96 / 0.78 / 0.85 for backpedal-45 duration, path
+    efficiency, peak deceleration, and TE gauntlet duration.
+  - The η² for draft year is the same, so the drill differed between years. Within a day, the retest drops to
+    0.16 / 0.15 / −0.02 / 0.36.
+  - C2: backpedal-45 duration is almost all active time. TE gauntlet active time has a retest of 0.54; its
+    pre-onset time has 0.75, which is setup.
+  - C3: 98% of backpedal-45 pairs break in opposite directions. The retest within those pairs is unchanged.
+  - C4: R² from all nine measures is 0.04 to 0.12 (TE −0.07), so the leads were "new", but only as year-to-year
+    setup differences.
+  - **Consequence for 3b:** its retests did not remove the year effects. A drill set up differently each year can
+    look reliable. No reliable-and-new athlete feature remains.

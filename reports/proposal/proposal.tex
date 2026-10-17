@@ -4,6 +4,8 @@
 \usepackage{lmodern}
 \usepackage{booktabs}
 \usepackage{enumitem}
+\usepackage{cite}
+\usepackage{url}
 \usepackage[hidelinks]{hyperref}
 \setlist{nosep,leftmargin=1.2em}
 \setlength{\parskip}{3pt}
@@ -25,11 +27,12 @@ Physics Features from 10\,Hz Drill Tracking, with Conformal Uncertainty}}
 Teams draft defensive linemen largely on stopwatch numbers (40-yard dash, 10-yard split, 3-cone, shuttle) and film.
 Since 2023 the NFL Scouting Combine has recorded every drill with 10\,Hz player-tracking sensors, so the \emph{shape}
 of a prospect's movement (how hard he accelerates out of a stance, how sharply he brakes and redirects) is now measurable.
-The NFL Big Data Bowl 2027 (Kaggle hackathon, due Jan 6, 2027) asks whether this Combine tracking links to regular-season NFL performance.
+The NFL Big Data Bowl 2027 (Kaggle hackathon, due Jan 6, 2027)~\cite{bdb2027} asks whether this Combine tracking links to regular-season NFL performance.
 My question: \textbf{for defensive linemen, do physics features from Combine drill traces predict in-game first-step quickness
 beyond draft position and standard drill times, and can the model say when it does not know?}
 A preliminary audit shows why this is non-trivial: the tracked 40-yard dash peak speed is almost the same information as the official
 40 time (Spearman $\rho=-0.967$, $n=418$), so any added value has to come from the agility and position drills, not straight-line speed.
+Past Big Data Bowl work built model-free, physically interpretable tracking metrics~\cite{strain,fractional}; I take the same approach to Combine drills.
 A null result (``tracking adds nothing beyond the stopwatch'') is also useful to teams and will be reported as such.
 
 \section{Data}
@@ -87,7 +90,7 @@ Secondary: all raw tracking features; LightGBM with tiny trees as a nonlinearity
 \item \textbf{Self-supervised trace encoder.} A small 1D-CNN autoencoder trained on unlabeled Combine traces from \emph{all} positions
 (excluding test-set players), whose embeddings feed the same linear model. This tests whether learned representations beat
 hand-built physics features, using far more data than the 70 labels allow.
-\item \textbf{Uncertainty.} CV+ (jackknife+ with CV folds) and split-conformal prediction intervals (own implementation, checked
+\item \textbf{Uncertainty.} CV+ (jackknife+ with CV folds)~\cite{jackknifeplus} and split-conformal prediction intervals~\cite{gentle} (own implementation, checked
 against MAPIE), plus an \emph{abstention} rule: decline to predict when the interval is wider than a threshold set in training CV.
 I will check whether nominal coverage holds at this very small sample size and report it either way.
 \end{enumerate}
@@ -105,11 +108,13 @@ abstention matters. All numbers are written by code to files and the analysis pl
 Oct: audit (done), pre-registration, linkage and outcome. Nov: features and models. Early Dec: conformal intervals, final
 held-out run, figures. Dec: course report and slides. Jan 6: Kaggle writeup and public notebook.
 
-\small
-\textbf{References.}
-Lopez et al., \emph{NFL Big Data Bowl 2027}, Kaggle (2026).
-Nguyen, Yurko, Matthews, \emph{Here Comes the STRAIN}, arXiv:2305.10262.
-Nguyen et al., \emph{Fractional Tackles}, arXiv:2403.14769.
-Barber et al., \emph{Predictive Inference with the Jackknife+}, Ann.\ Statist.\ (2021).
-Angelopoulos \& Bates, \emph{A Gentle Introduction to Conformal Prediction}, arXiv:2107.07511.
+\renewcommand{\refname}{\normalsize References}
+\begin{thebibliography}{9}\small
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{bdb2027} M. Lopez, A. Blake, T. Bliss, A. Howard, and P. Mooney, ``NFL Big Data Bowl 2027,'' Kaggle, 2026. [Online]. Available: \url{https://www.kaggle.com/competitions/nfl-big-data-bowl-2027}
+\bibitem{strain} Q. Nguyen, R. Yurko, and G. J. Matthews, ``Here comes the STRAIN: Analyzing defensive pass rush in American football with player tracking data,'' arXiv:2305.10262, 2023.
+\bibitem{fractional} Q. Nguyen, R. Jiang, M. Ellingwood, and R. Yurko, ``Fractional tackles: Leveraging player tracking data for within-play tackling evaluation in American football,'' arXiv:2403.14769, 2024.
+\bibitem{jackknifeplus} R. F. Barber, E. J. Cand\`es, A. Ramdas, and R. J. Tibshirani, ``Predictive inference with the jackknife+,'' \emph{Ann. Statist.}, vol. 49, no. 1, pp. 486--507, 2021.
+\bibitem{gentle} A. N. Angelopoulos and S. Bates, ``A gentle introduction to conformal prediction and distribution-free uncertainty quantification,'' arXiv:2107.07511, 2021.
+\end{thebibliography}
 \end{document}

@@ -93,6 +93,8 @@ hand-built physics features, using far more data than the 70 labels allow.
 \item \textbf{Uncertainty.} CV+ (jackknife+ with CV folds)~\cite{jackknifeplus} and split-conformal prediction intervals~\cite{gentle} (own implementation, checked
 against MAPIE), plus an \emph{abstention} rule: decline to predict when the interval is wider than a threshold set in training CV.
 I will check whether nominal coverage holds at this very small sample size and report it either way.
+\item \textbf{Implementations.} I will use scikit-learn for the elastic net, cross-validation, and PCA, LightGBM for the tree models, and PyTorch for the encoder.
+I add three parts to these libraries: the family composites, the trace encoder, and the abstention rule for the conformal intervals.
 \end{enumerate}
 
 \section{Evaluation}

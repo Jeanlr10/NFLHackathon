@@ -1,5 +1,5 @@
 {
-  "note": "EXPLORATORY Study 3 (DECISIONS 2026-10-18). Repeated nested CV; no sealed test set.",
+  "note": "EXPLORATORY Study 3 (DECISIONS 2026-10-17). Repeated nested CV; no sealed test set.",
   "n_prospects": 392,
   "by_position": {
     "DB": 92,
@@ -117,5 +117,5 @@
     },
     "verdict": "null"
   },
-  "runtime_s": 161.2
+  "runtime_s": 161.8
 }

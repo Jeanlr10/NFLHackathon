@@ -223,3 +223,28 @@ repeated CV plus a permutation test. Written before any of these analyses runs. 
   - E4 career starts: ΔR² −0.001 (sd 0.007), gain in 6 of 10 repeats, Holm p 0.22. **Null.**
   - Not pursued: recovering missing 3-cone or shuttle times from tracking. Only 10 prospects have a tracked
     3-cone or shuttle without a stopwatch time.
+
+## 2026-10-17: Exploratory Study 3b "Reliability vs overlap, every drill and position" (pre-specified before running)
+
+Requested by the owner after Study 3 E2. **Exploratory and descriptive**: no outcome is used, so no test set is
+involved. Question: does the E2 pattern hold for every tracked drill? (Tracking features that repeat reliably
+duplicate stopwatch times; the features that add new information are unreliable.) Written after counting drills and
+attempts per position, and before computing any feature correlation. Code `src/explore_rr.py`; output
+`results/explore/reliability_overlap.json`.
+
+- **Population:** as Study 3, all positions, excluding the 33 sealed test prospects of Studies 1 and 2.
+- **Cells:** every (Combine position, drill name) pair with at least 30 tracked prospects. Ten features per trace,
+  from the Study 1 code (`src/features.py`): start_accel, t_2yd, t_5yd, peak_decel, cut_entry_speed, cut_speed_kept,
+  cut_exit_accel, path_eff, peak_speed, duration. A feature is used in a cell if at least 30 prospects have it.
+- **Reliability:** Spearman ρ between a prospect's first two attempts (by attempt number) in the same drill.
+  Estimated only where at least 30 prospects have two attempts with the feature. 95% CI from 1,000 bootstrap
+  draws of prospects. Most drills have only one attempt, so most cells have no reliability estimate. This is reported,
+  not worked around.
+- **Overlap:** player value = mean over attempts (40: best attempt by peak speed, as Study 3). Largest |Spearman|
+  with any of the 40, 10-yd split, 3-cone, shuttle, vertical, broad jump, bench, height, and weight, within the cell.
+  A measure is used only if at least 20 prospects in the cell have it.
+- **Classes, fixed now:** *reliable* = retest ρ ≥ 0.70; *new* = overlap < 0.50.
+  A feature is "reliable and new" if both hold, and the lower bound of the retest CI is ≥ 0.50.
+- **Reading, fixed now:** the E2 pattern generalizes if no reliable-and-new feature appears in any cell with a
+  retest estimate. Each reliable-and-new feature is listed as a lead for future work, not as a finding.
+  The Spearman ρ between retest and overlap across all estimable (cell, feature) pairs is reported as a summary.

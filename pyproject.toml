@@ -14,9 +14,18 @@ dependencies = [
     "scikit-learn>=1.9.1",
     "scipy>=1.17.1",
     "shap>=0.51.0",
+    "torch>=2.14.1",
 ]
 
 [dependency-groups]
 dev = [
     "pytest>=9.1.1",
 ]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }

@@ -51,3 +51,17 @@ Spearman:
 - **Diagnostic set `B+C_noflags`.** B+C includes the 7 per-drill missing flags (PREREG "Missing drills"). Because a
   missing drill could itself carry signal (for example, injury), B+C without the flags is also reported. It is a
   diagnostic, not a new primary comparison.
+
+## 2026-10-16: Trace encoder implementation details (set before training, not tuned)
+
+PREREG fixed the encoder's inputs, training set, pooling, and PCA to 8. Choices it left open, all fixed in the
+code before the first training run and not changed after:
+- Resampled length 64 frames; embedding size 16 per trace; 3 strided Conv1d layers and a mirrored decoder;
+  Adam, learning rate 0.001, batch 64, 80 epochs; MSE on channel-standardized inputs; seed 2027, deterministic.
+- Travel direction comes from the rotated path (velocity of the rotated x, y), not the raw `dir` column, so the
+  sin/cos channels share the rotated frame. The initial heading is the direction to the first point 0.5 yd
+  from the start.
+- A 7th channel holds log duration, because resampling to a fixed length removes the trace's duration.
+- 10% of encoder-training traces are held out only to monitor reconstruction loss. No early stopping.
+- Encoder training: 6,106 traces from all positions; the 201 traces of the 18 test-set DL prospects are excluded
+  (`results/encoder_summary.json`). The PCA to 8 dimensions is fit inside each CV training fold.

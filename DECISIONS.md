@@ -81,3 +81,24 @@ code before the first training run and not changed after:
   bust cutoff (bottom third of the outer training fold's scores). AUC and Brier per repeat; reference Brier is a
   constant 1/3.
 - **Models.** Elastic net B and B+C (primary pair) and LightGBM B+F (robustness check), for both outcomes.
+
+## 2026-10-17: Exploratory abstention variant (post hoc, after Phase 5 results)
+
+Added at the owner's request after the PREREG abstention rule failed in train CV (abstained prospects had smaller
+errors than kept ones). **Exploratory and labeled post hoc.** It does not replace the PREREG rule, which is still
+the one reported as pre-registered. Exactly one variant is specified here, before it is run:
+
+- **Normalized split conformal.** Inside each outer training fold, split as in Phase 5 (calibration = 1/3).
+  On the proper-training part: fit the point model, plus a difficulty model σ̂(x) fit on the point model's
+  out-of-fold absolute residuals (inner 5-fold) within the proper-training part.
+- **Difficulty model.** Ridge (α = 1) on standardized covariates predicting log(|residual| + 0.01·sd(y)):
+  log valid-play count for the outcome, draft-year dummies, undrafted flag, log pick, and number of missing drills.
+  σ̂(x) = exp(prediction). Chosen because exposure (plays, class) and data completeness (missing drills) are the
+  plausible sources of noise, and they are not tracking features.
+- **Interval.** Calibration scores |r| / σ̂(x). Interval: ŷ(x) ± q · σ̂(x), where q is the
+  ceil((n+1)·level)-th smallest score.
+- **Abstention.** Keep the 70% with the smallest σ̂(x) (threshold = 70th percentile of pooled validation widths,
+  as in Phase 5).
+- **Same models and outcomes as Phase 5. Success criterion, fixed now:** abstained prospects have a larger mean
+  absolute error than kept ones on the primary outcome for the B+C elastic net, with Spearman(width, |error|) > 0.
+  If it fails, the result is reported as a second null and Phase 6 proceeds with the PREREG rule only.

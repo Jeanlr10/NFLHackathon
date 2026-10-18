@@ -1,0 +1,327 @@
+% Document control (Atladyne Documentation Standard, ATL-DOC-001, Section 4)
+%   Document:    BDB-DOC-006
+%   Title:       CSCE 883 Final Project Report (Combine drill tracking and NFL movement)
+%   Revision:    0.1
+%   Date:        2026-10-17
+%   Status:      Draft
+%   Owner role:  Author (Jean-Luc Robitaille)
+%   Applies to:  Analysis code at commit 6f8556c; course submission due mid-December 2026
+%   Citations:   keys from /refs.bib; printed in IEEE style (biblatex, style=ieee)
+%   Build:       latexmk -pdf report.tex   (needs biber and biblatex-ieee)
+%   Supplement:  supplement.tex (BDB-DOC-007); review: review-record.md (BDB-DOC-008); terms: docs/glossary.md
+%   Sources:     every number comes from results/ (see reports/phase8report.md, BDB-DOC-005)
+%
+% Revision history
+%   0.1  2026-10-17  First draft from BDB-DOC-005 revision 0.5. Draft.
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage[style=ieee,backend=biber,doi=false,isbn=false]{biblatex}
+\addbibresource{../../refs.bib}
+\renewcommand*{\bibfont}{\small}
+\usepackage[hidelinks]{hyperref}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\setlist{nosep,leftmargin=1.4em}
+\graphicspath{{../../figures/}}
+
+\title{\textbf{Combine Drill Tracking Measures What the Stopwatch Measures:\\
+Two Pre-Registered Null Results and Why}}
+\author{Jean-Luc Robitaille\\CSCE 883 Final Project, Fall 2026}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Since 2023, the NFL Scouting Combine has recorded every drill with 10\,Hz player tracking.
+We ask whether physics features from these drill traces predict in-game NFL movement better than draft position, body size, and stopwatch times.
+Two pre-registered studies, each with a sealed test set, give the same answer: no.
+For defensive linemen, the primary model lost accuracy on test ($\Delta R^2=-0.185$, 95\% CI $[-0.451,-0.021]$).
+For defensive backs, no outcome improved (Holm $p=1.00$ for all three).
+Exploratory analyses explain the nulls.
+Tracking reproduces the stopwatch 40 almost exactly.
+Features that the stopwatch does not capture barely repeat between a prospect's attempts, once year-to-year drill setup is removed.
+Conformal intervals were close to calibrated, but abstention on interval width failed in both studies.
+\end{abstract}
+
+\section{Introduction}
+Teams use the NFL Scouting Combine to measure prospects before the draft.
+The standard measures are stopwatch times, such as the 40-yard dash, and jumps.
+Since 2023, sensors also record each drill at 10\,Hz.
+A \emph{drill trace} is the tracking record of one attempt at one drill.
+Traces show the shape of a movement: how hard a prospect starts, brakes, and turns.
+The NFL Big Data Bowl 2027 asks whether this tracking links to NFL performance~\cite{nflbdb2027-2026}.
+
+We test a specific form of that question.
+For one position group at a time, do drill-trace features add to a baseline of draft pick, body size, and stopwatch times?
+The outcome is a movement measure from NFL game tracking, such as first-step acceleration after the snap.
+A team could use a positive answer to rank prospects with similar stopwatch times.
+A negative answer is also useful, because it says where the extra data does not help.
+
+Our contributions are as follows.
+\begin{itemize}
+\item \textbf{Two pre-registered tests with sealed test sets.} Study~1 uses defensive linemen (DL), and Study~2 uses defensive backs (DB). Both are null, and Study~2 replicates Study~1.
+\item \textbf{An explanation of the nulls.} Across 96 drill--feature pairs, features that repeat between attempts duplicate stopwatch times, and the rest are mostly noise.
+\item \textbf{A pitfall in reliability checks.} Four features first appeared reliable and new. Each one reflected a drill setup that changed from year to year.
+\item \textbf{Uncertainty results at small $n$.} CV+ intervals were close to calibrated, but wide intervals marked the \emph{easier} prospects, so abstention made the kept predictions worse.
+\end{itemize}
+
+\section{Related work}
+\textbf{Combine validity.} Earlier work found weak links between Combine tests and NFL performance.
+Kuzmits and Adams found no consistent relation for quarterbacks, running backs, and receivers, except sprint times for running backs~\cite{kuzmits2008}.
+That work used stopwatch times only.
+Drill tracking is new, and we found no peer-reviewed study of its predictive value.
+
+\textbf{Tracking metrics.} Earlier Big Data Bowl work built interpretable metrics from game tracking, such as pass-rush strain and fractional tackles~\cite{nguyen2023,nguyen2024}.
+Those papers also tested the stability of each metric over time.
+We take the same approach for Combine traces: short written rules for each feature, and a reliability check.
+
+\textbf{Small-sample model evaluation.} Tuning and testing on the same CV folds bias error estimates~\cite{varma2006,cawley2010}.
+We use nested CV and a sealed test set for that reason.
+Pre-registration fixes the analysis before the outcome data is seen~\cite{nosek2018}.
+
+\textbf{Conformal prediction.} Conformal methods give intervals with finite-sample coverage under exchangeability~\cite{angelopoulos2021}.
+CV+ is the jackknife+ method with CV folds in place of leave-one-out fits~\cite{barber2021}.
+Normalized (locally weighted) conformal scales residuals by a difficulty estimate~\cite{lei2018}.
+We check our CV+ code against MAPIE~\cite{taquet2022}.
+
+\section{Data}
+All data come from the competition files, which cover draft classes 2023--2025~\cite{nflbdb2027-2026}.
+The license (CC BY-NC 4.0) does not permit redistribution, so we report only aggregates.
+\begin{itemize}
+\item \textbf{Combine tracking:} 6{,}310 drill traces from 510 prospects, with position, speed, and acceleration at 10\,Hz.
+\item \textbf{Combine results:} height, weight, arm length, stopwatch times, and jumps. The 3-cone and shuttle are missing for most prospects.
+\item \textbf{NFL game tracking:} regular seasons 2023--2025. Only the Combine prospects are tracked.
+\end{itemize}
+
+\textbf{Outcomes.} Each outcome is a play-level value from game tracking.
+For DL, \emph{first-step acceleration} is peak acceleration in the first 1.0\,s after the snap.
+For DB, \emph{break speed} and \emph{break acceleration} use the first 1.0\,s after the pass is thrown, on non-blitz plays.
+\emph{Tackle rate} is the share of plays with a tackle or assist.
+
+The \emph{alignment adjustment} subtracts the mean for the player's lined-up position.
+A player's score is the mean adjusted value, with empirical-Bayes shrinkage toward the group mean~\cite{efron1975}.
+All adjustment parameters are fit on training prospects only.
+
+\textbf{Choice of groups and outcomes.} Before any model was fit, a trial measured only outcome reliability.
+\emph{Split-half reliability} is the correlation of a player's averages in odd and even games, with the Spearman--Brown correction.
+DL first-step acceleration had a reliability of 0.95; the three DB outcomes had 0.64--0.69.
+We studied DL first, because it had the most reliable outcome.
+After the DL null, we chose DB as a replication with a new sealed test set.
+Table~\ref{tab:design} gives the samples.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lp{5.4cm}p{5.4cm}}
+\toprule
+ & Study 1 & Study 2 \\
+\midrule
+Position group & Defensive line (DL) & Defensive backs (DB) \\
+Prospects / linked / eligible & 118 / 98 / 88 & 122 / 96 / 72 \\
+Train / sealed test & 70 / 18 & 57 / 15 \\
+Outcomes & First-step accel.\ (primary); get-off (secondary) & Break speed, break accel., tackle rate (co-primary) \\
+Drills / tracking features & 7 / 50 & 8 / 49 \\
+\bottomrule
+\end{tabular}
+\caption{Study design. Eligible prospects have at least 50 valid plays. Splits are stratified by draft year and round, with seed 2027.}
+\label{tab:design}
+\end{table}
+
+\section{Methods}
+\textbf{Features.} Each trace gets ten physics features in three \emph{families}.
+\emph{Start} features are the peak acceleration in the first 1.0\,s after movement onset and the time to cover 2 and 5\,yd.
+A \emph{cut} is a turn of more than 45$^\circ$.
+\emph{Change-of-direction} features are peak deceleration and, at each cut, the entry speed, the share of speed kept, and the exit acceleration.
+\emph{Efficiency} features are path efficiency (straight-line distance over path length), peak speed, and duration.
+
+We checked every rule on plotted traces before modeling.
+A $\pm$50\% change of each threshold tested the feature definitions.
+
+\textbf{Feature sets.} The \emph{baseline} $B$ has log draft pick, an undrafted flag, draft-year dummies, height, weight, arm length, 40, 10-yard split, vertical, and broad jump.
+Study~1 also includes the bench press.
+A \emph{family composite} is the first principal component of one family's standardized features, fit on training prospects.
+$B{+}C$ adds the three composites and a missing-drill flag per drill; it is the primary set.
+$B{+}F$ adds all features, and $B{+}E$ adds embeddings from a trace encoder.
+
+The \emph{trace encoder} is a 1D-CNN autoencoder trained on unlabeled traces from all positions, except the test prospects.
+Its 16-dimensional embeddings are reduced to 8 with PCA inside each training fold.
+
+\textbf{Models and validation.} The primary learner is an elastic net~\cite{zou2005} in scikit-learn~\cite{pedregosa2011}.
+LightGBM~\cite{ke2017} on $B{+}F$ tests for nonlinear effects; PyTorch~\cite{paszke2019} trains the encoder.
+Model selection uses nested CV inside the training prospects: 10 repeats of stratified 5-fold CV, with 5-fold tuning inside each outer fold.
+Outcome scores are rebuilt inside every outer fold, so no outcome information leaks across folds.
+Each study's test set was used once, in a single final run.
+
+\textbf{Tests.} The primary statistic is test $\Delta R^2$ ($B{+}C$ minus $B$), with a paired bootstrap over test prospects (10{,}000 draws).
+Study~2 has three co-primary outcomes, so it uses one-sided bootstrap $p$-values with the Holm correction~\cite{holm1979}.
+A permutation test (1{,}000 permutations) checks each family, with the Holm correction across families.
+
+\textbf{Uncertainty.} We compute CV+~\cite{barber2021} and split-conformal intervals at 80\% and 90\%.
+The \emph{abstention rule} declines a prediction when its CV+ 80\% interval is wider than a threshold that targets 30\% abstention.
+Study~1 set the threshold in training CV.
+Study~2 set it from the test prospects' interval widths, which do not use test outcomes.
+A secondary rule uses normalized split conformal~\cite{lei2018}, with a ridge model of each prospect's expected error.
+A \emph{bust} is a prospect in the bottom third of training scores; we score bust prediction by AUC and Brier score.
+
+\textbf{Exploratory studies.} After both nulls, three analyses asked what the tracking does measure.
+We pre-specified each one in a decisions log before it ran, and we label all three exploratory.
+They use all five tracked positions (DB, DL, OL, TE, WR) and exclude the 33 sealed test prospects.
+
+Study~3 compares the tracked 40 with stopwatch times and asks whether it predicts draft pick or career starts.
+Study~3b measures two things for every position--drill pair.
+\emph{Test-retest} reliability is the Spearman $\rho$ between a prospect's first two attempts.
+\emph{Overlap} is the largest $|\rho|$ with any stopwatch or size measure.
+Study~3c checks whether drill setup, rather than the athlete, explains the features that looked reliable and new.
+
+\section{Experiments}
+\subsection{Study 1: defensive line}
+Table~\ref{tab:test} and Figure~\ref{fig:gain}a give the results.
+In training CV, the primary $B{+}C$ model gained $+0.011$ (sd 0.021), positive in 7 of 10 repeats.
+On the 18 test prospects, it \emph{lost} accuracy: $\Delta R^2=-0.185$, with the CI below zero.
+Removing the missing-drill flags reduced the loss to $-0.010$ $[-0.046, 0.043]$.
+The flags looked harmless in CV but drove most of the test loss.
+
+LightGBM $B{+}F$ was the only model with a clear CV gain ($+0.079$, positive in 9 of 10 repeats).
+On test, it lost $0.078$ $[-0.176, 0.006]$.
+This model is the clearest case of CV optimism in the project.
+The three family permutation tests were all null (Holm $p=0.72$; Figure~\ref{fig:gain}c).
+The secondary outcome, get-off time, had a baseline CV $R^2$ of 0.184, and tracking added nothing to it.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{llrrrl}
+\toprule
+Study & Outcome & CV $\Delta R^2$ & Test $\Delta R^2$ & 95\% CI & Verdict \\
+\midrule
+1 (DL) & First-step acceleration & $+0.011$ & $-0.185$ & $[-0.451, -0.021]$ & negative \\
+2 (DB) & Break speed & $+0.005$ & $0.000$ & $[0.000, 0.000]$ & null (Holm $p=1.00$) \\
+2 (DB) & Break acceleration & $-0.003$ & $-0.002$ & $[-0.073, 0.064]$ & null (Holm $p=1.00$) \\
+2 (DB) & Tackle rate & $-0.005$ & $-0.013$ & $[-0.064, 0.051]$ & null (Holm $p=1.00$) \\
+\bottomrule
+\end{tabular}
+\caption{Primary comparison, elastic net $B{+}C$ vs.\ $B$. CV $\Delta R^2$ is the mean over 10 repeats in training. For break speed, tuning zeroed every coefficient, so both models predict the training mean.}
+\label{tab:test}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig2_gain.png}
+\caption{Gain over the baseline. Open circles: training CV, mean $\pm$1\,sd over repeats. Squares: test, with 95\% bootstrap CI. (a) Study~1, five feature sets. (b) Study~2, $B{+}C$ and $B{+}E$ for each outcome. (c) Study~1 family permutation tests: the observed CV $R^2$ lies inside each null.}
+\label{fig:gain}
+\end{figure}
+
+\subsection{Study 2: defensive backs}
+In training CV, $\Delta R^2$ for $B{+}C$ was $+0.005$, $-0.003$, and $-0.005$ for the three outcomes.
+The baseline itself had a CV $R^2$ between $-0.033$ and $-0.008$.
+Thus Combine information as a whole explained almost none of the DB movement outcomes.
+On test, no outcome improved (Table~\ref{tab:test}), and none of the nine family tests was significant.
+Study~2 replicates the Study~1 null.
+
+One secondary comparison stood out: $B{+}E$ on break acceleration gained $+0.106$ $[0.013, 0.236]$ on test (uncorrected $p=0.012$).
+Its CV gain was $-0.014$, and it was one of about 15 secondary comparisons.
+We treat it as likely chance.
+
+\subsection{Uncertainty and abstention}
+CV+ intervals were close to their targets (Table~\ref{tab:conf}).
+Abstention failed in both studies.
+In Study~1, the training-CV threshold abstained on none of the 18 test prospects, because full-training intervals are narrower than fold intervals.
+The Spearman correlation between interval width and absolute error was negative in training CV.
+Thus the widest intervals belonged to prospects with \emph{smaller} errors.
+In Study~1, abstaining on the widest third raised the test error of kept prospects from 0.33 to about 0.46 (Figure~\ref{fig:abst}).
+
+The bust label was not predictable (CV AUC 0.45--0.48).
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrr}
+\toprule
+ & Study 1 (DL) & Study 2 (DB) \\
+\midrule
+CV+ 80\% coverage, training CV / test & 0.76 / 0.78 & 0.78--0.81 / 0.87--0.93 \\
+CV+ 90\% coverage, training CV & 0.89 & 0.89--0.92 \\
+Width vs.\ error, Spearman (training CV) & $-0.11$ & $-0.14$ to $-0.06$ \\
+Bust AUC (training CV) & 0.48 & 0.45--0.46 \\
+\bottomrule
+\end{tabular}
+\caption{Uncertainty results for elastic net $B{+}C$. Study~2 ranges cover the three outcomes.}
+\label{tab:conf}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\linewidth]{fig1_abstention.png}
+\caption{Study~1 abstention: error of kept prospects as the widest intervals are dropped. Solid: the pre-registered CV+ rule. Dashed: normalized conformal (exploratory). The CV+ rule makes the kept predictions worse.}
+\label{fig:abst}
+\end{figure}
+
+\subsection{What the tracking measures}
+\textbf{Validity.} Six features from the tracked 40 predicted the stopwatch 40 with CV $R^2=0.964$ and the 10-yard split with 0.859 ($n=392$).
+These pooled values partly reflect speed differences between positions.
+Within each position, tracked peak speed in the 40 overlapped with the stopwatch 40 at $|\rho|$ between 0.78 (DB) and 0.97 (DL).
+The tracking measures what the stopwatch measures, and it does so accurately.
+
+\textbf{Reliability versus overlap.} Study~3b covered 56 position--drill pairs.
+Only 12 had enough prospects with two attempts for a retest, because most drills are run once.
+Of the 96 feature pairs with both measures, 79 were unreliable and new, and 4 were reliable and new.
+Of the rest, 8 were reliable and redundant, and 5 were unreliable and redundant.
+Here \emph{reliable} means retest $\rho \ge 0.70$, and \emph{new} means overlap below 0.50.
+Across pairs, retest and overlap correlated at $\rho=0.31$ (Figure~\ref{fig:rr}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\linewidth]{fig5_reliability_overlap.png}
+\caption{Test-retest reliability against overlap with stopwatch and size measures, for 96 feature pairs in 12 position--drill pairs. Arrows show how the four reliable-and-new features fall when each combine day's mean is removed (Study~3c).}
+\label{fig:rr}
+\end{figure}
+
+\textbf{Setup, not the athlete.} The four reliable-and-new features were three from the DB backpedal-45 drill and the TE gauntlet duration.
+In Study~3c, the combine day explained 78--96\% of their variance.
+Day and draft year gave the same share, so the drill was set up differently each year.
+Within a day, their retest fell to between $-0.02$ and 0.36.
+Thus no reliable, athlete-driven feature that is new relative to the stopwatch remains.
+A retest that pools years can overstate reliability.
+
+\textbf{Draft and career.} The tracked 40 also added nothing for draft position or career starts.
+For log draft pick, the gain over a baseline with the stopwatch 40 was $-0.005$ (Holm $p=0.20$).
+For career starts per season, it was $-0.001$ (Holm $p=0.22$).
+
+\section{Discussion and limits}
+The nulls have a simple explanation.
+A feature can predict an outcome only if it measures something stable about the athlete.
+In this data, the stable tracking features repeat the stopwatch, and the new ones do not repeat.
+More modeling cannot fix this, because the reliable information is not in the features.
+Repeated attempts per drill, or a fixed drill setup across years, would let a future study separate athlete from setup.
+
+The two studies also show three evaluation risks at small $n$.
+First, CV gains did not hold on test: LightGBM gained $+0.079$ in CV and lost on test.
+Second, missing-drill flags looked harmless in CV but drove the DL test loss.
+Third, calibrated intervals can still mark the wrong prospects as uncertain.
+
+The limits are as follows.
+The samples are small: 70 and 57 training prospects, and 18 and 15 test prospects, so the test CIs are wide.
+The data cover three draft classes, and the 2025 class has one NFL season.
+The outcomes are movement measures, not measures of player value.
+We used a single seed (2027) by design.
+The exploratory studies have no sealed test set, and we report them as exploratory.
+
+\section{Conclusion}
+Combine drill tracking, in its current form, measures what the stopwatch measures.
+Two pre-registered studies found that it adds nothing to a stopwatch baseline for NFL movement.
+Exploratory checks show why: the extra detail in the traces does not repeat between attempts, once setup differences are removed.
+For teams, the practical message is that the stopwatch already captures the reliable part of the tracking.
+For the league, repeated attempts and a fixed setup would make the tracking more useful.
+
+\section*{Contribution statement}
+Jean-Luc Robitaille is the sole author.
+He chose the question and the position groups, and he approved both pre-registrations, every threshold, and each test run.
+An AI coding assistant (Claude Code, Anthropic) wrote most of the analysis code and drafted this report under his direction.
+All code, data-handling rules, and the decisions log are in the project repository.
+Supplementary material is in a separate file.
+
+\printbibliography[title={References}]
+\end{document}

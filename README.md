@@ -63,6 +63,10 @@ uv run python -m src.explore_leads     # results/explore/leads.json
 
 # Figures (needs both studies and Studies 3b-3c)
 uv run python -m src.figures           # figures/fig1-5*.png, figures/alt_text.json, results/figures_summary.json
+
+# Course report and supplement (reports/course/)
+uv run python -m src.report_tables     # reports/course/tables/*.tex, generated from results/
+cd reports/course && latexmk -pdf report.tex && latexmk -pdf supplement.tex
 ```
 
 Notes:
@@ -82,4 +86,4 @@ Notes:
 | `tests/` | Unit tests (`uv run pytest`) |
 | `results/` | Aggregate results only; every number in the reports comes from here |
 | `figures/` | Figures 1-5 and alt text; QA trace plots stay local |
-| `reports/` | Proposal and working report |
+| `reports/` | Proposal, working report, and course report with supplement |

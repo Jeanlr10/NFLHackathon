@@ -1,0 +1,153 @@
+% Document control (Atladyne Documentation Standard, ATL-DOC-001, Section 4)
+%   Document:    BDB-DOC-007
+%   Title:       CSCE 883 Final Project Report, Supplementary Material
+%   Revision:    0.1
+%   Date:        2026-10-17
+%   Status:      Draft
+%   Owner role:  Author (Jean-Luc Robitaille)
+%   Applies to:  BDB-DOC-006 (report.tex) revision 0.1; analysis code at commit 6f8556c
+%   Tables:      generated from results/ by `uv run python -m src.report_tables` (reports/course/tables/)
+%   Build:       latexmk -pdf supplement.tex
+%
+% Revision history
+%   0.1  2026-10-17  First draft. Draft.
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage[style=ieee,backend=biber,doi=false,isbn=false]{biblatex}
+\addbibresource{../../refs.bib}
+\renewcommand*{\bibfont}{\small}
+\usepackage[hidelinks]{hyperref}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\setlist{nosep,leftmargin=1.4em}
+\graphicspath{{../../figures/}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thesection}{S\arabic{section}}
+
+\title{\textbf{Supplementary Material:\\Combine Drill Tracking Measures What the Stopwatch Measures}}
+\author{Jean-Luc Robitaille\\CSCE 883 Final Project, Fall 2026}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Materials and reproduction}
+\begin{itemize}
+\item \textbf{Pre-registrations.} \texttt{PREREG.md} (Study~1) and \texttt{PREREG\_DB.md} (Study~2) fix each design before any model saw an outcome.
+\item \textbf{Decisions log.} \texttt{DECISIONS.md} records every later choice with its date, including the pre-specification of Studies~3, 3b, and 3c before they ran.
+\item \textbf{Reproduction.} \texttt{README.md} lists the commands, in order, that produce every file in \texttt{results/}.
+\item \textbf{Data handling.} The competition data and all per-player tables stay out of the repository, as the license requires~\cite{nflbdb2027-2026}.
+For the same reason, Figure~\ref{fig:pd}a shows binned means, not individual prospects.
+\item \textbf{Test-set use.} Each study's test set was scored once (Study~1 at commit \texttt{50f7ff2}, Study~2 at \texttt{bc5d55f}).
+The test-ID hashes are \texttt{eadebe5ceaee6b98} and \texttt{fadbe0d1e41ca67b}.
+\end{itemize}
+
+\section{Feature and model details}
+\textbf{Movement onset} is the first frame with speed above 0.3\,yd/s.
+A \textbf{cut} is a local maximum, above 45$^\circ$, of the turn angle between displacement over the previous 0.5\,s and the next 0.5\,s.
+Each half-window must cover at least 0.25\,yd, so standstill jitter does not count as a cut.
+Traces shorter than 1.5\,s get no features.
+A player's feature value is the mean over attempts, except in the 40, which uses the attempt with the highest peak speed.
+
+\textbf{Study~1 drills (DL):} 40-yard dash, wave, four-bag, pass-rush, run-and-club, run-the-hoop, and body-control drills.
+\textbf{Study~2 drills (DB):} 40-yard dash, two backpedal drills, W, box, gauntlet, and Teryl Austin drills 1 and 2.
+In Study~2, the cut rule found no cut in 66\% (45$^\circ$) and 81\% (90$^\circ$) of the backpedal traces.
+The two backpedal drills therefore left the change-of-direction family before any model was fit.
+
+\textbf{Elastic net grid:} $\alpha \in$ 26 log-spaced values from $10^{-3}$ to $10^{2}$; $\ell_1$ ratio $\in \{0.01, 0.1, 0.5, 0.9\}$.
+Missing values use the training median and a missing indicator.
+\textbf{Trace encoder:} each trace is translated, rotated to an initial heading of $+x$, and resampled to 64 frames.
+The channels are $x$, $y$, speed, acceleration, the sine and cosine of the direction of travel, and log duration.
+The encoder trained for 80 epochs on 5{,}496 traces (Study~1) and 5{,}339 traces (Study~2), with 16-dimensional embeddings.
+
+\section{Study 1 and Study 2: all models}
+Tables~\ref{tab:dl} and~\ref{tab:db} give every model in both studies.
+CV values are means over 10 repeats of nested 5-fold CV in training.
+$\Delta R^2$ compares each set with the same learner's baseline $B$.
+
+In Study~2, several elastic nets predicted a constant, because tuning zeroed every coefficient.
+For tackle rate, $B{+}F$, $B{+}E$, and $B{+}C$ without flags all predicted the training mean.
+Their test ``gain'' of $+0.090$ only reflects that $B$ did worse than the mean ($R^2=-0.090$).
+
+\begin{table}[H]
+\centering\small
+\input{tables/models_dl.tex}
+\caption{Study~1 (DL), 70 training and 18 test prospects.}
+\label{tab:dl}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\input{tables/models_db.tex}
+\caption{Study~2 (DB), 57 training and 15 test prospects.}
+\label{tab:db}
+\end{table}
+
+\section{Family permutation tests}
+Each test permutes one family's features jointly across training prospects (1{,}000 permutations).
+Hyperparameters are fixed at the full-training tuning.
+Study~1 uses the Holm correction across 3 tests, and Study~2 uses it across all 9.
+Table~\ref{tab:fam} gives every test; none is significant.
+
+\begin{table}[H]
+\centering\small
+\input{tables/families.tex}
+\caption{Family permutation tests, training CV only.}
+\label{tab:fam}
+\end{table}
+
+\section{Abstention and bust prediction on test}
+Table~\ref{tab:abst} gives each abstention rule on the test prospects, for elastic net $B{+}C$.
+In Study~2, the primary rule abstained on none of the break-speed prospects, because the constant model gives every prospect the same width.
+For the other two outcomes, the abstained prospects had smaller or similar errors.
+
+\begin{table}[H]
+\centering\footnotesize
+\input{tables/abstention.tex}
+\caption{Abstention rules and coverage on test. MAE is in the units of each outcome score.}
+\label{tab:abst}
+\end{table}
+
+\section{Exploratory Studies 3b and 3c}
+Table~\ref{tab:rr} gives every position--drill pair with a retest estimate.
+A star marks the four features that were reliable and new before the setup check.
+Table~\ref{tab:leads} gives the setup check for those four.
+Here $\eta^2$ is the share of a feature's variance explained by the combine day or the draft year.
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\input{tables/reliability.tex}
+}
+
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}\input{tables/leads.tex}
+\caption{Study~3c: setup check for the four features marked in Table~\ref{tab:rr}. Active time runs from movement onset to the last moving frame.}
+\label{tab:leads}
+\end{table}
+
+\section{Additional figures}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{fig3_traces.png}
+\caption{Study~1: mean speed after movement onset for training prospects in the top and bottom thirds of first-step score, with 95\% bands. The curves largely overlap.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{fig4_partial_dependence.png}
+\caption{Study~1: partial dependence of LightGBM $B{+}F$ on its most-used tracking feature, four-bag path efficiency. The curve moves by 0.032 across the 5th to 95th percentile, against an outcome sd of 0.362. (a) Binned training means. (b) Individual conditional expectation lines.}
+\label{fig:pd}
+\end{figure}
+
+\printbibliography[title={References}]
+\end{document}

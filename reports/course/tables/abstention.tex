@@ -1,0 +1,24 @@
+\begin{tabular}{lllrrrr}
+\toprule
+Study & Outcome & Rule & Kept & Abstained & MAE kept & MAE abstained \\
+\midrule
+1 (DL) & First-step acceleration & CV+, training-CV threshold & 18 & 0 & $0.331$ & -- \\
+1 (DL) & First-step acceleration & normalized, training-CV threshold & 14 & 4 & $0.306$ & $0.400$ \\
+1 (DL) & First-step acceleration & CV+ coverage 80\%/90\% & \multicolumn{4}{l}{0.78 / 0.83; bust AUC 0.48} \\
+2 (DB) & Break speed & CV+, test-width threshold (primary) & 15 & 0 & $0.103$ & -- \\
+2 (DB) & Break speed & CV+, training-CV threshold & 15 & 0 & $0.103$ & -- \\
+2 (DB) & Break speed & normalized, test-width threshold & 10 & 5 & $0.096$ & $0.103$ \\
+2 (DB) & Break speed & normalized, training-CV threshold & 15 & 0 & $0.098$ & -- \\
+2 (DB) & Break speed & CV+ coverage 80\%/90\% & \multicolumn{4}{l}{0.93 / 1.00; bust AUC 0.50} \\
+2 (DB) & Break acceleration & CV+, test-width threshold (primary) & 10 & 5 & $0.122$ & $0.114$ \\
+2 (DB) & Break acceleration & CV+, training-CV threshold & 15 & 0 & $0.120$ & -- \\
+2 (DB) & Break acceleration & normalized, test-width threshold & 10 & 5 & $0.120$ & $0.138$ \\
+2 (DB) & Break acceleration & normalized, training-CV threshold & 11 & 4 & $0.117$ & $0.152$ \\
+2 (DB) & Break acceleration & CV+ coverage 80\%/90\% & \multicolumn{4}{l}{0.87 / 1.00; bust AUC 0.75} \\
+2 (DB) & Tackle rate & CV+, test-width threshold (primary) & 10 & 5 & $0.014$ & $0.009$ \\
+2 (DB) & Tackle rate & CV+, training-CV threshold & 15 & 0 & $0.012$ & -- \\
+2 (DB) & Tackle rate & normalized, test-width threshold & 10 & 5 & $0.011$ & $0.014$ \\
+2 (DB) & Tackle rate & normalized, training-CV threshold & 14 & 1 & $0.011$ & $0.033$ \\
+2 (DB) & Tackle rate & CV+ coverage 80\%/90\% & \multicolumn{4}{l}{0.93 / 0.93; bust AUC 0.27} \\
+\bottomrule
+\end{tabular}

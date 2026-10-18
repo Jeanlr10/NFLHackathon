@@ -310,3 +310,15 @@ about one player each, and 2023 uses a different ID format. Code `src/explore_le
     setup differences.
   - **Consequence for 3b:** its retests did not remove the year effects. A drill set up differently each year can
     look reliable. No reliable-and-new athlete feature remains.
+
+## 2026-10-17: Figure changes for the writeups (descriptive; no numbers change)
+
+- **Figure 2** gains panel (b), Study 2 (DB). For each outcome: ΔR² for elastic net B+C (primary) and B+E, train-CV
+  mean ± 1 sd and test value with its 95% bootstrap CI. The Study 1 family panel becomes (c).
+- **Figure 4a** shows binned means instead of one point per prospect, so no individual prospect can be read off
+  the figure before it goes public. Bins are 7 quantile bins of the feature (10 prospects each), with mean ± 1.96 SE
+  of the outcome. Panel b (model ICE lines) is unchanged.
+- **Figure 5 (new): reliability vs overlap.** It plots every (position, drill, feature) pair with both measures
+  from Study 3b: retest ρ against the largest overlap with a stopwatch or size measure. The marker shows the feature
+  family. Lines mark the 3b classes (retest 0.70, overlap 0.50). For the four 3b leads, an arrow runs from the raw
+  retest down to the within-day retest from Study 3c.

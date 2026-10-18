@@ -1,4 +1,4 @@
-"""Phase 7 figures (DECISIONS 2026-10-17). One function per figure. Grayscale styling throughout.
+"""Phase 7 figures and the writeup changes (DECISIONS 2026-10-17, two entries). One function per figure. Grayscale styling throughout.
 
 Run: uv run python -m src.figures   (writes figures/fig*.png and figures/alt_text.json)
 """
@@ -21,6 +21,7 @@ INTERIM = io.ROOT / "data" / "interim"
 Y_LABEL = "first-step score (yd/s², role-adjusted)"
 ONSET = 0.3          # yd/s, same as src.features.Params.onset_speed
 HORIZON = 2.5        # s shown in the trace figure
+N_BINS = 7           # quantile bins in figure 4a (about 10 of the 70 training prospects each)
 UNITS = {"start_accel": "yd/s²", "t_2yd": "s", "t_5yd": "s", "peak_decel": "yd/s²", "cut_entry_speed": "yd/s",
          "cut_speed_kept": "ratio", "cut_exit_accel": "yd/s²", "path_eff": "ratio", "peak_speed": "yd/s",
          "duration": "s"}
@@ -94,28 +95,41 @@ def fig_abstention() -> str:
 
 # ---------- figure 2: gain over baseline ----------
 
+def _forest(ax, rows, cv, te):
+    """rows: (cv metrics dict, test dict, label). Open circle = train CV mean ± 1 sd; square = test with 95% CI."""
+    for i, (c, t, name) in enumerate(rows):
+        yy = len(rows) - 1 - i
+        ax.errorbar(c["gain_r2_mean"], yy + 0.15, xerr=c["gain_r2_sd"], fmt="o", color="0.4", mfc="white", capsize=3,
+                    label="train CV: mean ± 1 sd over repeats" if i == 0 else None)
+        lo, hi = t["gain_ci"]
+        ax.errorbar(t["gain_r2"], yy - 0.15, xerr=[[t["gain_r2"] - lo], [hi - t["gain_r2"]]], fmt="s", color="k",
+                    capsize=3, label="test: value and 95% bootstrap CI" if i == 0 else None)
+    ax.axvline(0, color="0.6", lw=0.8)
+    ax.set_yticks(range(len(rows)), [r[2] for r in rows][::-1])
+    ax.set_xlabel("ΔR² vs baseline B (same learner)")
+
+
+DB_NAME = {"break_speed": "break speed", "break_accel": "break accel.", "tackle_any": "tackle rate"}
+
+
 def fig_gain() -> str:
     cv = json.loads((RES / "models_val.json").read_text())["metrics"][PRIMARY]
     fin = json.loads((RES / "final.json").read_text())
     te = fin["outcomes"][PRIMARY]["models"]
-    rows = [("enet", "B+C", "B+C, elastic net (primary)"), ("enet", "B+C_noflags", "B+C without missing flags"),
+    spec = [("enet", "B+C", "B+C, elastic net (primary)"), ("enet", "B+C_noflags", "B+C without missing flags"),
             ("enet", "B+F", "B+F (all 50 features)"), ("enet", "B+E", "B+E (trace encoder)"),
             ("lgbm", "B+F", "B+F, LightGBM")]
-    fig, (a, b) = plt.subplots(1, 2, figsize=(11, 3.8), gridspec_kw=dict(width_ratios=[1.5, 1]))
-    for i, (l, f, name) in enumerate(rows):
-        yy = len(rows) - 1 - i
-        c = cv[l][f]
-        a.errorbar(c["gain_r2_mean"], yy + 0.15, xerr=c["gain_r2_sd"], fmt="o", color="0.4", mfc="white", capsize=3,
-                   label="train CV: mean ± 1 sd over repeats" if i == 0 else None)
-        t = te[l][f]
-        lo, hi = t["gain_ci"]
-        a.errorbar(t["gain_r2"], yy - 0.15, xerr=[[t["gain_r2"] - lo], [hi - t["gain_r2"]]], fmt="s", color="k",
-                   capsize=3, label="test: value and 95% bootstrap CI" if i == 0 else None)
-    a.axvline(0, color="0.6", lw=0.8)
-    a.set_yticks(range(len(rows)), [r[2] for r in rows][::-1])
-    a.set_xlabel("ΔR² vs baseline B (same learner)")
-    a.set_title("(a) Gain over baseline, primary outcome", fontsize=10)
-    a.legend(frameon=False, fontsize=8, loc="lower left")
+    fig, (a, d, b) = plt.subplots(1, 3, figsize=(16, 4.2), gridspec_kw=dict(width_ratios=[1.4, 1.4, 1], wspace=0.75))
+    _forest(a, [(cv[l][f], te[l][f], name) for l, f, name in spec], cv, te)
+    a.set_title("(a) Study 1 (DL), first step, 18 test prospects", fontsize=10)
+    a.legend(frameon=False, fontsize=8, loc="upper left", bbox_to_anchor=(0, -0.16), ncol=2)
+
+    dcv = json.loads((RES / "db" / "models_val.json").read_text())["metrics"]
+    dte = json.loads((RES / "db" / "final.json").read_text())["outcomes"]
+    rows = [(dcv[o]["enet"][f], dte[o]["models"]["enet"][f], f"{DB_NAME[o]}: {f}{' (primary)' if f == 'B+C' else ''}")
+            for o in DB_NAME for f in ("B+C", "B+E")]
+    _forest(d, rows, dcv, dte)
+    d.set_title("(b) Study 2 (DB), three outcomes, 15 test prospects", fontsize=10)
 
     fam = fin["family_permutation"]["families"]
     obs = next(iter(fam.values()))["cv_r2_observed"]
@@ -129,16 +143,20 @@ def fig_gain() -> str:
     b.set_yticks(range(3), [FAM_NAME[k] for k in FAMILY])
     b.set_ylim(-0.6, 2.9)
     b.set_xlabel("train-CV R² of B+C (fixed hyperparameters)")
-    b.set_title("(b) Family permutation tests (1,000 each)", fontsize=10)
-    b.legend(frameon=False, fontsize=8, loc="upper left")
+    b.set_title("(c) Study 1 family permutation tests", fontsize=10)
+    b.legend(frameon=False, fontsize=8, loc="upper left", bbox_to_anchor=(0, -0.16))
     b.margins(x=0.25)
     fig.savefig(OUT / "fig2_gain.png")
     plt.close(fig)
-    return ("Panel a: forest plot of the change in R² over the baseline for five tracking feature sets on the primary "
-            "outcome, with train cross-validation means and test values with 95% bootstrap intervals. Only LightGBM "
-            "B+F gained in cross-validation; on test every interval includes or lies below zero, and the primary "
-            "B+C interval lies below zero. Panel b: for each feature family, the observed cross-validated R² sits "
-            "inside the permutation null; no family is significant.")
+    return ("Three panels. Panel a: forest plot of the change in R² over the baseline for five tracking feature sets "
+            "on the Study 1 (defensive line) primary outcome, with train cross-validation means and test values with "
+            "95% bootstrap intervals. Only LightGBM B+F gained in cross-validation; on test every interval includes "
+            "or lies below zero, and the primary B+C interval lies below zero. Panel b: the same for Study 2 "
+            "(defensive backs), B+C and B+E on each of three outcomes. Cross-validation gains are near zero; every "
+            "test interval includes zero except B+E on break acceleration, a secondary comparison treated as likely "
+            "chance. The break-speed B+C interval is a single point at zero because the model predicted a constant. "
+            "Panel c: for each Study 1 feature family, the observed cross-validated R² sits inside the permutation "
+            "null; no family is significant.")
 
 
 # ---------- figure 3: average drill trace ----------
@@ -213,12 +231,18 @@ def fig_partial_dependence() -> tuple[str, dict]:
         Xg[top] = g
         ice[:, j] = est.predict(Xg)
     fig, (a, b) = plt.subplots(1, 2, figsize=(10, 3.6))
-    a.scatter(x, y, s=14, facecolors="white", edgecolors="0.3", label="training prospects")
+    edges = np.nanquantile(x, np.linspace(0, 1, N_BINS + 1))
+    k = np.clip(np.searchsorted(edges, x, side="right") - 1, 0, N_BINS - 1)
+    bx = np.array([np.nanmean(x[k == i]) for i in range(N_BINS)])
+    by = np.array([y[k == i].mean() for i in range(N_BINS)])
+    be = np.array([1.96 * y[k == i].std(ddof=1) / np.sqrt((k == i).sum()) for i in range(N_BINS)])
+    a.errorbar(bx, by, yerr=be, fmt="o", color="0.3", mfc="white", capsize=3,
+               label=f"binned training means ± 1.96 SE ({N_BINS} bins of ~{len(x) // N_BINS})")
     a.plot(grid, ice.mean(axis=0), "k-", lw=2, label="partial dependence")
     a.set_xlabel(feature_label(top))
     a.set_ylabel(Y_LABEL)
-    a.legend(frameon=False, fontsize=8)
-    a.set_title("(a) Data and model, same scale", fontsize=10)
+    a.legend(frameon=False, fontsize=8, loc="lower left")
+    a.set_title("(a) Binned data and model", fontsize=10)
     for r in ice:
         b.plot(grid, r - r[0], color="0.75", lw=0.6)
     b.plot(grid, ice.mean(axis=0) - ice.mean(axis=0)[0], "k-", lw=2)
@@ -234,16 +258,72 @@ def fig_partial_dependence() -> tuple[str, dict]:
                 pd_range=round(pd_range, 4), outcome_sd=round(float(np.std(y, ddof=1)), 4),
                 grid=[round(float(grid[0]), 4), round(float(grid[-1]), 4)])
     alt = (f"Partial dependence of the LightGBM B+F prediction on {feature_label(top)}, its most-used tracking "
-           f"feature. Panel a overlays the partial dependence on the training data at the same scale; the curve "
+           f"feature. Panel a overlays the partial dependence on binned means of the training outcome; the curve "
            f"moves by {pd_range:.3f} yd/s² across the 5th to 95th percentile, small next to the outcome's spread "
            f"(sd {info['outcome_sd']:.3f}). Panel b zooms in, with one gray line per prospect.")
     return alt, info
+
+
+# ---------- figure 5: reliability vs overlap ----------
+
+FEAT_FAMILY = {f: fam for fam, fs in FAMILY.items() for f in fs}
+LEAD_NAME = {  # label and its (x, y) position in data units
+    "DB|BACK_PEDAL_AND_TRANSITION_45_DEGREE_REACTION|duration": ("DB backpedal-45 duration", (0.52, 0.95)),
+    "DB|BACK_PEDAL_AND_TRANSITION_45_DEGREE_REACTION|path_eff": ("DB backpedal-45 path efficiency", (0.52, 1.02)),
+    "DB|BACK_PEDAL_AND_TRANSITION_45_DEGREE_REACTION|peak_decel": ("DB backpedal-45 peak deceleration", (0.03, 0.80)),
+    "TE|GAUNTLET_DRILL|duration": ("TE gauntlet duration", (0.12, 0.92))}
+
+
+def fig_reliability() -> str:
+    rr = json.loads((RES / "explore" / "reliability_overlap.json").read_text())
+    leads = json.loads((RES / "explore" / "leads.json").read_text())["leads"]
+    fig, ax = plt.subplots(figsize=(7.5, 5))
+    ax.fill_between([0, 0.5], 0.7, 1.1, color="0.93", lw=0)
+    ax.axhline(0.7, color="0.6", lw=0.8, ls="--")
+    ax.axvline(0.5, color="0.6", lw=0.8, ls="--")
+    style = {"start": dict(marker="^"), "cod": dict(marker="s"), "efficiency": dict(marker="o")}
+    seen = set()
+    for cell, v in rr["cells"].items():
+        for f, r in v["features"].items():
+            if "retest" not in r or "overlap" not in r:
+                continue
+            fam = FEAT_FAMILY[f]
+            ax.scatter(r["overlap"], r["retest"], s=22, facecolors="white", edgecolors="0.25", lw=0.8,
+                       label=f"{FAM_NAME[fam]} feature" if fam not in seen else None, **style[fam])
+            seen.add(fam)
+    for i, (key, (name, (tx, ty))) in enumerate(LEAD_NAME.items()):
+        pos, drill, f = key.split("|")
+        r = rr["cells"][f"{pos}|{drill}"]["features"][f]
+        dm = leads[key]["retest_day_demeaned"]
+        x = r["overlap"] + (i - 1.5) * 0.008
+        ax.annotate("", xy=(x, dm), xytext=(x, r["retest"]),
+                    arrowprops=dict(arrowstyle="->", color="k", lw=0.9))
+        ax.plot(x, dm, "o", color="k", ms=4, label="four 3b leads: retest within combine day" if i == 0 else None)
+        ax.annotate(name, xy=(r["overlap"], r["retest"]), xytext=(tx, ty), fontsize=7, va="center",
+                    arrowprops=dict(arrowstyle="-", color="0.5", lw=0.6))
+    ax.text(0.01, 1.07, "reliable and new", fontsize=8, color="0.35", va="top")
+    ax.set_xlim(0, 1.0)
+    ax.set_ylim(-0.65, 1.1)
+    ax.set_xlabel("largest |Spearman ρ| with a stopwatch or size measure (overlap)")
+    ax.set_ylabel("test-retest Spearman ρ (attempt 1 vs 2)")
+    ax.legend(frameon=False, fontsize=8, loc="lower right")
+    fig.savefig(OUT / "fig5_reliability_overlap.png")
+    plt.close(fig)
+    n = rr["n_pairs_retest_and_overlap"]
+    return (f"Scatter plot of test-retest reliability against overlap with stopwatch and size measures for {n} "
+            f"tracking features across {rr['cells_with_retest']} position-and-drill combinations. Most points sit in the lower part of the "
+            f"plot: features that add new information do not repeat between attempts. The few reliable features, "
+            f"led by peak speed in the 40-yard dash, sit at the upper right, overlapping strongly with the stopwatch "
+            f"40. Four features first appeared reliable and new; arrows show that their reliability falls to between "
+            f"-0.02 and 0.36 once each combine day's mean is removed, so they reflect drill setup rather than the "
+            f"athlete.")
 
 
 def main() -> None:
     OUT.mkdir(exist_ok=True)
     alt = {"fig1_abstention.png": fig_abstention(), "fig2_gain.png": fig_gain(), "fig3_traces.png": fig_traces()}
     alt["fig4_partial_dependence.png"], info = fig_partial_dependence()
+    alt["fig5_reliability_overlap.png"] = fig_reliability()
     (OUT / "alt_text.json").write_text(json.dumps(alt, indent=2))
     (RES / "figures_summary.json").write_text(json.dumps(dict(partial_dependence=info), indent=2))
     print(json.dumps(info, indent=2))

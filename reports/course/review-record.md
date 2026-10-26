@@ -1,11 +1,11 @@
 # Course Report Review Record
 
 Document: BDB-DOC-008  
-Revision: 0.1  
-Date: 2026-10-17  
+Revision: 0.2  
+Date: 2026-10-26  
 Status: Draft  
 Owner role: Author (Jean-Luc Robitaille)  
-Applies to: BDB-DOC-006 (`report.tex`) and BDB-DOC-007 (`supplement.tex`), revision 0.1 each; analysis code at commit 6f8556c
+Applies to: BDB-DOC-006 (`report.tex`) revision 0.2 and BDB-DOC-007 (`supplement.tex`) revision 0.1; analysis code at commit 6f8556c
 
 ## 1. Scope
 
@@ -31,13 +31,16 @@ The owner has not yet reviewed or approved either document.
 **Note on step 2.** Study 3 reports R² 0.964 for the stopwatch 40 from the tracked 40, pooled over five positions.
 Part of that agreement reflects speed differences between positions.
 The report says so and gives the within-position overlap of peak speed with the 40 (0.78 to 0.97, Study 3b).
-No within-position R² was computed.
+No within-position R² was computed. Revision 0.2 cites the within-position range in the abstract too.
+
+**Note on step 5 (revision 0.2).** A second review found the explanation of the nulls was stated for all drills.
+Only 3 of the 14 drills in Studies 1 and 2 have repeat attempts. Revision 0.2 scopes the claim and adds it to Limits.
 
 ## 3. Exceptions
 
 | Affected text | Reason | Approver | Review date |
 | --- | --- | --- | --- |
-| Abstract: one paragraph of 9 sentences | Workshop papers use a single-paragraph abstract | Pending owner | 2026-10-17 |
+| Abstract: one paragraph of 10 sentences | Workshop papers use a single-paragraph abstract | Pending owner | 2026-10-17 |
 | Reference list format | IEEE style for a formal paper (ADS Section 6.5) | Owner request, 2026-10-16 | 2026-10-17 |
 | Document control in the `.tex` source comments, not the printed PDF | Course paper format | Pending owner | 2026-10-17 |
 | Contribution statement discloses AI assistance | Accuracy of authorship; the owner should check it against the course policy on AI tools | Pending owner | 2026-10-17 |
@@ -53,3 +56,4 @@ The build needs `biber` and `biblatex-ieee` (see `reports/proposal/review-record
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-10-17 | First review of BDB-DOC-006 and BDB-DOC-007 revision 0.1. Draft |
+| 0.2 | 2026-10-26 | Review of BDB-DOC-006 revision 0.2 (claim scope, setup-or-recording wording). Draft |

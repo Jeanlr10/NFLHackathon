@@ -1,8 +1,8 @@
 # Phase 8 Working Report: Combine Drill Tracking and NFL Movement
 
 Document: BDB-DOC-005  
-Revision: 0.5  
-Date: 2026-10-17  
+Revision: 0.6  
+Date: 2026-10-26  
 Status: Draft (working notes for the course report and Kaggle writeup)  
 Owner role: Author (Jean-Luc Robitaille)  
 Applies to: Studies 1 and 2 (commit bc5d55f) and exploratory Studies 3, 3b, and 3c
@@ -129,7 +129,8 @@ Pre-specified in `DECISIONS.md` (2026-10-17) before it ran; **exploratory**, wit
 It pools all five positions through the tracked 40-yard dash: 392 prospects, excluding both studies' 33 test
 prospects. Source: `results/explore/explore.json`.
 
-**E1, validity: positive.** Six tracked-40 features predict the stopwatch times almost exactly (CV R²):
+**E1, validity: positive.** Six tracked-40 features predict the stopwatch times closely (CV R², pooled over five positions;
+within position, peak speed overlaps the 40 at |ρ| 0.78 to 0.97, Study 3b):
 
 | Stopwatch time | Tracked 40 only | Tracked 40 + position |
 | --- | --- | --- |
@@ -195,8 +196,9 @@ They may partly reflect the drill protocol (cue timing, break direction per atte
 | DB backpedal-45 peak deceleration | 0.73 | 0.78 | −0.02 | not confirmed |
 | TE gauntlet duration | 0.86 | 0.85 | 0.36 | not confirmed |
 
-- Day and draft year explain the same share, so **the drill was set up differently each year**.
-  The features repeat because both attempts were run under the same year's setup, not because of the athlete.
+- Day and draft year explain the same share, so **the differences are between years**: drill setup or recording.
+  The 2023 event IDs use a different format, so a recording change fits as well as a setup change.
+  The features repeat because both attempts share the same year's conditions, not because of the athlete.
 - Other checks: break direction does not explain it (98% of pairs break in opposite directions, retest unchanged).
   TE gauntlet duration is partly pre-movement time (retest 0.75), which is also setup.
 - **Revised reading of 3b:** no reliable, athlete-driven feature that is new relative to the stopwatch remains.
@@ -205,10 +207,11 @@ They may partly reflect the drill protocol (cue timing, break direction per atte
 
 ## 9. Lessons for the writeups
 
-1. **What tracking does tell you:** the same thing as the stopwatch, very accurately (R² 0.96 for the 40). Its
-   extra information is attempt-to-attempt noise (92 of 96 drill-feature pairs). The four apparent exceptions were
-   year-to-year differences in drill setup (Study 3c). This explains the nulls instead of just reporting them.
-2. **Check reliability within setup.** A drill run differently each year looks reliable across prospects.
+1. **What tracking does tell you:** the same thing as the stopwatch, closely (pooled R² 0.96 for the 40). Of 96
+   drill-feature pairs with repeat attempts, 84 are unreliable, 8 are reliable but repeat the stopwatch, and 4
+   looked reliable only because of year-to-year differences (Study 3c). This explains the nulls for the drills
+   that could be checked: only 3 of the 14 drills in Studies 1 and 2 have repeat attempts.
+2. **Check reliability within setup.** A drill run or recorded differently each year looks reliable across prospects.
 3. **Replicated null.** Two groups, different drills and outcomes, one pre-registered design: tracking adds nothing
    over the baseline for these outcomes.
 4. **The baseline is weak too.** For DBs, Combine information as a whole explains about none of the NFL movement.
@@ -232,3 +235,4 @@ They may partly reflect the drill protocol (cue timing, break direction per atte
 | 0.3 | 2026-10-17 | Section 8: Study 3b, reliability vs overlap for every drill and position |
 | 0.4 | 2026-10-17 | Date correction: 2026-10-18 changed to 2026-10-17 to match the git history |
 | 0.5 | 2026-10-17 | Section 8: Study 3c; the four 3b leads are year-to-year setup differences |
+| 0.6 | 2026-10-26 | Scope the explanation to drills with repeat attempts; 'setup or recording'; fix the 92-of-96 count in Section 9 |

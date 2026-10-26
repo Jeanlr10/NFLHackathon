@@ -1,8 +1,8 @@
 % Document control (Atladyne Documentation Standard, ATL-DOC-001, Section 4)
 %   Document:    BDB-DOC-006
 %   Title:       CSCE 883 Final Project Report (Combine drill tracking and NFL movement)
-%   Revision:    0.1
-%   Date:        2026-10-17
+%   Revision:    0.2
+%   Date:        2026-10-26
 %   Status:      Draft
 %   Owner role:  Author (Jean-Luc Robitaille)
 %   Applies to:  Analysis code at commit 6f8556c; course submission due mid-December 2026
@@ -13,6 +13,7 @@
 %
 % Revision history
 %   0.1  2026-10-17  First draft from BDB-DOC-005 revision 0.5. Draft.
+%   0.2  2026-10-26  Scope the explanation to drills with repeat attempts (3 of 14); 'setup or recording'; within-position overlap in abstract. Draft.
 \documentclass[10pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage[T1]{fontenc}
@@ -43,9 +44,10 @@ We ask whether physics features from these drill traces predict in-game NFL move
 Two pre-registered studies, each with a sealed test set, give the same answer: no.
 For defensive linemen, the primary model lost accuracy on test ($\Delta R^2=-0.185$, 95\% CI $[-0.451,-0.021]$).
 For defensive backs, no outcome improved (Holm $p=1.00$ for all three).
-Exploratory analyses explain the nulls.
-Tracking reproduces the stopwatch 40 almost exactly.
-Features that the stopwatch does not capture barely repeat between a prospect's attempts, once year-to-year drill setup is removed.
+Exploratory analyses explain the nulls for the drills where reliability could be measured.
+Tracking reproduces the stopwatch 40 closely (pooled $R^2=0.96$; within position, $|\rho|=0.78$--$0.97$).
+Features that the stopwatch does not capture barely repeat between a prospect's attempts, once year-to-year differences are removed.
+Most drills were run once, so their reliability is unknown.
 Conformal intervals were close to calibrated, but abstention on interval width failed in both studies.
 \end{abstract}
 
@@ -66,8 +68,8 @@ A negative answer is also useful, because it says where the extra data does not 
 Our contributions are as follows.
 \begin{itemize}
 \item \textbf{Two pre-registered tests with sealed test sets.} Study~1 uses defensive linemen (DL), and Study~2 uses defensive backs (DB). Both are null, and Study~2 replicates Study~1.
-\item \textbf{An explanation of the nulls.} Across 96 drill--feature pairs, features that repeat between attempts duplicate stopwatch times, and the rest are mostly noise.
-\item \textbf{A pitfall in reliability checks.} Four features first appeared reliable and new. Each one reflected a drill setup that changed from year to year.
+\item \textbf{An explanation of the nulls, where it can be tested.} Across 96 drill--feature pairs with repeat attempts, features that repeat duplicate stopwatch times, and the rest are mostly noise. Only 3 of the 14 drills in the two studies have repeat attempts.
+\item \textbf{A pitfall in reliability checks.} Four features first appeared reliable and new. Each one reflected differences between years, in drill setup or recording, not the athlete.
 \item \textbf{Uncertainty results at small $n$.} CV+ intervals were close to calibrated, but wide intervals marked the \emph{easier} prospects, so abstention made the kept predictions worse.
 \end{itemize}
 
@@ -281,7 +283,8 @@ Across pairs, retest and overlap correlated at $\rho=0.31$ (Figure~\ref{fig:rr})
 
 \textbf{Setup, not the athlete.} The four reliable-and-new features were three from the DB backpedal-45 drill and the TE gauntlet duration.
 In Study~3c, the combine day explained 78--96\% of their variance.
-Day and draft year gave the same share, so the drill was set up differently each year.
+Day and draft year gave the same share, so the differences were between years.
+The 2023 records also use a different event-ID format, so setup or recording may have changed; the data cannot tell these apart.
 Within a day, their retest fell to between $-0.02$ and 0.36.
 Thus no reliable, athlete-driven feature that is new relative to the stopwatch remains.
 A retest that pools years can overstate reliability.
@@ -291,7 +294,7 @@ For log draft pick, the gain over a baseline with the stopwatch 40 was $-0.005$ 
 For career starts per season, it was $-0.001$ (Holm $p=0.22$).
 
 \section{Discussion and limits}
-The nulls have a simple explanation.
+The nulls have a simple explanation, at least for the drills we could check.
 A feature can predict an outcome only if it measures something stable about the athlete.
 In this data, the stable tracking features repeat the stopwatch, and the new ones do not repeat.
 More modeling cannot fix this, because the reliable information is not in the features.
@@ -308,11 +311,14 @@ The data cover three draft classes, and the 2025 class has one NFL season.
 The outcomes are movement measures, not measures of player value.
 We used a single seed (2027) by design.
 The exploratory studies have no sealed test set, and we report them as exploratory.
+Of the 14 drills in Studies~1 and~2, only three had repeat attempts: the 40, the DL pass-rush, and the DB backpedal-45.
+The other 11, including the four-bag drill behind LightGBM's top feature, were run once per prospect.
+For those drills, the explanation is an inference from the drills that could be checked.
 
 \section{Conclusion}
 Combine drill tracking, in its current form, measures what the stopwatch measures.
 Two pre-registered studies found that it adds nothing to a stopwatch baseline for NFL movement.
-Exploratory checks show why: the extra detail in the traces does not repeat between attempts, once setup differences are removed.
+Exploratory checks show why, for the drills with repeat attempts: the extra detail does not repeat between attempts, once year-to-year differences are removed.
 For teams, the practical message is that the stopwatch already captures the reliable part of the tracking.
 For the league, repeated attempts and a fixed setup would make the tracking more useful.
 

@@ -322,3 +322,17 @@ about one player each, and 2023 uses a different ID format. Code `src/explore_le
   from Study 3b: retest ρ against the largest overlap with a stopwatch or size measure. The marker shows the feature
   family. Lines mark the 3b classes (retest 0.70, overlap 0.50). For the four 3b leads, an arrow runs from the raw
   retest down to the within-day retest from Study 3c.
+
+## 2026-10-26: Wording corrections after advisor review (no new analysis)
+
+- **Scope of the explanation.** Study 3b could estimate retest for only 3 of the 14 drills used in Studies 1 and 2
+  (40-yard dash, DL pass-rush, DB backpedal-45; `n_two_attempts` in `results/explore/reliability_overlap.json`).
+  The other 11 have 0 to 8 prospects with two attempts, including the four-bag drill behind LightGBM's top feature.
+  The README, course report, and Phase 8 report now say the explanation holds for the drills that could be checked.
+  The course report lists this under Limits.
+- **"Setup or recording."** Study 3c shows the four leads vary by year. The 2023 event IDs use a different format,
+  so a recording change fits as well as a setup change. The docs now say "setup or recording". "Not the athlete" holds.
+- **Count fix.** Phase 8 report Section 9 said the extra information is noise in "92 of 96" pairs. Correct split:
+  84 unreliable, 8 reliable but redundant, 4 reliable only because of year effects.
+- **E1 wording.** "Almost exactly" (pooled R² 0.964 over five positions) became "closely", with the within-position
+  overlap of peak speed with the 40 (|ρ| 0.78 to 0.97, Study 3b). No within-position R² was computed.

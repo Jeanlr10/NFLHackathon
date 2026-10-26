@@ -3,8 +3,9 @@
 Does 10 Hz Combine drill tracking predict in-game NFL movement beyond draft pick, body size, and stopwatch times?
 
 **Answer:** no, in two pre-registered studies (defensive line, defensive backs).
-Exploratory follow-ups explain why. Tracking reproduces the stopwatch almost exactly (R² 0.96 for the 40).
-Its extra information does not repeat between a prospect's attempts, once year-to-year drill setup is removed.
+Exploratory follow-ups explain why, for the drills that could be checked. Tracking reproduces the stopwatch closely
+(pooled R² 0.96 for the 40). Its extra information does not repeat between a prospect's attempts, once year-to-year
+differences are removed. Only 3 of the 14 drills in the two studies have repeat attempts; the rest are unchecked.
 
 | Document | Content |
 | --- | --- |

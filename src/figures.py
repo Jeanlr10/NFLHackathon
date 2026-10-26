@@ -315,7 +315,7 @@ def fig_reliability() -> str:
             f"plot: features that add new information do not repeat between attempts. The few reliable features, "
             f"led by peak speed in the 40-yard dash, sit at the upper right, overlapping strongly with the stopwatch "
             f"40. Four features first appeared reliable and new; arrows show that their reliability falls to between "
-            f"-0.02 and 0.36 once each combine day's mean is removed, so they reflect drill setup rather than the "
+            f"-0.02 and 0.36 once each combine day's mean is removed, so they reflect year-to-year differences in setup or recording rather than the "
             f"athlete.")
 
 

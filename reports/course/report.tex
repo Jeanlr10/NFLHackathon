@@ -1,8 +1,8 @@
 % Document control (Atladyne Documentation Standard, ATL-DOC-001, Section 4)
 %   Document:    BDB-DOC-006
 %   Title:       CSCE 883 Final Project Report (Combine drill tracking and NFL movement)
-%   Revision:    0.2
-%   Date:        2026-10-26
+%   Revision:    0.3
+%   Date:        2026-10-29
 %   Status:      Draft
 %   Owner role:  Author (Jean-Luc Robitaille)
 %   Applies to:  Analysis code at commit 6f8556c; course submission due mid-December 2026
@@ -14,6 +14,7 @@
 % Revision history
 %   0.1  2026-10-17  First draft from BDB-DOC-005 revision 0.5. Draft.
 %   0.2  2026-10-26  Scope the explanation to drills with repeat attempts (3 of 14); 'setup or recording'; within-position overlap in abstract. Draft.
+%   0.3  2026-10-29  Add exploratory Study 4 (proposal feedback checks); encoder labeled exploratory; interval-width spread. Draft.
 \documentclass[10pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage[T1]{fontenc}
@@ -149,6 +150,7 @@ Study~1 also includes the bench press.
 A \emph{family composite} is the first principal component of one family's standardized features, fit on training prospects.
 $B{+}C$ adds the three composites and a missing-drill flag per drill; it is the primary set.
 $B{+}F$ adds all features, and $B{+}E$ adds embeddings from a trace encoder.
+We treat $B{+}E$ as exploratory.
 
 The \emph{trace encoder} is a 1D-CNN autoencoder trained on unlabeled traces from all positions, except the test prospects.
 Its 16-dimensional embeddings are reduced to 8 with PCA inside each training fold.
@@ -156,7 +158,7 @@ Its 16-dimensional embeddings are reduced to 8 with PCA inside each training fol
 \textbf{Models and validation.} The primary learner is an elastic net~\cite{zou2005} in scikit-learn~\cite{pedregosa2011}.
 LightGBM~\cite{ke2017} on $B{+}F$ tests for nonlinear effects; PyTorch~\cite{paszke2019} trains the encoder.
 Model selection uses nested CV inside the training prospects: 10 repeats of stratified 5-fold CV, with 5-fold tuning inside each outer fold.
-Outcome scores are rebuilt inside every outer fold, so no outcome information leaks across folds.
+Outcome scores, imputation, scaling, and composites are all refit inside every outer fold, so nothing leaks across folds.
 Each study's test set was used once, in a single final run.
 
 \textbf{Tests.} The primary statistic is test $\Delta R^2$ ($B{+}C$ minus $B$), with a paired bootstrap over test prospects (10{,}000 draws).
@@ -171,7 +173,8 @@ A secondary rule uses normalized split conformal~\cite{lei2018}, with a ridge mo
 A \emph{bust} is a prospect in the bottom third of training scores; we score bust prediction by AUC and Brier score.
 
 \textbf{Exploratory studies.} After both nulls, three analyses asked what the tracking does measure.
-We pre-specified each one in a decisions log before it ran, and we label all three exploratory.
+A fourth answered feedback on the project proposal.
+We pre-specified each one in a decisions log before it ran, and we label all four exploratory.
 They use all five tracked positions (DB, DL, OL, TE, WR) and exclude the 33 sealed test prospects.
 
 Study~3 compares the tracked 40 with stopwatch times and asks whether it predicts draft pick or career starts.
@@ -179,6 +182,15 @@ Study~3b measures two things for every position--drill pair.
 \emph{Test-retest} reliability is the Spearman $\rho$ between a prospect's first two attempts.
 \emph{Overlap} is the largest $|\rho|$ with any stopwatch or size measure.
 Study~3c checks whether drill setup, rather than the athlete, explains the features that looked reliable and new.
+
+Study~4 uses only the training prospects of Studies~1 and~2, with the same CV folds.
+It has four checks.
+First, it drops draft pick and the undrafted flag from the baseline ($B_{nd}$).
+Second, it splits the $B{+}C$ gain by draft class.
+Third, it tests movement shape. Each trace is rescaled to unit duration $T$ and unit path length $L$, so speeds become $sT/L$ and accelerations $aT^2/L$.
+A composite of these scaled change-of-direction features replaces the raw one.
+Fourth, it rebuilds each outcome from the rookie season only.
+A gain counts as consistent if its mean is positive and it is positive in at least 8 of 10 repeats.
 
 \section{Experiments}
 \subsection{Study 1: defensive line}
@@ -232,7 +244,8 @@ We treat it as likely chance.
 CV+ intervals were close to their targets (Table~\ref{tab:conf}).
 Abstention failed in both studies.
 In Study~1, the training-CV threshold abstained on none of the 18 test prospects, because full-training intervals are narrower than fold intervals.
-The Spearman correlation between interval width and absolute error was negative in training CV.
+CV+ widths barely varied: their spread across prospects was 5--9\% of the mean width in every model.
+The Spearman correlation between interval width and absolute error was negative in all 15 model--outcome cells of training CV.
 Thus the widest intervals belonged to prospects with \emph{smaller} errors.
 In Study~1, abstaining on the widest third raised the test error of kept prospects from 0.33 to about 0.46 (Figure~\ref{fig:abst}).
 
@@ -293,6 +306,24 @@ A retest that pools years can overstate reliability.
 For log draft pick, the gain over a baseline with the stopwatch 40 was $-0.005$ (Holm $p=0.20$).
 For career starts per season, it was $-0.001$ (Holm $p=0.22$).
 
+\subsection{Feedback checks}
+Table~\ref{tab:fb} gives the Study~4 checks for the two acceleration outcomes; the supplement has every outcome.
+Draft position added nothing in CV: including it changed $R^2$ by $-0.021$ to $+0.005$.
+Without draft position, tracking gained $+0.017$ for DL first-step acceleration, positive in 9 of 10 repeats.
+This meets the consistency rule, but the model's $R^2$ was still $-0.010$, below predicting the mean.
+No other outcome met the rule.
+By draft class, the DL gain was positive in all three classes but never in 8 of 10 repeats.
+Scaling the change-of-direction features for time and distance added $+0.003$ (DL) and $+0.001$ (DB), so the scaled shape features found no new information.
+The rookie window kept 58 of 70 DL prospects, and its first-step score was as reliable as the full window (0.95).
+It gave no consistent gain for any outcome.
+
+\begin{table}[t]
+\centering\small
+\input{tables/feedback.tex}
+\caption{Study~4 (exploratory, training CV only). Mean $\Delta R^2$ over 10 repeats, with the number of repeats above zero. The repeats share prospects, so their spread is not a CI.}
+\label{tab:fb}
+\end{table}
+
 \section{Discussion and limits}
 The nulls have a simple explanation, at least for the drills we could check.
 A feature can predict an outcome only if it measures something stable about the athlete.
@@ -311,6 +342,7 @@ The data cover three draft classes, and the 2025 class has one NFL season.
 The outcomes are movement measures, not measures of player value.
 We used a single seed (2027) by design.
 The exploratory studies have no sealed test set, and we report them as exploratory.
+Study~4 was added after both test sets were used, so its one positive check (DL without draft position) has no test confirmation.
 Of the 14 drills in Studies~1 and~2, only three had repeat attempts: the 40, the DL pass-rush, and the DB backpedal-45.
 The other 11, including the four-bag drill behind LightGBM's top feature, were run once per prospect.
 For those drills, the explanation is an inference from the drills that could be checked.

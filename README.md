@@ -61,6 +61,7 @@ STUDY=db uv run python -m src.evaluate # results/db/final.json
 uv run python -m src.explore           # results/explore/explore.json
 uv run python -m src.explore_rr        # results/explore/reliability_overlap.json
 uv run python -m src.explore_leads     # results/explore/leads.json
+STUDY=dl uv run python -m src.explore_feedback   # Study 4, after the DL and DB pipelines; then STUDY=db (results/explore/feedback.json)
 
 # Figures (needs both studies and Studies 3b-3c)
 uv run python -m src.figures           # figures/fig1-5*.png, figures/alt_text.json, results/figures_summary.json

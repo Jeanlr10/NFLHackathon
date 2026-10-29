@@ -139,6 +139,50 @@ def leads_table() -> None:
         "Feature & Retest & $\\eta^2$ day & $\\eta^2$ year & Retest within day & Active-time retest & $R^2$ from measures")
 
 
+def g(st: dict) -> str:
+    """Gain with the number of CV repeats above 0, e.g. $+0.017$ (9/10)."""
+    return f"{f(st['mean'])} ({st['repeats_gt0']}/10)"
+
+
+def feedback_tables() -> None:
+    """Study 4 (exploratory). Main report: DL first step and DB break acceleration. Supplement: every outcome."""
+    fb = json.loads((RES / "explore" / "feedback.json").read_text())
+    pick = [("dl", "first_step_accel"), ("db", "break_accel")]
+
+    def rows(s, o, with_n=False):
+        r = fb[s]
+        a, d, b = r["A_no_draft"][o], r["D_rookie"][o], r["B_by_class"][o]
+        out = {"Draft position, $R^2(B)-R^2(B_{nd})$": g(a["draft_value"]),
+               "Tracking gain without draft, $B_{nd}{+}C$ vs.\\ $B_{nd}$": g(a["tracking_gain_on_B_nd"]),
+               "Rookie season only, $B{+}C$ vs.\\ $B$": g(d["gain"])}
+        for y in ("2023", "2024", "2025"):
+            out[f"Draft class {y}, $B{{+}}C$ vs.\\ $B$"] = g(b[y]["gain"]) + (f", $n={b[y]['n']}$" if with_n else "")
+        c = r["C_scaled_cod"]
+        if c["outcome"] == o:
+            out["Scaled minus raw change-of-direction composite"] = g(c["scaled_minus_raw"])
+        return out
+
+    main = [rows(s, o) for s, o in pick]
+    body = [f"{k} & {main[0][k]} & {main[1][k]} \\\\" for k in main[0]]
+    tex("feedback", body, "lll", "Check & DL first-step acceleration & DB break acceleration")
+    body = []
+    for s in ("dl", "db"):
+        for o in fb[s]["A_no_draft"]:
+            r = rows(s, o, with_n=True)
+            d = fb[s]["D_rookie"][o]
+            sh = d["split_half_rookie"]
+            body.append(f"\\multicolumn{{2}}{{l}}{{\\textit{{{'Study 1 (DL)' if s == 'dl' else 'Study 2 (DB)'}, {OUTCOME[o]}}}}} \\\\")
+            body += [f"{k} & {v} \\\\" for k, v in r.items()]
+            n_r, n_f = sum(d["n_eligible_by_class"].values()), sum(d["n_full_window_by_class"].values())
+            rel = "--" if sh["sb"] is None else f"{sh['sb']:.2f} [{sh['ci'][0]:.2f}, {sh['ci'][1]:.2f}]"
+            body.append(f"Rookie window: prospects, reliability & {n_r} of {n_f}; {rel} \\\\")
+    head = "\\toprule\nCheck & Gain (CV repeats $>0$) \\\\\n\\midrule\n"
+    cap = "\\caption{Study~4 checks for every outcome (training CV; exploratory).}\\label{tab:fb}\\\\\n"
+    lt = ["\\begin{longtable}{ll}", cap + head + "\\endfirsthead", head + "\\endhead", *body, "\\bottomrule",
+          "\\end{longtable}"]
+    (OUT / "feedback_all.tex").write_text("\n".join(lt) + "\n")
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     model_tables("dl", "", ["first_step_accel", "player_get_off"])
@@ -147,6 +191,7 @@ def main() -> None:
     conformal_table()
     reliability_table()
     leads_table()
+    feedback_tables()
     print(sorted(p.name for p in OUT.iterdir()))
 
 

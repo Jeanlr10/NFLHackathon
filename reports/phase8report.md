@@ -1,11 +1,11 @@
 # Phase 8 Working Report: Combine Drill Tracking and NFL Movement
 
 Document: BDB-DOC-005  
-Revision: 0.6  
-Date: 2026-10-26  
+Revision: 0.7  
+Date: 2026-10-29  
 Status: Draft (working notes for the course report and Kaggle writeup)  
 Owner role: Author (Jean-Luc Robitaille)  
-Applies to: Studies 1 and 2 (commit bc5d55f) and exploratory Studies 3, 3b, and 3c
+Applies to: Studies 1 and 2 (commit bc5d55f) and exploratory Studies 3, 3b, 3c, and 4
 
 ## 1. Purpose
 
@@ -205,6 +205,31 @@ They may partly reflect the drill protocol (cue timing, break direction per atte
   The reliability–redundancy tradeoff holds for every drill checked. Retests that do not remove year effects
   can overstate reliability.
 
+## 8b. Proposal feedback checks (exploratory Study 4)
+
+The instructor's proposal feedback came after both test sets were spent.
+Study 4 answers it in training CV only (`results/explore/feedback.json`; DECISIONS 2026-10-29).
+A gain counts as consistent if its mean is above 0 and it is above 0 in at least 8 of 10 repeats.
+Repeat SDs are not CIs, and there is no multiplicity correction.
+
+| Check | DL first-step acceleration | DB break acceleration |
+| --- | --- | --- |
+| Draft position, R²(B) − R²(B_nd) | −0.009 (2/10) | −0.007 (4/10) |
+| Tracking without draft, B_nd+C vs B_nd | **+0.017 (9/10)** | −0.006 (2/10) |
+| Rookie season only, B+C vs B | −0.026 (3/10) | +0.0355 (7/10) |
+| By class 2023 / 2024 / 2025, B+C vs B | +0.018 (7) / +0.003 (7) / +0.013 (6) | −0.009 (3) / −0.005 (3) / +0.012 (5) |
+| Scaled minus raw CoD composite | +0.003 (5/10) | +0.001 (6/10) |
+
+- **Draft position** added nothing in CV for any outcome (R² change −0.021 to +0.005).
+- **One check meets the rule:** DL first step without draft position, +0.017. That model's R² is still −0.010.
+  It has no test confirmation, because Study 4 came after the test runs.
+- **Shape:** time- and distance-scaled CoD features (speed × T/L, acceleration × T²/L) correlate with the raw
+  composite at ρ 0.71 (DL) and 0.78 (DB), and add nothing over it.
+- **Rookie window:** keeps 58 of 70 DL and 51 of 57 DB prospects for the tracking outcomes. DL first-step
+  reliability holds (0.952 vs 0.961); DB tackle reliability falls to 0.37 [−0.17, 0.66]. No consistent gain.
+- **Interval widths:** CV+ 80% width varies by 5% to 9% of its mean across prospects, in all 15 cells, and
+  Spearman(width, |error|) is negative in all 15 (−0.15 to −0.05). Split-conformal width is constant within a fold.
+
 ## 9. Lessons for the writeups
 
 1. **What tracking does tell you:** the same thing as the stopwatch, closely (pooled R² 0.96 for the 40). Of 96
@@ -218,6 +243,9 @@ They may partly reflect the drill protocol (cue timing, break direction per atte
 5. **CV optimism.** LightGBM gained +0.079 in DL CV and lost on test.
 6. **Missing-drill flags are a trap.** They looked harmless in CV and drove the DL test loss.
 7. **Width-based abstention can invert.** Calibrated intervals still flagged the easiest prospects as uncertain.
+   CV+ widths varied by only 5% to 9%, so there was little signal to abstain on.
+8. **Feedback checks (Study 4).** Draft position, draft class, movement shape, and the rookie window do not change
+   the reading. The one positive check (DL without draft position) is exploratory and untested.
 
 ## 10. Limits
 
@@ -225,6 +253,7 @@ They may partly reflect the drill protocol (cue timing, break direction per atte
 - Three draft classes; 2025 prospects have one season of NFL play.
 - Outcomes are movement proxies, not measures of player value.
 - Single seed (2027) by design.
+- Study 4 was added after the test runs; it has training CV only.
 
 ## Revision history
 
@@ -236,3 +265,4 @@ They may partly reflect the drill protocol (cue timing, break direction per atte
 | 0.4 | 2026-10-17 | Date correction: 2026-10-18 changed to 2026-10-17 to match the git history |
 | 0.5 | 2026-10-17 | Section 8: Study 3c; the four 3b leads are year-to-year setup differences |
 | 0.6 | 2026-10-26 | Scope the explanation to drills with repeat attempts; 'setup or recording'; fix the 92-of-96 count in Section 9 |
+| 0.7 | 2026-10-29 | Section 8b: exploratory Study 4 (proposal feedback checks); lessons 7 and 8; limit on Study 4 |

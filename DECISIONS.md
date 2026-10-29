@@ -405,8 +405,8 @@ Output: `results/explore/feedback.json` (aggregates only). Code: `src/explore_fe
     arm gains consistently over B. Raw and scaled composites correlate at ρ 0.71 (DL) and 0.78 (DB), so the
     scaling changed the composite; it found no shape information.
   - **D.** The rookie window keeps 58 of 70 DL prospects for first-step acceleration and 51 of 57 DB prospects for
-    the break outcomes. Rookie reliability: DL first step 0.95 [0.93, 0.98] (full window 0.96); DB tackles fall to
+    the break outcomes. Rookie reliability: DL first step 0.952 [0.925, 0.975] (full window 0.961); DB tackles fall to
     0.37 [−0.17, 0.66]. Rookie and full-window scores correlate at ρ 0.81 to 0.92. No gain is consistent: DL
-    first step −0.026 (3 of 10); DB break acceleration +0.036 (7 of 10).
+    first step −0.026 (3 of 10); DB break acceleration +0.0355 (7 of 10).
   - **E.** CV+ 80% width SD across prospects is 5% to 9% of the mean in all 15 cells. Spearman(width, |error|)
     ranges from −0.15 to −0.05, so it is negative in every cell.

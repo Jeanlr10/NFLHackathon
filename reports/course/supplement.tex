@@ -1,16 +1,17 @@
 % Document control (Atladyne Documentation Standard, ATL-DOC-001, Section 4)
 %   Document:    BDB-DOC-007
 %   Title:       CSCE 883 Final Project Report, Supplementary Material
-%   Revision:    0.1
-%   Date:        2026-10-17
+%   Revision:    0.2
+%   Date:        2026-10-29
 %   Status:      Draft
 %   Owner role:  Author (Jean-Luc Robitaille)
-%   Applies to:  BDB-DOC-006 (report.tex) revision 0.1; analysis code at commit 6f8556c
+%   Applies to:  BDB-DOC-006 (report.tex) revision 0.3; analysis code at commit 6f8556c
 %   Tables:      generated from results/ by `uv run python -m src.report_tables` (reports/course/tables/)
 %   Build:       latexmk -pdf supplement.tex
 %
 % Revision history
 %   0.1  2026-10-17  First draft. Draft.
+%   0.2  2026-10-29  Add Section S6, exploratory Study 4 (all outcomes). Draft.
 \documentclass[10pt]{article}
 \usepackage[margin=0.9in]{geometry}
 \usepackage[T1]{fontenc}
@@ -133,6 +134,17 @@ Here $\eta^2$ is the share of a feature's variance explained by the combine day 
 \caption{Study~3c: setup check for the four features marked in Table~\ref{tab:rr}. Active time runs from movement onset to the last moving frame.}
 \label{tab:leads}
 \end{table}
+
+\section{Exploratory Study 4: proposal feedback checks}
+Table~\ref{tab:fb} gives every Study~4 check for every outcome, in training CV only.
+Each cell is the mean $\Delta R^2$ over 10 repeats, with the number of repeats above zero.
+The repeats share the same prospects, so their spread is not a confidence interval.
+The decisions log entry of 2026-10-29 defines each check.
+The last row of each block gives the prospects kept by the rookie window and the rookie score's split-half reliability, with a 95\% bootstrap CI.
+
+{\footnotesize
+\input{tables/feedback_all.tex}
+}
 
 \section{Additional figures}
 

@@ -449,16 +449,16 @@ Thresholds reuse Study 3b's (0.70, 0.50, 30 prospects); no new threshold is chos
   - A consistent-and-new feature is a lead. It is reported as such, not as evidence the studies missed a signal.
   - If split-half exceeds retest by more than 0.30 in most calibration cell-features, then "consistent" in a
     single-attempt drill is weak evidence of reliability across attempts. The writeup will say so.
-- **Result (`results/explore/split_half.json`; run once, no code or threshold changes after seeing it; training of nothing, descriptive).**
+- **Result (`results/explore/split_half.json`; run once, no code or threshold changes after seeing it; descriptive).**
   - **Coverage: 6 of the 11 single-attempt drills were testable.** DL wave, four-bag, hoop, body control; DB W, box.
     The other 5 had too few traces with at least 2 cuts (30 needed): DL run-and-club 13, DB backpedal-90 2,
     gauntlet 0, TA1 4, TA2 12. In the calibration set, only OL pass-rush drop was testable (75 prospects).
   - **Consistent and new: one cell-feature of 18 testable.** DB W-drill `cut_entry_speed`: day-demeaned
-    Spearman–Brown 0.72 [0.56, 0.81], overlap 0.11. Two more W/body-control features reach 0.5 to 0.6 but fail the
-    CI rule. Box and body control are otherwise below 0.70.
+    Spearman–Brown 0.72 [0.56, 0.81], overlap 0.11. Three more reach 0.5 to 0.6 and fail: W exit
+    acceleration (0.53), body-control entry speed (0.58) and speed kept (0.55). The other 14 are below 0.50.
   - **Invalid split in three drills.** Odd-vs-even Spearman ρ is negative in DL four-bag (entry speed −0.71, speed
-    kept −0.37), hoop (−0.42, −0.65) and wave (speed kept −0.57). Cuts in these drills alternate in kind, so the
-    halves differ systematically; the Spearman–Brown correction is not meaningful for ρ < 0 (values to −4.9). These
+    kept −0.37), hoop (−0.42, −0.65) and wave (speed kept −0.57). Cut position matters in these drills (see the post hoc cut-index
+    profile below), so the halves differ systematically; the Spearman–Brown correction is not meaningful for ρ < 0 (values to −4.9). These
     cells are "split not valid", not "inconsistent". By the pre-set rule they do not contain a consistent-and-new
     feature, but this check cannot support the explanation for them.
   - **Calibration (one cell, three features).** Split-half minus retest, day-demeaned: +0.53, +0.43, −0.14; the
@@ -467,3 +467,34 @@ Thresholds reuse Study 3b's (0.70, 0.50, 30 prospects); no new threshold is chos
   - **Reading.** The explanation is not extended to the 11 drills. It extends, weakly, to DB box and DL body control
     (no consistent-and-new feature). Four-bag, hoop, wave and five others remain unchecked. The one lead (W-drill
     entry speed) cannot be retested (3 prospects with two attempts) and is likely an upper bound.
+
+- **Post hoc: cut-index profile (`results/explore/split_half_cutindex.json`; aggregates only; added after seeing the
+  negative correlations; not a new test).** Mean feature value by cut index differs strongly within a drill. In the
+  four-bag drill, speed kept rises from 0.20 (cut 1) to 0.67 (cut 3) and entry speed from 1.6 to 2.6 yd/s over cuts
+  1 to 4. Cut counts also vary in wave (2 to 6 cuts, 35% odd), four-bag (2 to 7, 47% odd) and hoop (2 to 5, 34% odd),
+  so one extra detected cut moves cuts between halves. Both mechanisms make odd-vs-even a poor split there. In W and
+  box, 96 to 98% of prospects have 3 cuts, so the halves are cuts 1 and 3 against cut 2; body control always has 2
+  cuts, so the halves are cut 1 against cut 2. There the correlation measures consistency across different cuts.
+- **Marking rule (post hoc).** In the report and supplement, a cell-feature with Spearman ρ < 0 is marked
+  "split not valid" and its Spearman–Brown value is not shown. The four-bag drill, behind LightGBM's top feature,
+  is one of the invalid cases.
+
+## 2026-10-29: Correction to Study 3b (code bug; results change)
+
+- **Bug.** `explore_rr.cell()` built the retest pairs from per-trace features without turning NaN into null.
+  Traces with no cuts have NaN cut features, and Polars `drop_nulls` keeps NaN, so those attempts entered the retest
+  as tied extreme ranks. Found when Study 3d recomputed the OL pass-rush-drop retest (3b: 0.278, 0.024, −0.140 on 118
+  pairs; 3d: 0.115, −0.128, 0.033 on 65 pairs). Only the three cut features can be NaN in the 40 and the cells
+  checked; the 40 traces have no NaN, so Study 3 (E2) is unchanged.
+- **Fix.** `cell()` now converts NaN to null before building pairs. No threshold or definition changed. Study 3b was
+  rerun once (`results/explore/reliability_overlap.json`).
+- **Effect.**
+  - Cut-feature retests need 30 pairs with at least one cut in both attempts. DB backpedal-45 and DL pass-rush no
+    longer meet it, nor does DL short-zone breaks. Only OL pass-rush drop keeps its three (now 0.115, −0.128, 0.033).
+  - Feature pairs with both measures: 96 to 87. Classes: unreliable-and-new 79 to 71, unreliable-and-redundant 5 to 4;
+    reliable-and-redundant 8 and reliable-and-new 4 are unchanged. Retest-vs-overlap Spearman 0.313 to 0.401.
+  - The four 3c leads (backpedal-45 duration, path efficiency, peak deceleration; TE gauntlet duration) and their
+    retests are unchanged, as are 3c's results.
+  - No study drill has a cut-feature retest. Retest exists for the non-cut features of the 40, DL pass-rush and DB
+    backpedal-45 only.
+- **Documents corrected:** figure 5 and its alt text, the course report and supplement, the Phase 8 report, README.

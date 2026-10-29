@@ -1,0 +1,345 @@
+{
+  "note": "POST HOC, descriptive, aggregates only (DECISIONS 2026-10-29).",
+  "cells": {
+    "DL|FRONT_START_WAVE_DRILL_AND_LATERAL_REACTION": {
+      "prospects": 95,
+      "cut_count_distribution": {
+        "2": 1,
+        "3": 4,
+        "4": 60,
+        "5": 29,
+        "6": 1
+      },
+      "share_odd_cut_count": 0.347,
+      "mean_by_cut_index": {
+        "1": {
+          "n": 95,
+          "cut_entry_speed": 2.387,
+          "cut_speed_kept": 0.205,
+          "cut_exit_accel": 5.566
+        },
+        "2": {
+          "n": 95,
+          "cut_entry_speed": 3.248,
+          "cut_speed_kept": 0.108,
+          "cut_exit_accel": 5.84
+        },
+        "3": {
+          "n": 94,
+          "cut_entry_speed": 2.896,
+          "cut_speed_kept": 0.204,
+          "cut_exit_accel": 5.258
+        },
+        "4": {
+          "n": 90,
+          "cut_entry_speed": 2.974,
+          "cut_speed_kept": 0.506,
+          "cut_exit_accel": 4.672
+        },
+        "5": {
+          "n": 30,
+          "cut_entry_speed": 3.321,
+          "cut_speed_kept": 0.716,
+          "cut_exit_accel": 4.327
+        },
+        "6": {
+          "n": 1,
+          "cut_entry_speed": 3.77,
+          "cut_speed_kept": 0.833,
+          "cut_exit_accel": 4.567
+        }
+      }
+    },
+    "DL|FOUR_BAG_AGILITY_DRILL": {
+      "prospects": 96,
+      "cut_count_distribution": {
+        "2": 1,
+        "3": 28,
+        "4": 46,
+        "5": 16,
+        "6": 4,
+        "7": 1
+      },
+      "share_odd_cut_count": 0.469,
+      "mean_by_cut_index": {
+        "1": {
+          "n": 96,
+          "cut_entry_speed": 1.616,
+          "cut_speed_kept": 0.198,
+          "cut_exit_accel": 3.556
+        },
+        "2": {
+          "n": 96,
+          "cut_entry_speed": 1.793,
+          "cut_speed_kept": 0.382,
+          "cut_exit_accel": 3.008
+        },
+        "3": {
+          "n": 95,
+          "cut_entry_speed": 1.998,
+          "cut_speed_kept": 0.667,
+          "cut_exit_accel": 3.567
+        },
+        "4": {
+          "n": 67,
+          "cut_entry_speed": 2.608,
+          "cut_speed_kept": 0.635,
+          "cut_exit_accel": 4.385
+        },
+        "5": {
+          "n": 21,
+          "cut_entry_speed": 2.673,
+          "cut_speed_kept": 0.63,
+          "cut_exit_accel": 4.424
+        },
+        "6": {
+          "n": 5,
+          "cut_entry_speed": 2.814,
+          "cut_speed_kept": 0.61,
+          "cut_exit_accel": 4.769
+        }
+      }
+    },
+    "DL|RUN_THE_HOOP_DRILL": {
+      "prospects": 93,
+      "cut_count_distribution": {
+        "2": 3,
+        "3": 25,
+        "4": 58,
+        "5": 7
+      },
+      "share_odd_cut_count": 0.344,
+      "mean_by_cut_index": {
+        "1": {
+          "n": 93,
+          "cut_entry_speed": 3.315,
+          "cut_speed_kept": 0.769,
+          "cut_exit_accel": 1.866
+        },
+        "2": {
+          "n": 93,
+          "cut_entry_speed": 3.328,
+          "cut_speed_kept": 0.744,
+          "cut_exit_accel": 1.56
+        },
+        "3": {
+          "n": 90,
+          "cut_entry_speed": 3.183,
+          "cut_speed_kept": 0.866,
+          "cut_exit_accel": 2.884
+        },
+        "4": {
+          "n": 65,
+          "cut_entry_speed": 4.026,
+          "cut_speed_kept": 0.848,
+          "cut_exit_accel": 3.344
+        },
+        "5": {
+          "n": 7,
+          "cut_entry_speed": 4.042,
+          "cut_speed_kept": 0.823,
+          "cut_exit_accel": 2.947
+        }
+      }
+    },
+    "DL|BODY_CONTROL_DRILL": {
+      "prospects": 68,
+      "cut_count_distribution": {
+        "2": 68
+      },
+      "share_odd_cut_count": 0.0,
+      "mean_by_cut_index": {
+        "1": {
+          "n": 68,
+          "cut_entry_speed": 3.285,
+          "cut_speed_kept": 0.478,
+          "cut_exit_accel": 3.817
+        },
+        "2": {
+          "n": 68,
+          "cut_entry_speed": 3.259,
+          "cut_speed_kept": 0.807,
+          "cut_exit_accel": 4.545
+        }
+      }
+    },
+    "DL|RUN_AND_CLUB_DRILL": {
+      "prospects": 13,
+      "cut_count_distribution": {
+        "2": 11,
+        "3": 2
+      },
+      "share_odd_cut_count": 0.154,
+      "mean_by_cut_index": {
+        "1": {
+          "n": 13,
+          "cut_entry_speed": 1.644,
+          "cut_speed_kept": 0.485,
+          "cut_exit_accel": 3.703
+        },
+        "2": {
+          "n": 13,
+          "cut_entry_speed": 2.937,
+          "cut_speed_kept": 0.407,
+          "cut_exit_accel": 4.434
+        },
+        "3": {
+          "n": 2,
+          "cut_entry_speed": 3.071,
+          "cut_speed_kept": 0.384,
+          "cut_exit_accel": 2.454
+        }
+      }
+    },
+    "DB|BACK_PEDAL_AND_90_DEGREE_BREAK_TO_BALL": {
+      "prospects": 2,
+      "cut_count_distribution": {
+        "2": 2
+      },
+      "share_odd_cut_count": 0.0,
+      "mean_by_cut_index": {
+        "1": {
+          "n": 2,
+          "cut_entry_speed": 2.175,
+          "cut_speed_kept": 0.628,
+          "cut_exit_accel": 3.242
+        },
+        "2": {
+          "n": 2,
+          "cut_entry_speed": 3.935,
+          "cut_speed_kept": 0.809,
+          "cut_exit_accel": 4.508
+        }
+      }
+    },
+    "DB|W_DRILL": {
+      "prospects": 106,
+      "cut_count_distribution": {
+        "2": 3,
+        "3": 101,
+        "4": 1,
+        "5": 1
+      },
+      "share_odd_cut_count": 0.962,
+      "mean_by_cut_index": {
+        "1": {
+          "n": 106,
+          "cut_entry_speed": 2.414,
+          "cut_speed_kept": 0.575,
+          "cut_exit_accel": 3.408
+        },
+        "2": {
+          "n": 106,
+          "cut_entry_speed": 2.651,
+          "cut_speed_kept": 0.382,
+          "cut_exit_accel": 3.228
+        },
+        "3": {
+          "n": 103,
+          "cut_entry_speed": 2.249,
+          "cut_speed_kept": 0.673,
+          "cut_exit_accel": 5.28
+        },
+        "4": {
+          "n": 2,
+          "cut_entry_speed": 2.48,
+          "cut_speed_kept": 0.673,
+          "cut_exit_accel": 3.417
+        },
+        "5": {
+          "n": 1,
+          "cut_entry_speed": 2.337,
+          "cut_speed_kept": 0.73,
+          "cut_exit_accel": 6.117
+        }
+      }
+    },
+    "DB|BOX_DRILL": {
+      "prospects": 107,
+      "cut_count_distribution": {
+        "2": 1,
+        "3": 104,
+        "4": 1,
+        "5": 1
+      },
+      "share_odd_cut_count": 0.981,
+      "mean_by_cut_index": {
+        "1": {
+          "n": 107,
+          "cut_entry_speed": 2.592,
+          "cut_speed_kept": 0.609,
+          "cut_exit_accel": 4.761
+        },
+        "2": {
+          "n": 107,
+          "cut_entry_speed": 3.685,
+          "cut_speed_kept": 0.451,
+          "cut_exit_accel": 3.692
+        },
+        "3": {
+          "n": 106,
+          "cut_entry_speed": 3.182,
+          "cut_speed_kept": 0.654,
+          "cut_exit_accel": 5.092
+        },
+        "4": {
+          "n": 2,
+          "cut_entry_speed": 3.495,
+          "cut_speed_kept": 0.687,
+          "cut_exit_accel": 4.367
+        },
+        "5": {
+          "n": 1,
+          "cut_entry_speed": 3.667,
+          "cut_speed_kept": 0.602,
+          "cut_exit_accel": 5.417
+        }
+      }
+    },
+    "DB|GAUNTLET_DRILL": {
+      "prospects": 0
+    },
+    "DB|TERYL_AUSTIN_DRILL_1": {
+      "prospects": 4,
+      "cut_count_distribution": {
+        "2": 4
+      },
+      "share_odd_cut_count": 0.0,
+      "mean_by_cut_index": {
+        "1": {
+          "n": 4,
+          "cut_entry_speed": 1.166,
+          "cut_speed_kept": 0.537,
+          "cut_exit_accel": 2.9
+        },
+        "2": {
+          "n": 4,
+          "cut_entry_speed": 3.636,
+          "cut_speed_kept": 0.434,
+          "cut_exit_accel": 6.075
+        }
+      }
+    },
+    "DB|TERYL_AUSTIN_DRILL_2": {
+      "prospects": 12,
+      "cut_count_distribution": {
+        "2": 12
+      },
+      "share_odd_cut_count": 0.0,
+      "mean_by_cut_index": {
+        "1": {
+          "n": 12,
+          "cut_entry_speed": 2.853,
+          "cut_speed_kept": 0.808,
+          "cut_exit_accel": 2.825
+        },
+        "2": {
+          "n": 12,
+          "cut_entry_speed": 3.304,
+          "cut_speed_kept": 0.113,
+          "cut_exit_accel": 7.307
+        }
+      }
+    }
+  }
+}

@@ -111,6 +111,43 @@ def retest(cuts: pl.DataFrame) -> dict:
     return out
 
 
+def cut_index_profile(cuts: pl.DataFrame) -> dict:
+    """Post hoc, descriptive, aggregates only (DECISIONS 2026-10-29): for the cell's first attempt with >= 2 cuts,
+    the distribution of cut counts and the mean of each feature by cut index."""
+    c = cuts.drop_nulls("k")
+    n = c.group_by("nfl_id", "attempt").agg(pl.len().alias("n"))
+    first = n.filter(pl.col("n") >= 2).sort("nfl_id", "attempt").group_by("nfl_id").first()
+    if first.height == 0:
+        return dict(prospects=0)
+    c = c.join(first.select("nfl_id", "attempt", "n"), on=["nfl_id", "attempt"])
+    counts = first["n"].value_counts().sort("n")
+    return dict(prospects=first.height, cut_count_distribution={int(a): int(b) for a, b in counts.iter_rows()},
+                share_odd_cut_count=round(float((first["n"] % 2 == 1).mean()), 3),
+                mean_by_cut_index=_by_index(c))
+
+
+def _by_index(c: pl.DataFrame) -> dict:
+    g = (c.filter(pl.col("k") < 6).group_by("k").agg(pl.len().alias("n"), *[pl.col(f).mean() for f in CUT]).sort("k"))
+    return {int(r["k"]) + 1: dict(n=int(r["n"]), **{f: round(float(r[f]), 3) for f in CUT}) for r in g.iter_rows(named=True)}
+
+
+def main_cut_index() -> None:
+    sealed = list(sealed_ids())
+    pos = io.combine_results().filter(~pl.col("nfl_id").is_in(sealed)).select("nfl_id", "combine_position")
+    drills = [d for _, d in PRIMARY]
+    T = io.combine_tracking().filter(pl.col("drill_name").is_in(drills) & ~pl.col("nfl_id").is_in(sealed)).join(pos, on="nfl_id")
+    T = T.filter(pl.struct("combine_position", "drill_name").is_in([dict(combine_position=p, drill_name=d) for p, d in PRIMARY]))
+    meta = T.select("event_id", "combine_position", "drill_name").unique()
+    parts = T.partition_by("event_id")
+    del T
+    cuts = pl.concat(Parallel(n_jobs=14)(delayed(traces)(pl.concat(parts[i::14])) for i in range(14))).join(meta, on="event_id")
+    res = {f"{p}|{d}": cut_index_profile(cuts.filter((pl.col("combine_position") == p) & (pl.col("drill_name") == d)))
+           for p, d in PRIMARY}
+    (OUT / "split_half_cutindex.json").write_text(json.dumps(
+        dict(note="POST HOC, descriptive, aggregates only (DECISIONS 2026-10-29).", cells=res), indent=2))
+    print(json.dumps(res, indent=1))
+
+
 def main() -> None:
     t0 = time.time()
     rng = np.random.default_rng(io.config()["seed"])
@@ -171,4 +208,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main_cut_index() if "--cut-index" in sys.argv else main()

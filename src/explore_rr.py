@@ -39,6 +39,9 @@ def player_values(tr: pl.DataFrame, drill: str) -> pl.DataFrame:
 
 
 def cell(tr: pl.DataFrame, c: pl.DataFrame, rng: np.random.Generator) -> dict:
+    # Undefined features are NaN (e.g. no cuts). Turn them into nulls first, so retest pairs drop them
+    # (fixed 2026-10-29; before, zero-cut attempts entered the retest as tied extreme ranks).
+    tr = tr.with_columns([pl.col(c_).fill_nan(None) for c_ in FEATURES])
     pv = player_values(tr, tr["drill_name"][0]).join(c, on="nfl_id")
     two = (tr.sort("nfl_id", "attempt").group_by("nfl_id", maintain_order=True).head(2)
              .with_columns(pl.int_range(pl.len()).over("nfl_id").alias("k")))

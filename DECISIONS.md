@@ -410,3 +410,7 @@ Output: `results/explore/feedback.json` (aggregates only). Code: `src/explore_fe
     first step −0.026 (3 of 10); DB break acceleration +0.0355 (7 of 10).
   - **E.** CV+ 80% width SD across prospects is 5% to 9% of the mean in all 15 cells. Spearman(width, |error|)
     ranges from −0.15 to −0.05, so it is negative in every cell.
+  - **Count (added 2026-10-29, from `feedback.json`, no new run).** Study 4 has 31 tracking contrasts: A tracking
+    gains 5, B class cells 15, C raw / scaled / difference 6, and D 5. The 5 draft-value contrasts are not counted.
+    Two meet the per-contrast rule: A, DL first step without draft position (+0.017, 9/10); and a B cell, DL get-off
+    in the 2025 class (+0.039, 9/10). The 2023 and 2024 get-off cells are negative, so B's across-class rule still fails.

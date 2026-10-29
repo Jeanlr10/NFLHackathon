@@ -185,12 +185,11 @@ Study~3b measures two things for every position--drill pair.
 Study~3c checks whether drill setup, rather than the athlete, explains the features that looked reliable and new.
 
 Study~4 uses only the training prospects of Studies~1 and~2, with the same CV folds.
-It has four checks.
-First, it drops draft pick and the undrafted flag from the baseline ($B_{nd}$).
-Second, it splits the $B{+}C$ gain by draft class.
-Third, it tests movement shape. Each trace is rescaled to unit duration $T$ and unit path length $L$, so speeds become $sT/L$ and accelerations $aT^2/L$.
+It drops draft pick and the undrafted flag from the baseline ($B_{nd}$), splits the gain by draft class, and rebuilds outcomes from the rookie season.
+
+It also tests movement shape.
+Each trace is rescaled to unit duration $T$ and unit path length $L$, so speeds become $sT/L$ and accelerations $aT^2/L$.
 A composite of these scaled change-of-direction features replaces the raw one.
-Fourth, it rebuilds each outcome from the rookie season only.
 A gain counts as consistent if its mean is positive and it is positive in at least 8 of 10 repeats.
 
 \section{Experiments}
@@ -245,6 +244,7 @@ We treat it as likely chance.
 CV+ intervals were close to their targets (Table~\ref{tab:conf}).
 Abstention failed in both studies.
 In Study~1, the training-CV threshold abstained on none of the 18 test prospects, because full-training intervals are narrower than fold intervals.
+
 CV+ widths barely varied: their spread across prospects was 5--9\% of the mean width in every model.
 The Spearman correlation between interval width and absolute error was negative in all 15 model--outcome cells of training CV.
 Thus the widest intervals belonged to prospects with \emph{smaller} errors.
@@ -300,6 +300,7 @@ In Study~3c, the combine day explained 78--96\% of their variance.
 Day and draft year gave the same share, so the differences were between years.
 The 2023 records also use a different event-ID format, so setup or recording may have changed; the data cannot tell these apart.
 Within a day, their retest fell to between $-0.02$ and 0.36.
+
 Thus no reliable, athlete-driven feature that is new relative to the stopwatch remains.
 A retest that pools years can overstate reliability.
 
@@ -319,6 +320,7 @@ Draft position added nothing in CV: including it changed $R^2$ by $-0.021$ to $+
 Without draft position, the composites and missing-drill flags gained $+0.017$ for DL first-step acceleration, positive in 9 of 10 repeats.
 The same set with draft position gained $+0.011$ in CV and then lost on test, mostly through the flags.
 The model's $R^2$ was also still $-0.010$, below predicting the mean.
+
 Of 31 tracking contrasts in Study~4, two met the consistency rule.
 The other was DL get-off time in the 2025 class only; the 2023 and 2024 classes were negative.
 By draft class, the DL first-step gain was positive in all three classes but never in 8 of 10 repeats.
@@ -350,7 +352,8 @@ The data cover three draft classes, and the 2025 class has one NFL season.
 The outcomes are movement measures, not measures of player value.
 We used a single seed (2027) by design.
 The exploratory studies have no sealed test set, and we report them as exploratory.
-Study~4 was added after both test sets were used, so its one positive check (DL without draft position) has no test confirmation.
+
+Study~4 was added after both test sets were used, so its two consistent contrasts have no test confirmation.
 Of the 14 drills in Studies~1 and~2, only three had repeat attempts: the 40, the DL pass-rush, and the DB backpedal-45.
 The other 11, including the four-bag drill behind LightGBM's top feature, were run once per prospect.
 For those drills, the explanation is an inference from the drills that could be checked.

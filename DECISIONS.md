@@ -449,3 +449,21 @@ Thresholds reuse Study 3b's (0.70, 0.50, 30 prospects); no new threshold is chos
   - A consistent-and-new feature is a lead. It is reported as such, not as evidence the studies missed a signal.
   - If split-half exceeds retest by more than 0.30 in most calibration cell-features, then "consistent" in a
     single-attempt drill is weak evidence of reliability across attempts. The writeup will say so.
+- **Result (`results/explore/split_half.json`; run once, no code or threshold changes after seeing it; training of nothing, descriptive).**
+  - **Coverage: 6 of the 11 single-attempt drills were testable.** DL wave, four-bag, hoop, body control; DB W, box.
+    The other 5 had too few traces with at least 2 cuts (30 needed): DL run-and-club 13, DB backpedal-90 2,
+    gauntlet 0, TA1 4, TA2 12. In the calibration set, only OL pass-rush drop was testable (75 prospects).
+  - **Consistent and new: one cell-feature of 18 testable.** DB W-drill `cut_entry_speed`: day-demeaned
+    Spearman–Brown 0.72 [0.56, 0.81], overlap 0.11. Two more W/body-control features reach 0.5 to 0.6 but fail the
+    CI rule. Box and body control are otherwise below 0.70.
+  - **Invalid split in three drills.** Odd-vs-even Spearman ρ is negative in DL four-bag (entry speed −0.71, speed
+    kept −0.37), hoop (−0.42, −0.65) and wave (speed kept −0.57). Cuts in these drills alternate in kind, so the
+    halves differ systematically; the Spearman–Brown correction is not meaningful for ρ < 0 (values to −4.9). These
+    cells are "split not valid", not "inconsistent". By the pre-set rule they do not contain a consistent-and-new
+    feature, but this check cannot support the explanation for them.
+  - **Calibration (one cell, three features).** Split-half minus retest, day-demeaned: +0.53, +0.43, −0.14; the
+    pre-set trigger (most gaps > 0.30) is met. Within-attempt consistency can overstate consistency across attempts:
+    OL pass-rush drop `cut_entry_speed` is 0.63 split-half but 0.11 retest.
+  - **Reading.** The explanation is not extended to the 11 drills. It extends, weakly, to DB box and DL body control
+    (no consistent-and-new feature). Four-bag, hoop, wave and five others remain unchecked. The one lead (W-drill
+    entry speed) cannot be retested (3 prospects with two attempts) and is likely an upper bound.

@@ -218,11 +218,18 @@ Repeat SDs are not CIs, and there is no multiplicity correction.
 | Tracking without draft, B_nd+C vs B_nd | **+0.017 (9/10)** | −0.006 (2/10) |
 | Rookie season only, B+C vs B | −0.026 (3/10) | +0.0355 (7/10) |
 | By class 2023 / 2024 / 2025, B+C vs B | +0.018 (7) / +0.003 (7) / +0.013 (6) | −0.009 (3) / −0.005 (3) / +0.012 (5) |
+| Raw CoD composite, B+CoD vs B | +0.002 (4/10) | +0.0025 (5/10) |
+| Scaled CoD composite vs B | +0.0047 (6/10) | +0.0034 (7/10) |
 | Scaled minus raw CoD composite | +0.003 (5/10) | +0.001 (6/10) |
 
 - **Draft position** added nothing in CV for any outcome (R² change −0.021 to +0.005).
-- **One check meets the rule:** DL first step without draft position, +0.017. That model's R² is still −0.010.
-  It has no test confirmation, because Study 4 came after the test runs.
+- **Movement transfer (the feedback's hypothesis):** the CoD composite over B (which holds the 40 and 10-yd split)
+  gains +0.002 (DL) and +0.0025 (DB); scaled, +0.0047 and +0.0034. None is consistent. This matches the Study 1
+  CoD family permutation test (Holm p 0.72).
+- **2 of 31 tracking contrasts meet the rule.** (1) DL first step without draft position, +0.017 (9/10). That set
+  includes the missing-drill flags, which drove the Study 1 test loss; its R² is still −0.010. (2) DL get-off in the
+  2025 class only (+0.039, 9/10); 2023 and 2024 are negative. Neither has a test, because Study 4 came after the test runs.
+- **Shape caveat:** T is the whole trace, including pre-onset standing time, which Study 3c tied to setup.
 - **Shape:** time- and distance-scaled CoD features (speed × T/L, acceleration × T²/L) correlate with the raw
   composite at ρ 0.71 (DL) and 0.78 (DB), and add nothing over it.
 - **Rookie window:** keeps 58 of 70 DL and 51 of 57 DB prospects for the tracking outcomes. DL first-step

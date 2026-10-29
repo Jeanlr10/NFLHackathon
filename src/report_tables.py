@@ -159,6 +159,8 @@ def feedback_tables() -> None:
             out[f"Draft class {y}, $B{{+}}C$ vs.\\ $B$"] = g(b[y]["gain"]) + (f", $n={b[y]['n']}$" if with_n else "")
         c = r["C_scaled_cod"]
         if c["outcome"] == o:
+            out["Raw change-of-direction composite, $B{+}$CoD vs.\\ $B$"] = g(c["gain_raw"])
+            out["Scaled change-of-direction composite vs.\\ $B$"] = g(c["gain_scaled"])
             out["Scaled minus raw change-of-direction composite"] = g(c["scaled_minus_raw"])
         return out
 

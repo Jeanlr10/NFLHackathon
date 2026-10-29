@@ -5,7 +5,7 @@
 %   Date:        2026-10-29
 %   Status:      Draft
 %   Owner role:  Author (Jean-Luc Robitaille)
-%   Applies to:  Analysis code at commit 6f8556c; course submission due mid-December 2026
+%   Applies to:  Analysis code at commit 1047bcf (Study 4), tables from src/report_tables.py in the commit of this revision; course submission due mid-December 2026
 %   Citations:   keys from /refs.bib; printed in IEEE style (biblatex, style=ieee)
 %   Build:       latexmk -pdf report.tex   (needs biber and biblatex-ieee)
 %   Supplement:  supplement.tex (BDB-DOC-007); review: review-record.md (BDB-DOC-008); terms: docs/glossary.md
@@ -71,6 +71,7 @@ Our contributions are as follows.
 \item \textbf{Two pre-registered tests with sealed test sets.} Study~1 uses defensive linemen (DL), and Study~2 uses defensive backs (DB). Both are null, and Study~2 replicates Study~1.
 \item \textbf{An explanation of the nulls, where it can be tested.} Across 96 drill--feature pairs with repeat attempts, features that repeat duplicate stopwatch times, and the rest are mostly noise. Only 3 of the 14 drills in the two studies have repeat attempts.
 \item \textbf{A pitfall in reliability checks.} Four features first appeared reliable and new. Each one reflected differences between years, in drill setup or recording, not the athlete.
+\item \textbf{A direct test of movement transfer.} Braking-to-reacceleration features, raw or scaled for time and distance, added nothing to straight-line speed and stopwatch times (exploratory, Study~4).
 \item \textbf{Uncertainty results at small $n$.} CV+ intervals were close to calibrated, but wide intervals marked the \emph{easier} prospects, so abstention made the kept predictions worse.
 \end{itemize}
 
@@ -308,12 +309,19 @@ For career starts per season, it was $-0.001$ (Holm $p=0.22$).
 
 \subsection{Feedback checks}
 Table~\ref{tab:fb} gives the Study~4 checks for the two acceleration outcomes; the supplement has every outcome.
+The feedback asked whether braking and reacceleration in drills predict early-play acceleration beyond straight-line speed and stopwatch times.
+The baseline already holds the 40 and 10-yard split, so the test is the change-of-direction composite against $B$.
+It gained $+0.002$ for DL first-step acceleration (4 of 10 repeats) and $+0.003$ for DB break acceleration (5 of 10).
+Scaled for time and distance, it gained $+0.005$ and $+0.003$, so movement shape added nothing either.
+This agrees with the Study~1 permutation test for the change-of-direction family (Holm $p=0.72$).
+
 Draft position added nothing in CV: including it changed $R^2$ by $-0.021$ to $+0.005$.
-Without draft position, tracking gained $+0.017$ for DL first-step acceleration, positive in 9 of 10 repeats.
-This meets the consistency rule, but the model's $R^2$ was still $-0.010$, below predicting the mean.
-No other outcome met the rule.
-By draft class, the DL gain was positive in all three classes but never in 8 of 10 repeats.
-Scaling the change-of-direction features for time and distance added $+0.003$ (DL) and $+0.001$ (DB), so the scaled shape features found no new information.
+Without draft position, the composites and missing-drill flags gained $+0.017$ for DL first-step acceleration, positive in 9 of 10 repeats.
+The same set with draft position gained $+0.011$ in CV and then lost on test, mostly through the flags.
+The model's $R^2$ was also still $-0.010$, below predicting the mean.
+Of 31 tracking contrasts in Study~4, two met the consistency rule.
+The other was DL get-off time in the 2025 class only; the 2023 and 2024 classes were negative.
+By draft class, the DL first-step gain was positive in all three classes but never in 8 of 10 repeats.
 The rookie window kept 58 of 70 DL prospects, and its first-step score was as reliable as the full window (0.95).
 It gave no consistent gain for any outcome.
 
@@ -346,6 +354,7 @@ Study~4 was added after both test sets were used, so its one positive check (DL 
 Of the 14 drills in Studies~1 and~2, only three had repeat attempts: the 40, the DL pass-rush, and the DB backpedal-45.
 The other 11, including the four-bag drill behind LightGBM's top feature, were run once per prospect.
 For those drills, the explanation is an inference from the drills that could be checked.
+The Study~4 scaling uses the whole trace duration, including standing time before movement, which partly reflects setup.
 
 \section{Conclusion}
 Combine drill tracking, in its current form, measures what the stopwatch measures.

@@ -5,7 +5,7 @@ Revision: 0.3
 Date: 2026-10-29  
 Status: Draft  
 Owner role: Author (Jean-Luc Robitaille)  
-Applies to: NFL Big Data Bowl 2027 / CSCE 883 project documents; analysis code at commit 6f8556c
+Applies to: NFL Big Data Bowl 2027 / CSCE 883 project documents; analysis code at commit 1047bcf
 
 ## 1. Purpose
 

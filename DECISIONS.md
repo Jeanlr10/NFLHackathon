@@ -414,3 +414,38 @@ Output: `results/explore/feedback.json` (aggregates only). Code: `src/explore_fe
     gains 5, B class cells 15, C raw / scaled / difference 6, and D 5. The 5 draft-value contrasts are not counted.
     Two meet the per-contrast rule: A, DL first step without draft position (+0.017, 9/10); and a B cell, DL get-off
     in the 2025 class (+0.039, 9/10). The 2023 and 2024 get-off cells are negative, so B's across-class rule still fails.
+
+## 2026-10-29: Exploratory Study 3d "Split-half consistency in single-attempt drills" (pre-specified before running)
+
+Owner's request after Study 4. **Exploratory and descriptive**: no outcome is used.
+Study 3b could measure test-retest reliability for only 3 of the 14 study drills, because the others were run
+once per prospect. Study 3d asks whether the per-cut features are consistent *within* one attempt.
+Code `src/explore_split.py`; output `results/explore/split_half.json`. Same population as 3b: non-sealed
+prospects of each position, with the 33 sealed test prospects excluded. Same trace and cut code (`src/features.py`).
+Thresholds reuse Study 3b's (0.70, 0.50, 30 prospects); no new threshold is chosen.
+
+- **Cells.**
+  - Primary: the 11 single-attempt study drills, DL wave, four-bag, hoop, body control, club;
+    DB backpedal-90, W, box, gauntlet, TA1, TA2.
+  - Calibration: the 4 Study 3b cells with a cut-feature retest: DB backpedal-45, DL pass-rush,
+    DL short-zone breaks, OL pass-rush drop.
+- **Features.** The three per-cut features, with the `features.py` definitions per cut: `cut_entry_speed`,
+  `cut_speed_kept`, `cut_exit_accel`. The other seven features are one value per trace and cannot be split;
+  Study 3d does not cover them.
+- **Data per prospect.** The first attempt (lowest attempt number) with at least 2 cuts. Cuts in time order are
+  split odd (1st, 3rd, …) vs even (2nd, 4th, …). Each half's value is the mean over its cuts.
+  A sanity check asserts that the per-cut mean equals the trace feature.
+- **Statistic.** Spearman ρ between halves across prospects, Spearman–Brown corrected (2ρ / (1 + ρ)).
+  Bootstrap 95% CI from 1,000 draws of prospects. A cell-feature needs at least 30 prospects; fewer is "not testable".
+  - **Primary: day-demeaned.** Subtract each combine day's mean from each half, within the cell. Day = date of
+    the trace's first frame (Study 3c).
+  - Also reported: raw (not demeaned).
+- **Overlap.** Reused from Study 3b for the same cell and feature (`reliability_overlap.json`).
+- **Classes.** Consistent: day-demeaned corrected value ≥ 0.70 and CI lower bound ≥ 0.50. New: overlap < 0.50.
+- **Calibration.** In the 4 calibration cells, report split-half (day-demeaned) next to the 3b retest and the
+  day-demeaned retest. Split-half shares the attempt's conditions, so it is expected to be an upper bound on retest.
+- **Reading rule, fixed now.**
+  - The explanation of the nulls extends to a single-attempt cell if no feature there is consistent and new.
+  - A consistent-and-new feature is a lead. It is reported as such, not as evidence the studies missed a signal.
+  - If split-half exceeds retest by more than 0.30 in most calibration cell-features, then "consistent" in a
+    single-attempt drill is weak evidence of reliability across attempts. The writeup will say so.

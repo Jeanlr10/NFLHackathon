@@ -50,7 +50,7 @@ plus a bold lead-in label. The abstract exception stands.
 
 | Affected text | Reason | Approver | Review date |
 | --- | --- | --- | --- |
-| Abstract: one paragraph of 10 sentences | Workshop papers use a single-paragraph abstract | Pending owner | 2026-10-17 |
+| Abstract: one paragraph of 10 sentences | Workshop papers use a single-paragraph abstract | Owner, 2026-10-29 (keep as is; no Study 4 sentence) | 2026-10-29 |
 | Reference list format | IEEE style for a formal paper (ADS Section 6.5) | Owner request, 2026-10-16 | 2026-10-17 |
 | Document control in the `.tex` source comments, not the printed PDF | Course paper format | Pending owner | 2026-10-17 |
 | Contribution statement discloses AI assistance | Accuracy of authorship; the owner should check it against the course policy on AI tools | Pending owner | 2026-10-17 |

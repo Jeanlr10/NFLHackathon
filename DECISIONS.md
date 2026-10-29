@@ -336,3 +336,61 @@ about one player each, and 2023 uses a different ID format. Code `src/explore_le
   84 unreliable, 8 reliable but redundant, 4 reliable only because of year effects.
 - **E1 wording.** "Almost exactly" (pooled R² 0.964 over five positions) became "closely", with the within-position
   overlap of peak speed with the 40 (|ρ| 0.78 to 0.97, Study 3b). No within-position R² was computed.
+
+## 2026-10-29: Exploratory Study 4 "Proposal feedback checks" (pre-specified before running)
+
+The instructor's proposal feedback arrived after both studies had run and both test sets were spent.
+Study 4 answers it with exploratory checks. **Nothing here is pre-registered or confirmatory.**
+The owner chose the checks on 2026-10-29 (A to D below). The owner rejected the first spec of check C because it
+was redundant with the baseline, and approved the spec below.
+
+**Common rules (A, C, D).**
+- Training prospects only (70 DL, 57 DB). The code asserts that no test prospect is read.
+- Use the same 10 × 5 `cv_folds` (seed 2027). Outcome scores are rebuilt per fold with `player_scores(fit_ids=…)`.
+  Run the elastic net on the Phase 4 grid with an inner 5-fold search. Every transform is fit on the training fold.
+- Metric: pooled out-of-fold R² per repeat against the fold training mean. ΔR² is paired within a repeat.
+  Report the mean, sd, min, max, and the number of repeats with ΔR² > 0.
+- Repeat SDs are not CIs, because the repeats share the same prospects. There is no multiplicity correction.
+- **Reading rule:** a gain counts as "consistent" if its mean is > 0 and it is > 0 in at least 8 of 10 repeats.
+  Otherwise it is a null.
+
+**A. Baseline without draft position.** `B_nd` = `B` minus `log_pick` and `undrafted`; the year dummies stay.
+Sets: `B`, `B_nd`, `B_nd+C` (with missing flags, like the primary `B+C`). Report R²(B) − R²(B_nd), the value of draft
+position, and the tracking gain R²(B_nd+C) − R²(B_nd). All outcomes, both studies.
+
+**B. Gain by draft class (descriptive).** Use the saved Phase 4 out-of-fold predictions (`oof_val.parquet`) for both
+studies, with elastic net `B+C` vs `B` and all outcomes. For each repeat and draft class, compute R² within the class,
+pooled over folds, against the fold training mean. Then compute ΔR². Report n per class, the mean ΔR², and the
+repeats > 0. With about 20 prospects per class, this is descriptive.
+**Consistent across classes** means ΔR² > 0 in at least 8 of 10 repeats in all three classes.
+
+**C. Raw vs time- and distance-scaled change-of-direction (CoD) features.**
+- Per trace, let T = trace duration (frames × 0.1 s, as for `duration`) and L = path length (sum of step distances).
+- Scale the features: `peak_decel` × T²/L, `cut_entry_speed` × T/L, `cut_exit_accel` × T²/L. `cut_speed_kept`
+  is already a ratio and is not changed. The scaled features are dimensionless, so they remove overall drill speed and size.
+- Scale per trace, then average over attempts as in `per_player`. Nothing is fit, so nothing can leak.
+- CoD drills are the pre-registered family: DL wave, four-bag, hoop, body control, club. DB uses W, box, TA1, TA2,
+  after the Phase 3 QA reassignment.
+- Arms: `B+CoD_raw` and `B+CoD_scaled`. Each is the baseline plus the first PC of that CoD feature set, built with the
+  `FamilyComposite` code and fit in the fold. There are no missing flags.
+- **Contrast:** R²(B+CoD_scaled) − R²(B+CoD_raw), paired. Each arm's gain over `B` is also reported.
+- Outcomes: DL `first_step_accel` (primary for this check) and DB `break_accel`.
+- Descriptive extra: Spearman between the raw and scaled composites, fit on all training prospects.
+
+**D. Rookie-season outcome window (sensitivity).**
+- Keep only plays with `season == draft_year`. Every other outcome rule is unchanged, including `min_plays`
+  (50 for the tracking outcomes, 1 for get-off and tackles).
+- Prospects without enough rookie plays drop out of that outcome only. The folds are not redrawn.
+- The 2025 class's rookie window is all of its data, so its scores change only through the role means and prior.
+- Sets: `B`, `B+C` (elastic net). All outcomes, both studies.
+- Report:
+  - n eligible by class;
+  - split-half reliability of the rookie score on training prospects: odd vs even `game_id`, role-adjusted on training
+    plays, at least 15 plays per half, Spearman-Brown, bootstrap 95% CI;
+  - Spearman between rookie and full-window scores, both fit on all training prospects.
+
+**E. Interval widths (no new run).** Describe, from `results/*/conformal_val.json`, the across-prospect SD of CV+
+width over its mean, and Spearman(width, |error|). Split-conformal width is constant within a fold, so its reported
+SD is fold-to-fold, not per-prospect. It is not used as evidence of varying width.
+
+Output: `results/explore/feedback.json` (aggregates only). Code: `src/explore_feedback.py`.

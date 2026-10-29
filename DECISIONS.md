@@ -394,3 +394,19 @@ width over its mean, and Spearman(width, |error|). Split-conformal width is cons
 SD is fold-to-fold, not per-prospect. It is not used as evidence of varying width.
 
 Output: `results/explore/feedback.json` (aggregates only). Code: `src/explore_feedback.py`.
+- **Result (`results/explore/feedback.json`; run once; baseline CV R² matches Phase 4 exactly).**
+  - **A.** Draft position added nothing in CV. R²(B) − R²(B_nd) ranged from −0.021 to +0.005; it was > 0 in 8 of 10
+    repeats only for DB break speed. Without draft position, the DL first-step tracking gain is +0.017 (sd 0.026),
+    > 0 in 9 of 10 repeats. This meets the reading rule. But R²(B_nd+C) is −0.010, so the model still does worse than
+    predicting the mean. No other outcome meets the rule.
+  - **B.** No outcome is consistent across classes. DL first-step ΔR² is positive in every class, at +0.018 / +0.003 /
+    +0.013 (2023 / 2024 / 2025, n 25 / 20 / 25), but only 7 / 7 / 6 repeats are > 0.
+  - **C.** Scaled minus raw: DL +0.003 (5 of 10 repeats > 0) and DB break acceleration +0.001 (6 of 10). Neither CoD
+    arm gains consistently over B. Raw and scaled composites correlate at ρ 0.71 (DL) and 0.78 (DB), so the
+    scaling changed the composite; it found no shape information.
+  - **D.** The rookie window keeps 58 of 70 DL prospects for first-step acceleration and 51 of 57 DB prospects for
+    the break outcomes. Rookie reliability: DL first step 0.95 [0.93, 0.98] (full window 0.96); DB tackles fall to
+    0.37 [−0.17, 0.66]. Rookie and full-window scores correlate at ρ 0.81 to 0.92. No gain is consistent: DL
+    first step −0.026 (3 of 10); DB break acceleration +0.036 (7 of 10).
+  - **E.** CV+ 80% width SD across prospects is 5% to 9% of the mean in all 15 cells. Spearman(width, |error|)
+    ranges from −0.15 to −0.05, so it is negative in every cell.

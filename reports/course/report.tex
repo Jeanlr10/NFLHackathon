@@ -70,7 +70,7 @@ A negative answer is also useful, because it says where the extra data does not 
 Our contributions are as follows.
 \begin{itemize}
 \item \textbf{Two pre-registered tests with sealed test sets.} Study~1 uses defensive linemen (DL), and Study~2 uses defensive backs (DB). Both are null, and Study~2 replicates Study~1.
-\item \textbf{An explanation of the nulls, where it can be tested.} Across 87 drill--feature pairs with repeat attempts, features that repeat duplicate stopwatch times, and the rest are mostly noise. Only 3 of the 14 drills in the two studies have repeat attempts, and none of them allows a retest of the cut features.
+\item \textbf{An explanation of the nulls, where it can be tested.} Across 87 drill--feature pairs with repeat attempts, features that repeat duplicate stopwatch times, and the rest are mostly noise. Only 3 of the 14 drills in the two studies have repeat attempts, and none of them feeds the change-of-direction features.
 \item \textbf{A pitfall in reliability checks.} Four features first appeared reliable and new. Each one reflected differences between years, in drill setup or recording, not the athlete.
 \item \textbf{A direct test of movement transfer.} Braking-to-reacceleration features, raw or scaled for time and distance, added nothing to straight-line speed and stopwatch times (exploratory, Study~4).
 \item \textbf{Uncertainty results at small $n$.} CV+ intervals were close to calibrated, but wide intervals marked the \emph{easier} prospects, so abstention made the kept predictions worse.
@@ -311,9 +311,10 @@ A retest that pools years can overstate reliability.
 
 \textbf{Single-attempt drills.} Study~3d tested the cut features of the 11 study drills with one attempt per prospect.
 Only 6 had 30 or more prospects with two or more cuts, and the supplement gives the full table.
-In four-bag, hoop, and wave, the odd and even cuts correlated negatively for most features, so the split was not valid.
+In four-bag and hoop, entry speed and speed kept correlated negatively between odd and even cuts. So did speed kept in wave.
+The split was not valid for those five features.
 Cuts differ by position in the sequence, and the number of detected cuts varies between prospects.
-In the other cells, only DB W-drill entry speed was consistent and new (corrected 0.72, 95\% CI $[0.56, 0.81]$; overlap 0.11).
+In the other cells, only DB W-drill entry speed was consistent and new (corrected 0.72, 95\% CI $[0.57, 0.82]$; overlap 0.11).
 
 We could not retest that feature, because only three W-drill prospects had two attempts.
 In one cell with both measures, the split-half value ran 0.43--0.53 above the retest for two of three features.
@@ -372,9 +373,9 @@ Study~4 was added after both test sets were used, so its two consistent contrast
 The Study~4 scaling uses the whole trace duration, including standing time before movement, which partly reflects setup.
 
 Of the 14 drills in Studies~1 and~2, only three had repeat attempts: the 40, the DL pass-rush, and the DB backpedal-45.
-Even for those, the cut features had too few usable pairs to retest.
+No change-of-direction drill in the two studies had enough repeat attempts for a retest (at most 8 prospects).
 The other 11, including the four-bag drill behind LightGBM's top feature, were run once per prospect.
-Study~3d checked six of them, and its split was not valid for four-bag, hoop, and most of wave.
+Study~3d checked six of them, and its split was not valid for four-bag, hoop, and one wave feature.
 For the rest, the explanation is an inference from the drills that could be checked.
 
 \section{Conclusion}

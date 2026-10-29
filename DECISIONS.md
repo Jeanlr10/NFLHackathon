@@ -454,7 +454,7 @@ Thresholds reuse Study 3b's (0.70, 0.50, 30 prospects); no new threshold is chos
     The other 5 had too few traces with at least 2 cuts (30 needed): DL run-and-club 13, DB backpedal-90 2,
     gauntlet 0, TA1 4, TA2 12. In the calibration set, only OL pass-rush drop was testable (75 prospects).
   - **Consistent and new: one cell-feature of 18 testable.** DB W-drill `cut_entry_speed`: day-demeaned
-    Spearman–Brown 0.72 [0.56, 0.81], overlap 0.11. Three more reach 0.5 to 0.6 and fail: W exit
+    Spearman–Brown 0.72 [0.57, 0.82], overlap 0.11. Three more reach 0.5 to 0.6 and fail: W exit
     acceleration (0.53), body-control entry speed (0.58) and speed kept (0.55). The other 14 are below 0.50.
   - **Invalid split in three drills.** Odd-vs-even Spearman ρ is negative in DL four-bag (entry speed −0.71, speed
     kept −0.37), hoop (−0.42, −0.65) and wave (speed kept −0.57). Cut position matters in these drills (see the post hoc cut-index
@@ -475,9 +475,12 @@ Thresholds reuse Study 3b's (0.70, 0.50, 30 prospects); no new threshold is chos
   so one extra detected cut moves cuts between halves. Both mechanisms make odd-vs-even a poor split there. In W and
   box, 96 to 98% of prospects have 3 cuts, so the halves are cuts 1 and 3 against cut 2; body control always has 2
   cuts, so the halves are cut 1 against cut 2. There the correlation measures consistency across different cuts.
-- **Marking rule (post hoc).** In the report and supplement, a cell-feature with Spearman ρ < 0 is marked
-  "split not valid" and its Spearman–Brown value is not shown. The four-bag drill, behind LightGBM's top feature,
-  is one of the invalid cases.
+- **Marking rule (post hoc; revised before write-up).** First wording: mark ρ < 0 as "split not valid". That
+  mislabels near-zero values (body-control exit acceleration −0.05, wave exit acceleration −0.08), whose corrected CIs
+  span 0 and give no evidence of a systematic odd/even difference. Final rule: a cell-feature is marked
+  "split not valid" when the upper bound of its day-demeaned corrected 95% CI is below 0; its Spearman–Brown value is
+  then not shown. Five features qualify: four-bag entry speed and speed kept, hoop entry speed and speed kept, wave
+  speed kept. The four-bag drill, behind LightGBM's top feature, is one of them.
 
 ## 2026-10-29: Correction to Study 3b (code bug; results change)
 
@@ -498,3 +501,16 @@ Thresholds reuse Study 3b's (0.70, 0.50, 30 prospects); no new threshold is chos
   - No study drill has a cut-feature retest. Retest exists for the non-cut features of the 40, DL pass-rush and DB
     backpedal-45 only.
 - **Documents corrected:** figure 5 and its alt text, the course report and supplement, the Phase 8 report, README.
+- **Sweep for the same NaN pattern (2026-10-29, after the fix).**
+  - `explore_leads.pairs()` and `explore.reliability()`: no NaN in the columns they use (leads) or in the 40 traces
+    (Study 3). Study 3c was rerun and is identical to the saved `leads.json`.
+  - `trial_groups.py` (the group trial that chose DL): uses its own five simple per-trace features, which cannot be
+    NaN, and `nan_policy="omit"`. Not affected; `group_trial.md` stands.
+  - `features.per_player` averages attempts with a mean that propagates NaN. In the frozen studies, a prospect with a
+    zero-cut attempt and a valid attempt in the same change-of-direction drill would lose that feature. Count: 0
+    prospects in Study 1 and 0 in Study 2 (the 36 and 39 such cases are in drills outside the studies' cut features).
+    Nothing in Studies 1 and 2 changed.
+  - Study 3d's rerun differed from its first run only in the third decimal of some bootstrap CIs, because its pairs
+    were built in unordered group-by order. The pairs are now sorted by prospect, the final run is reproducible
+    (two runs identical), and every 3d number in the documents is from it. Point estimates did not change.
+  - Test added: `tests/test_explore_rr.py`.

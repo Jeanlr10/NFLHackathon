@@ -146,7 +146,7 @@ SPLIT_DRILL = {"FRONT_START_WAVE_DRILL_AND_LATERAL_REACTION": "wave", "FOUR_BAG_
 
 
 def split_table() -> None:
-    """Study 3d. Cells with rho < 0 are marked 'split not valid' and show no Spearman-Brown value (DECISIONS)."""
+    """Study 3d. Features whose corrected CI upper bound is below 0 are marked 'split not valid' and show no Spearman-Brown value (DECISIONS)."""
     sh = json.loads((RES / "explore" / "split_half.json").read_text())["primary"]
     body = []
     for key, r in sh.items():
@@ -158,7 +158,7 @@ def split_table() -> None:
             continue
         for i, (k, v) in enumerate(r["features"].items()):
             d = v["day_demeaned"]
-            valid = d["rho"] >= 0
+            valid = d["sb_ci"][1] >= 0   # post hoc rule: CI upper bound below 0 means the split is not valid
             cls = ("split not valid" if not valid else "consistent, new" if v["consistent_and_new"]
                    else "consistent, redundant" if v["consistent"] else "not consistent")
             body.append(" & ".join([name if i == 0 else "", FEATURE[k.replace("cut_", "cut_")], str(d["n"]), f(d["rho"], 2),
@@ -167,7 +167,7 @@ def split_table() -> None:
         body.append("\\addlinespace[2pt]")
     head = ("\\toprule\nDrill & Feature & $n$ & $\\rho$ & Corrected & 95\\% CI & Overlap & Reading \\\\\n\\midrule\n")
     cap = ("\\caption{Study~3d: odd-vs-even cut split-half consistency, each half demeaned by combine day. "
-           "Corrected = Spearman--Brown. A negative $\\rho$ marks a split that is not valid (post hoc rule).}"
+           "Corrected = Spearman--Brown. A split is not valid when the upper bound of the corrected CI is below 0 (post hoc rule).}"
            "\\label{tab:split}\\\\\n")
     lt = ["\\begin{longtable}{llrrrlrl}", cap + head + "\\endfirsthead", head + "\\endhead", *body[:-1],
           "\\bottomrule", "\\end{longtable}"]

@@ -5,8 +5,8 @@ Does 10 Hz Combine drill tracking predict in-game NFL movement beyond draft pick
 **Answer:** no, in two pre-registered studies (defensive line, defensive backs).
 Exploratory follow-ups explain why, for the drills that could be checked. Tracking reproduces the stopwatch closely
 (pooled R² 0.96 for the 40). Its extra information does not repeat between a prospect's attempts, once year-to-year
-differences are removed. Only 3 of the 14 drills in the two studies have repeat attempts, and their cut features cannot be retested.
-A split-half check covers 6 of the other 11 drills; its split is not valid for four-bag, hoop and most of wave.
+differences are removed. Only 3 of the 14 drills in the two studies have repeat attempts, and none feeds the change-of-direction features.
+A split-half check covers 6 of the other 11 drills; its split is not valid for four-bag, hoop and one wave feature.
 
 | Document | Content |
 | --- | --- |

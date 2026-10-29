@@ -85,7 +85,7 @@ def split_half(cuts: pl.DataFrame, rng) -> dict:
     for f in CUT:
         r = {}
         for name, hh in (("raw", h), ("day_demeaned", demean(h, [f]))):
-            w = hh.pivot(on="half", index="nfl_id", values=f).drop_nulls()
+            w = hh.pivot(on="half", index="nfl_id", values=f).drop_nulls().sort("nfl_id")   # fixed order: reproducible bootstrap
             if w.height < MIN_PAIRS or "1" not in w.columns:
                 r[name] = None
                 continue
@@ -104,7 +104,7 @@ def retest(cuts: pl.DataFrame) -> dict:
     for f in CUT:
         r = {}
         for name, t in (("raw", two), ("day_demeaned", demean(two.drop_nulls(f), [f]))):
-            w = t.pivot(on="k", index="nfl_id", values=f).drop_nulls()
+            w = t.pivot(on="k", index="nfl_id", values=f).drop_nulls().sort("nfl_id")
             r[name] = (dict(n=w.height, rho=round(rho(w["0"].to_numpy(), w["1"].to_numpy()), 3))
                        if "1" in w.columns and w.height >= MIN_PAIRS else None)
         out[f] = r

@@ -211,16 +211,16 @@ Pre-specified in `DECISIONS.md` (2026-10-29). Source: `results/explore/split_hal
 
 - **Coverage:** 6 of the 11 single-attempt drills have 30 or more prospects with 2+ cuts (wave, four-bag, hoop, body
   control, W, box). Run-and-club (13), backpedal-90 (2), gauntlet (0), TA1 (4) and TA2 (12) are not testable.
-- **Invalid splits:** odd-vs-even ρ is negative for most features of four-bag (−0.71, −0.36), hoop (−0.42, −0.65) and
-  wave (−0.57). Post hoc profile: feature values differ strongly by cut index, and cut counts vary (34% to 47% odd).
+- **Invalid splits (5 features, corrected CI upper bound below 0):** four-bag entry speed (ρ −0.71) and speed kept
+  (−0.36), hoop entry speed (−0.42) and speed kept (−0.65), wave speed kept (−0.57). Post hoc profile: feature values differ strongly by cut index, and cut counts vary (34% to 47% odd).
   Marked "split not valid"; four-bag is the drill behind LightGBM's top feature.
-- **One lead:** DB W-drill entry speed, day-demeaned corrected 0.72 [0.56, 0.81], overlap 0.11. Only 3 W-drill
+- **One lead:** DB W-drill entry speed, day-demeaned corrected 0.72 [0.57, 0.82], overlap 0.11. Only 3 W-drill
   prospects have two attempts, so it cannot be retested.
 - **Calibration (OL pass-rush drop, the only testable cell):** split-half exceeds retest by +0.53 and +0.43 for two of
   three features. Within-attempt consistency can overstate consistency across attempts.
 - **Reading:** the explanation is not extended to the single-attempt drills. Box and body control show no
-  consistent-and-new feature (weak support). Cut features of the 3 drills with repeat attempts also have no usable
-  retest (fewer than 30 pairs with a cut in both attempts).
+  consistent-and-new feature (weak support). No change-of-direction drill in Studies 1 and 2 has enough repeat
+  attempts for a retest (at most 8 prospects), so the "does not repeat" finding never reached those features.
 
 ## 8b. Proposal feedback checks (exploratory Study 4)
 

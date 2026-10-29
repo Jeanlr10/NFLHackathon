@@ -5,7 +5,8 @@ Does 10 Hz Combine drill tracking predict in-game NFL movement beyond draft pick
 **Answer:** no, in two pre-registered studies (defensive line, defensive backs).
 Exploratory follow-ups explain why, for the drills that could be checked. Tracking reproduces the stopwatch closely
 (pooled R² 0.96 for the 40). Its extra information does not repeat between a prospect's attempts, once year-to-year
-differences are removed. Only 3 of the 14 drills in the two studies have repeat attempts; the rest are unchecked.
+differences are removed. Only 3 of the 14 drills in the two studies have repeat attempts, and their cut features cannot be retested.
+A split-half check covers 6 of the other 11 drills; its split is not valid for four-bag, hoop and most of wave.
 
 | Document | Content |
 | --- | --- |
@@ -57,10 +58,12 @@ STUDY=db uv run python -m src.models   # results/db/models_val.json
 STUDY=db uv run python -m src.conformal
 STUDY=db uv run python -m src.evaluate # results/db/final.json
 
-# Exploratory Studies 3, 3b, 3c (all positions; exclude both studies' 33 test prospects)
+# Exploratory Studies 3, 3b, 3c, 3d (all positions; exclude both studies' 33 test prospects)
 uv run python -m src.explore           # results/explore/explore.json
 uv run python -m src.explore_rr        # results/explore/reliability_overlap.json
 uv run python -m src.explore_leads     # results/explore/leads.json
+uv run python -m src.explore_split     # Study 3d: results/explore/split_half.json
+uv run python -m src.explore_split --cut-index   # post hoc profile: results/explore/split_half_cutindex.json
 # Exploratory Study 4 (proposal feedback checks; after both studies' pipelines; both lines write results/explore/feedback.json)
 STUDY=dl uv run python -m src.explore_feedback
 STUDY=db uv run python -m src.explore_feedback

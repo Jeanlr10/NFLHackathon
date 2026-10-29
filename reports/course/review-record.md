@@ -1,11 +1,11 @@
 # Course Report Review Record
 
 Document: BDB-DOC-008  
-Revision: 0.3  
+Revision: 0.4  
 Date: 2026-10-29  
 Status: Draft  
 Owner role: Author (Jean-Luc Robitaille)  
-Applies to: BDB-DOC-006 (`report.tex`) revision 0.3 and BDB-DOC-007 (`supplement.tex`) revision 0.2; analysis code at commit 1047bcf
+Applies to: BDB-DOC-006 (`report.tex`) revision 0.4 and BDB-DOC-007 (`supplement.tex`) revision 0.3; analysis code at commit e5e00c8
 
 ## 1. Scope
 
@@ -46,6 +46,11 @@ sentences per paragraph. A sentence-aware check of the full report found 5 parag
 (Study 4 Methods, Uncertainty, Setup, Feedback checks, Limits); all were split. Two paragraphs are at 6 sentences
 plus a bold lead-in label. The abstract exception stands.
 
+**Note on step 2 (revision 0.4).** Study 3d exposed a bug in Study 3b: NaN cut features entered the retests.
+After the fix, Study 3b was rerun. Every 3b count in the report, the Phase 8 report, the README and figure 5 was
+updated (96 to 87 pairs; 79 to 71 and 5 to 4 in two classes; ρ 0.31 to 0.40). The four leads did not change.
+The correction is in `DECISIONS.md` (2026-10-29). Numbers in the report match `results/explore/`.
+
 ## 3. Exceptions
 
 | Affected text | Reason | Approver | Review date |
@@ -68,3 +73,4 @@ The build needs `biber` and `biblatex-ieee` (see `reports/proposal/review-record
 | 0.1 | 2026-10-17 | First review of BDB-DOC-006 and BDB-DOC-007 revision 0.1. Draft |
 | 0.2 | 2026-10-26 | Review of BDB-DOC-006 revision 0.2 (claim scope, setup-or-recording wording). Draft |
 | 0.3 | 2026-10-29 | Review of BDB-DOC-006 revision 0.3 and BDB-DOC-007 revision 0.2 (Study 4). Draft |
+| 0.4 | 2026-10-29 | Review of BDB-DOC-006 revision 0.4 and BDB-DOC-007 revision 0.3 (3b correction, Study 3d). Draft |

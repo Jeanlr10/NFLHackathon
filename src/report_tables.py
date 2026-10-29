@@ -139,6 +139,41 @@ def leads_table() -> None:
         "Feature & Retest & $\\eta^2$ day & $\\eta^2$ year & Retest within day & Active-time retest & $R^2$ from measures")
 
 
+SPLIT_DRILL = {"FRONT_START_WAVE_DRILL_AND_LATERAL_REACTION": "wave", "FOUR_BAG_AGILITY_DRILL": "four-bag",
+               "RUN_THE_HOOP_DRILL": "hoop", "BODY_CONTROL_DRILL": "body control", "RUN_AND_CLUB_DRILL": "run-and-club",
+               "BACK_PEDAL_AND_90_DEGREE_BREAK_TO_BALL": "backpedal-90", "W_DRILL": "W", "BOX_DRILL": "box",
+               "GAUNTLET_DRILL": "gauntlet", "TERYL_AUSTIN_DRILL_1": "Teryl Austin 1", "TERYL_AUSTIN_DRILL_2": "Teryl Austin 2"}
+
+
+def split_table() -> None:
+    """Study 3d. Cells with rho < 0 are marked 'split not valid' and show no Spearman-Brown value (DECISIONS)."""
+    sh = json.loads((RES / "explore" / "split_half.json").read_text())["primary"]
+    body = []
+    for key, r in sh.items():
+        pos, drill = key.split("|")
+        name = f"{pos} {SPLIT_DRILL[drill]}"
+        if all(v["day_demeaned"] is None for v in r["features"].values()):
+            body.append(f"{name} & \\multicolumn{{5}}{{l}}{{not testable: {r['n_prospects_2plus_cuts']} prospects with "
+                        f"2+ cuts (30 needed)}} \\\\")
+            continue
+        for i, (k, v) in enumerate(r["features"].items()):
+            d = v["day_demeaned"]
+            valid = d["rho"] >= 0
+            cls = ("split not valid" if not valid else "consistent, new" if v["consistent_and_new"]
+                   else "consistent, redundant" if v["consistent"] else "not consistent")
+            body.append(" & ".join([name if i == 0 else "", FEATURE[k.replace("cut_", "cut_")], str(d["n"]), f(d["rho"], 2),
+                                    f(d["sb"], 2) if valid else "--",
+                                    ci(d["sb_ci"]) if valid else "--", f"{v['overlap']:.2f}", cls]) + " \\\\")
+        body.append("\\addlinespace[2pt]")
+    head = ("\\toprule\nDrill & Feature & $n$ & $\\rho$ & Corrected & 95\\% CI & Overlap & Reading \\\\\n\\midrule\n")
+    cap = ("\\caption{Study~3d: odd-vs-even cut split-half consistency, each half demeaned by combine day. "
+           "Corrected = Spearman--Brown. A negative $\\rho$ marks a split that is not valid (post hoc rule).}"
+           "\\label{tab:split}\\\\\n")
+    lt = ["\\begin{longtable}{llrrrlrl}", cap + head + "\\endfirsthead", head + "\\endhead", *body[:-1],
+          "\\bottomrule", "\\end{longtable}"]
+    (OUT / "split_half.tex").write_text("\n".join(lt) + "\n")
+
+
 def g(st: dict) -> str:
     """Gain with the number of CV repeats above 0, e.g. $+0.017$ (9/10)."""
     return f"{f(st['mean'])} ({st['repeats_gt0']}/10)"
@@ -194,6 +229,7 @@ def main() -> None:
     reliability_table()
     leads_table()
     feedback_tables()
+    split_table()
     print(sorted(p.name for p in OUT.iterdir()))
 
 

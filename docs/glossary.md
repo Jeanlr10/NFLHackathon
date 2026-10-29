@@ -1,7 +1,7 @@
 # Project Glossary
 
 Document: BDB-DOC-003  
-Revision: 0.3  
+Revision: 0.4  
 Date: 2026-10-29  
 Status: Draft  
 Owner role: Author (Jean-Luc Robitaille)  
@@ -37,7 +37,7 @@ Add a new term here before you use another name for it.
 | drill trace | The 10 Hz tracking record of one attempt at one Combine drill |
 | eligible prospect | A linked prospect with at least 50 plays that have a valid primary outcome (Study 1: 88 DL; Study 2: 72 DB) |
 | empirical-Bayes shrinkage | A normal-normal adjustment that pulls each player average toward the group mean, more for players with few plays |
-| exploratory study | An analysis pre-specified in `DECISIONS.md` but run without a sealed test set (Studies 3, 3b, 3c, 4) |
+| exploratory study | An analysis pre-specified in `DECISIONS.md` but run without a sealed test set (Studies 3, 3b, 3c, 3d, 4) |
 | family composite | The first principal component of one family's standardized features, fit on training prospects |
 | family | A group of tracking features: start, change of direction, or efficiency |
 | first-step acceleration | Peak `a` (yd/s²) in the frames 0 < t ≤ 1.0 s after the player's `ball_snap` frame; the Study 1 primary outcome |
@@ -50,6 +50,7 @@ Add a new term here before you use another name for it.
 | rookie window | Outcome plays from the prospect's draft year only (Study 4) |
 | scaled features | Change-of-direction features rescaled per trace by duration T and path length L: speed × T/L, acceleration × T²/L (Study 4) |
 | split-half reliability | The correlation between a player's averages in odd and even games, with the Spearman–Brown correction |
+| split-half consistency (cuts) | The Spearman–Brown corrected correlation, across prospects, between the mean of a prospect's odd-numbered cuts and the mean of the even-numbered cuts in one attempt, after removing each combine day's mean (Study 3d); not the odd-vs-even-game split-half reliability |
 | stopwatch times | The official 40-yard dash, 10-yard split, 3-cone, and shuttle times |
 | Study 1 | The pre-registered DL study (`PREREG.md`) |
 | Study 2 | The pre-registered DB study (`PREREG_DB.md`) |
@@ -67,3 +68,4 @@ Add a new term here before you use another name for it.
 | 0.1 | 2026-10-16 | First version, with the terms in the proposal (BDB-DOC-001 revision 0.6). Draft |
 | 0.2 | 2026-10-17 | Added Study 2 and exploratory-study terms for the course report (BDB-DOC-006); generalized study-specific terms. Draft |
 | 0.3 | 2026-10-29 | Added Study 4 terms. Draft |
+| 0.4 | 2026-10-29 | Added the Study 3d term. Draft |

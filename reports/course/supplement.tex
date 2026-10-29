@@ -1,17 +1,18 @@
 % Document control (Atladyne Documentation Standard, ATL-DOC-001, Section 4)
 %   Document:    BDB-DOC-007
 %   Title:       CSCE 883 Final Project Report, Supplementary Material
-%   Revision:    0.2
+%   Revision:    0.3
 %   Date:        2026-10-29
 %   Status:      Draft
 %   Owner role:  Author (Jean-Luc Robitaille)
-%   Applies to:  BDB-DOC-006 (report.tex) revision 0.3; analysis code at commit 1047bcf; tables from src/report_tables.py in the commit of this revision
+%   Applies to:  BDB-DOC-006 (report.tex) revision 0.4; analysis code at commit e5e00c8; tables from src/report_tables.py in the commit of this revision
 %   Tables:      generated from results/ by `uv run python -m src.report_tables` (reports/course/tables/)
 %   Build:       latexmk -pdf supplement.tex
 %
 % Revision history
 %   0.1  2026-10-17  First draft. Draft.
-%   0.2  2026-10-29  Add Section S6, exploratory Study 4 (all outcomes). Draft.
+%   0.2  2026-10-29  Add the section on exploratory Study 4 (all outcomes). Draft.
+%   0.3  2026-10-29  Study 3b table recomputed after a bug fix; add the Study 3d table to the Study 3b and 3c section. Draft.
 \documentclass[10pt]{article}
 \usepackage[margin=0.9in]{geometry}
 \usepackage[T1]{fontenc}
@@ -134,6 +135,15 @@ Here $\eta^2$ is the share of a feature's variance explained by the combine day 
 \caption{Study~3c: setup check for the four features marked in Table~\ref{tab:rr}. Active time runs from movement onset to the last moving frame.}
 \label{tab:leads}
 \end{table}
+
+Table~\ref{tab:split} gives Study~3d, the split-half check of the cut features in drills with one attempt per prospect.
+A negative $\rho$ marks a split that is not valid, because the odd and even cuts are not interchangeable.
+Five drills had fewer than 30 prospects with two or more cuts.
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\input{tables/split_half.tex}
+}
 
 \section{Exploratory Study 4: proposal feedback checks}
 Table~\ref{tab:fb} gives every Study~4 check for every outcome, in training CV only.

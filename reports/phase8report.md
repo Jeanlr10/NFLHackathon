@@ -1,11 +1,11 @@
 # Phase 8 Working Report: Combine Drill Tracking and NFL Movement
 
 Document: BDB-DOC-005  
-Revision: 0.7  
+Revision: 0.8  
 Date: 2026-10-29  
 Status: Draft (working notes for the course report and Kaggle writeup)  
 Owner role: Author (Jean-Luc Robitaille)  
-Applies to: Studies 1 and 2 (commit bc5d55f) and exploratory Studies 3, 3b, 3c, and 4
+Applies to: Studies 1 and 2 (commit bc5d55f) and exploratory Studies 3, 3b, 3c, 3d, and 4
 
 ## 1. Purpose
 
@@ -169,9 +169,10 @@ The E2 analysis was repeated for all 56 (position, drill) cells with at least 30
 Source: `results/explore/reliability_overlap.json`.
 
 - **Retest is measurable in only 12 cells.** Most drills are run once per prospect.
-- Of the 96 (cell, feature) pairs with both measures: 79 unreliable and new, 8 reliable and redundant,
-  5 unreliable and redundant, **4 reliable and new**. "Reliable" means retest ρ ≥ 0.70; "new" means overlap < 0.50.
-- Across pairs, retest and overlap correlate at ρ = 0.31: the reliable features tend to repeat the stopwatch.
+- Of the 87 (cell, feature) pairs with both measures: 71 unreliable and new, 8 reliable and redundant,
+  4 unreliable and redundant, **4 reliable and new**. (Corrected 2026-10-29 after a NaN bug fix; the first run
+  reported 96 pairs, 79 and 5. See DECISIONS.) "Reliable" means retest ρ ≥ 0.70; "new" means overlap < 0.50.
+- Across pairs, retest and overlap correlate at ρ = 0.40: the reliable features tend to repeat the stopwatch.
 
 | Reliable and new feature | Retest ρ [95% CI] | Overlap (measure) | Prospects with 2 attempts |
 | --- | --- | --- | --- |
@@ -204,6 +205,22 @@ They may partly reflect the drill protocol (cue timing, break direction per atte
 - **Revised reading of 3b:** no reliable, athlete-driven feature that is new relative to the stopwatch remains.
   The reliability–redundancy tradeoff holds for every drill checked. Retests that do not remove year effects
   can overstate reliability.
+
+**Study 3d, split-half consistency of cut features in single-attempt drills (exploratory, descriptive).**
+Pre-specified in `DECISIONS.md` (2026-10-29). Source: `results/explore/split_half.json`, `split_half_cutindex.json`.
+
+- **Coverage:** 6 of the 11 single-attempt drills have 30 or more prospects with 2+ cuts (wave, four-bag, hoop, body
+  control, W, box). Run-and-club (13), backpedal-90 (2), gauntlet (0), TA1 (4) and TA2 (12) are not testable.
+- **Invalid splits:** odd-vs-even ρ is negative for most features of four-bag (−0.71, −0.36), hoop (−0.42, −0.65) and
+  wave (−0.57). Post hoc profile: feature values differ strongly by cut index, and cut counts vary (34% to 47% odd).
+  Marked "split not valid"; four-bag is the drill behind LightGBM's top feature.
+- **One lead:** DB W-drill entry speed, day-demeaned corrected 0.72 [0.56, 0.81], overlap 0.11. Only 3 W-drill
+  prospects have two attempts, so it cannot be retested.
+- **Calibration (OL pass-rush drop, the only testable cell):** split-half exceeds retest by +0.53 and +0.43 for two of
+  three features. Within-attempt consistency can overstate consistency across attempts.
+- **Reading:** the explanation is not extended to the single-attempt drills. Box and body control show no
+  consistent-and-new feature (weak support). Cut features of the 3 drills with repeat attempts also have no usable
+  retest (fewer than 30 pairs with a cut in both attempts).
 
 ## 8b. Proposal feedback checks (exploratory Study 4)
 
@@ -239,8 +256,8 @@ Repeat SDs are not CIs, and there is no multiplicity correction.
 
 ## 9. Lessons for the writeups
 
-1. **What tracking does tell you:** the same thing as the stopwatch, closely (pooled R² 0.96 for the 40). Of 96
-   drill-feature pairs with repeat attempts, 84 are unreliable, 8 are reliable but repeat the stopwatch, and 4
+1. **What tracking does tell you:** the same thing as the stopwatch, closely (pooled R² 0.96 for the 40). Of 87
+   drill-feature pairs with repeat attempts, 75 are unreliable, 8 are reliable but repeat the stopwatch, and 4
    looked reliable only because of year-to-year differences (Study 3c). This explains the nulls for the drills
    that could be checked: only 3 of the 14 drills in Studies 1 and 2 have repeat attempts.
 2. **Check reliability within setup.** A drill run or recorded differently each year looks reliable across prospects.
@@ -273,3 +290,4 @@ Repeat SDs are not CIs, and there is no multiplicity correction.
 | 0.5 | 2026-10-17 | Section 8: Study 3c; the four 3b leads are year-to-year setup differences |
 | 0.6 | 2026-10-26 | Scope the explanation to drills with repeat attempts; 'setup or recording'; fix the 92-of-96 count in Section 9 |
 | 0.7 | 2026-10-29 | Section 8b: exploratory Study 4 (proposal feedback checks); lessons 7 and 8; limit on Study 4 |
+| 0.8 | 2026-10-29 | Correct Study 3b counts (96 to 87 pairs) after a NaN bug fix; add Study 3d |

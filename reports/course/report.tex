@@ -1,7 +1,7 @@
 % Document control (Atladyne Documentation Standard, ATL-DOC-001, Section 4)
 %   Document:    BDB-DOC-006
 %   Title:       CSCE 883 Final Project Report (Combine drill tracking and NFL movement)
-%   Revision:    0.3
+%   Revision:    0.4
 %   Date:        2026-10-29
 %   Status:      Draft
 %   Owner role:  Author (Jean-Luc Robitaille)
@@ -15,6 +15,7 @@
 %   0.1  2026-10-17  First draft from BDB-DOC-005 revision 0.5. Draft.
 %   0.2  2026-10-26  Scope the explanation to drills with repeat attempts (3 of 14); 'setup or recording'; within-position overlap in abstract. Draft.
 %   0.3  2026-10-29  Add exploratory Study 4 (proposal feedback checks); encoder labeled exploratory; interval-width spread. Draft.
+%   0.4  2026-10-29  Correct Study 3b counts after a NaN bug fix (96 to 87 pairs); add Study 3d (split-half of cut features). Draft.
 \documentclass[10pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage[T1]{fontenc}
@@ -69,7 +70,7 @@ A negative answer is also useful, because it says where the extra data does not 
 Our contributions are as follows.
 \begin{itemize}
 \item \textbf{Two pre-registered tests with sealed test sets.} Study~1 uses defensive linemen (DL), and Study~2 uses defensive backs (DB). Both are null, and Study~2 replicates Study~1.
-\item \textbf{An explanation of the nulls, where it can be tested.} Across 96 drill--feature pairs with repeat attempts, features that repeat duplicate stopwatch times, and the rest are mostly noise. Only 3 of the 14 drills in the two studies have repeat attempts.
+\item \textbf{An explanation of the nulls, where it can be tested.} Across 87 drill--feature pairs with repeat attempts, features that repeat duplicate stopwatch times, and the rest are mostly noise. Only 3 of the 14 drills in the two studies have repeat attempts, and none of them allows a retest of the cut features.
 \item \textbf{A pitfall in reliability checks.} Four features first appeared reliable and new. Each one reflected differences between years, in drill setup or recording, not the athlete.
 \item \textbf{A direct test of movement transfer.} Braking-to-reacceleration features, raw or scaled for time and distance, added nothing to straight-line speed and stopwatch times (exploratory, Study~4).
 \item \textbf{Uncertainty results at small $n$.} CV+ intervals were close to calibrated, but wide intervals marked the \emph{easier} prospects, so abstention made the kept predictions worse.
@@ -173,16 +174,20 @@ Study~2 set it from the test prospects' interval widths, which do not use test o
 A secondary rule uses normalized split conformal~\cite{lei2018}, with a ridge model of each prospect's expected error.
 A \emph{bust} is a prospect in the bottom third of training scores; we score bust prediction by AUC and Brier score.
 
-\textbf{Exploratory studies.} After both nulls, three analyses asked what the tracking does measure.
-A fourth answered feedback on the project proposal.
-We pre-specified each one in a decisions log before it ran, and we label all four exploratory.
+\textbf{Exploratory studies.} After both nulls, four analyses asked what the tracking does measure.
+A fifth answered feedback on the project proposal.
+We pre-specified each one in a decisions log before it ran, and we label all five exploratory.
 They use all five tracked positions (DB, DL, OL, TE, WR) and exclude the 33 sealed test prospects.
 
 Study~3 compares the tracked 40 with stopwatch times and asks whether it predicts draft pick or career starts.
 Study~3b measures two things for every position--drill pair.
 \emph{Test-retest} reliability is the Spearman $\rho$ between a prospect's first two attempts.
 \emph{Overlap} is the largest $|\rho|$ with any stopwatch or size measure.
+
 Study~3c checks whether drill setup, rather than the athlete, explains the features that looked reliable and new.
+Study~3d covers the drills that were run once.
+It splits each attempt's cuts into odd and even, averages each half, and correlates the halves across prospects.
+This split-half value uses the Spearman--Brown correction and removes each combine day's mean.
 
 Study~4 uses only the training prospects of Studies~1 and~2, with the same CV folds.
 It drops draft pick and the undrafted flag from the baseline ($B_{nd}$), splits the gain by draft class, and rebuilds outcomes from the rookie season.
@@ -283,15 +288,15 @@ The tracking measures what the stopwatch measures, and it does so accurately.
 
 \textbf{Reliability versus overlap.} Study~3b covered 56 position--drill pairs.
 Only 12 had enough prospects with two attempts for a retest, because most drills are run once.
-Of the 96 feature pairs with both measures, 79 were unreliable and new, and 4 were reliable and new.
-Of the rest, 8 were reliable and redundant, and 5 were unreliable and redundant.
+Of the 87 feature pairs with both measures, 71 were unreliable and new, and 4 were reliable and new.
+Of the rest, 8 were reliable and redundant, and 4 were unreliable and redundant.
 Here \emph{reliable} means retest $\rho \ge 0.70$, and \emph{new} means overlap below 0.50.
-Across pairs, retest and overlap correlated at $\rho=0.31$ (Figure~\ref{fig:rr}).
+Across pairs, retest and overlap correlated at $\rho=0.40$ (Figure~\ref{fig:rr}).
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.72\linewidth]{fig5_reliability_overlap.png}
-\caption{Test-retest reliability against overlap with stopwatch and size measures, for 96 feature pairs in 12 position--drill pairs. Arrows show how the four reliable-and-new features fall when each combine day's mean is removed (Study~3c).}
+\caption{Test-retest reliability against overlap with stopwatch and size measures, for 87 feature pairs in 12 position--drill pairs. Arrows show how the four reliable-and-new features fall when each combine day's mean is removed (Study~3c).}
 \label{fig:rr}
 \end{figure}
 
@@ -303,6 +308,16 @@ Within a day, their retest fell to between $-0.02$ and 0.36.
 
 Thus no reliable, athlete-driven feature that is new relative to the stopwatch remains.
 A retest that pools years can overstate reliability.
+
+\textbf{Single-attempt drills.} Study~3d tested the cut features of the 11 study drills with one attempt per prospect.
+Only 6 had 30 or more prospects with two or more cuts, and the supplement gives the full table.
+In four-bag, hoop, and wave, the odd and even cuts correlated negatively for most features, so the split was not valid.
+Cuts differ by position in the sequence, and the number of detected cuts varies between prospects.
+In the other cells, only DB W-drill entry speed was consistent and new (corrected 0.72, 95\% CI $[0.56, 0.81]$; overlap 0.11).
+
+We could not retest that feature, because only three W-drill prospects had two attempts.
+In one cell with both measures, the split-half value ran 0.43--0.53 above the retest for two of three features.
+So within-attempt consistency can overstate consistency across attempts, and we treat W-drill entry speed as a lead.
 
 \textbf{Draft and career.} The tracked 40 also added nothing for draft position or career starts.
 For log draft pick, the gain over a baseline with the stopwatch 40 was $-0.005$ (Holm $p=0.20$).
@@ -354,10 +369,13 @@ We used a single seed (2027) by design.
 The exploratory studies have no sealed test set, and we report them as exploratory.
 
 Study~4 was added after both test sets were used, so its two consistent contrasts have no test confirmation.
-Of the 14 drills in Studies~1 and~2, only three had repeat attempts: the 40, the DL pass-rush, and the DB backpedal-45.
-The other 11, including the four-bag drill behind LightGBM's top feature, were run once per prospect.
-For those drills, the explanation is an inference from the drills that could be checked.
 The Study~4 scaling uses the whole trace duration, including standing time before movement, which partly reflects setup.
+
+Of the 14 drills in Studies~1 and~2, only three had repeat attempts: the 40, the DL pass-rush, and the DB backpedal-45.
+Even for those, the cut features had too few usable pairs to retest.
+The other 11, including the four-bag drill behind LightGBM's top feature, were run once per prospect.
+Study~3d checked six of them, and its split was not valid for four-bag, hoop, and most of wave.
+For the rest, the explanation is an inference from the drills that could be checked.
 
 \section{Conclusion}
 Combine drill tracking, in its current form, measures what the stopwatch measures.

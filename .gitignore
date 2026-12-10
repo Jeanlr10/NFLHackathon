@@ -14,4 +14,9 @@ reports/**/*.blg
 reports/**/*.fdb_latexmk
 reports/**/*.fls
 reports/**/*.run.xml
+reports/**/*.nav
+reports/**/*.snm
+reports/**/*.toc
+reports/**/*.vrb
 figures/qa_db/
+csce883-final-project.zip

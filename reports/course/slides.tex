@@ -1,0 +1,408 @@
+% Document control (Atladyne Documentation Standard, ATL-DOC-001)
+%   Document:    BDB-DOC-009
+%   Title:       CSCE 883 Final Project Presentation
+%   Revision:    0.1
+%   Date:        2026-11-29
+%   Status:      Draft
+%   Owner role:  Author (Jean-Luc Robitaille)
+%   Build:       latexmk -pdf slides.tex
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\graphicspath{{../../figures/}}
+
+\definecolor{Navy}{RGB}{22,48,82}
+\definecolor{Slate}{RGB}{75,90,110}
+\definecolor{Accent}{RGB}{180,55,45}
+\setbeamercolor{structure}{fg=Navy}
+\setbeamercolor{frametitle}{bg=Navy!8,fg=Navy}
+\setbeamercolor{title}{bg=Navy,fg=white}
+\setbeamercolor{block title}{bg=Navy,fg=white}
+\setbeamercolor{block body}{bg=Navy!5}
+\setbeamercolor{alerted text}{fg=Accent}
+
+\title[Combine Drill Tracking \& NFL Movement]{Combine Drill Tracking Measures What the Stopwatch Measures:\\Two Pre-Registered Null Results and Why}
+\subtitle{CSCE 883 Final Project Presentation (Fall 2026)}
+\author{Jean-Luc Robitaille}
+\institute{Department of Computer Science and Engineering, University of South Carolina}
+\date{December 2026}
+
+\begin{document}
+
+% Slide 1: Title
+\begin{frame}[plain]
+\titlepage
+\end{frame}
+
+% Slide 2: Problem Statement - Motivation & Question
+\begin{frame}{1. Problem Statement: Motivation \& Core Question}
+\begin{columns}[T]
+\begin{column}{0.54\textwidth}
+\textbf{Context}
+\begin{itemize}
+  \item NFL Scouting Combine historically relies on stopwatch times (40-yd dash, 10-yd split, 3-cone, shuttle) and jumps.
+  \item Since 2023, prospects wear \textbf{10\,Hz tracking sensors} during all Combine drills (NFL Big Data Bowl 2027).
+  \item Sensors capture \emph{movement shape}: start burst, braking, and cut reacceleration.
+\end{itemize}
+
+\vspace{0.5em}
+\textbf{Research Question}
+\begin{block}{}
+Do physics features from 10\,Hz Combine drill traces predict in-game NFL movement \textbf{beyond} draft pick, body size, and stopwatch times---and can conformal intervals tell us when predictions are unreliable?
+\end{block}
+\end{column}
+
+\begin{column}{0.43\textwidth}
+\textbf{Problem Formulation}
+\begin{itemize}
+  \item \textbf{Inputs (per prospect):}
+  \begin{itemize}
+    \item Baseline $B$: log draft pick, undrafted flag, draft year, height, weight, arm length, stopwatch times, jumps.
+    \item Drill traces: 10\,Hz $(x, y, s, a, \text{dir})$ per drill attempt.
+  \end{itemize}
+  \vspace{0.3em}
+  \item \textbf{Outputs:}
+  \begin{itemize}
+    \item Alignment-adjusted, empirical-Bayes shrunk regular-season NFL movement score (e.g., first-step acceleration).
+    \item 80\% / 90\% conformal prediction intervals + abstention flag.
+  \end{itemize}
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% Slide 3: Problem Statement - Football Use & Why Nulls Matter
+\begin{frame}{1. Problem Statement: Why This Matters}
+\begin{itemize}
+  \item \textbf{If tracking adds signal:} Scouts can separate prospects with identical 40-yard dash times using position-drill mechanics.
+  \item \textbf{If tracking adds nothing:} Teams avoid overfitting noisy sensor metrics, and the NFL learns what must change in Combine data collection.
+  \item \textbf{Preliminary audit clue:} Tracked peak speed in the 40 already correlates with the official stopwatch 40 at Spearman $\rho = -0.967$ ($n=418$).
+  \begin{itemize}
+    \item Any new signal must come from \emph{position and agility drills}, not straight-line sprint speed.
+  \end{itemize}
+\end{itemize}
+
+\vspace{0.6em}
+\begin{block}{Key Design Principle}
+Pre-register two independent studies (Defensive Line, then Defensive Backs), seal each test set until the end, and diagnose \emph{why} any gain or null occurs.
+\end{block}
+\end{frame}
+
+% Slide 4: Technical Challenges
+\begin{frame}{2. Technical Challenges}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{1. Severe Small-$n$ Regime}
+\begin{itemize}
+  \item Only 3 draft classes (2023--2025): $n=70$ DL and $n=57$ DB training prospects; $18$ and $15$ sealed test prospects.
+  \item $\sim 50$ tracking features per group $\Rightarrow$ high overfitting and CV-optimism risk.
+\end{itemize}
+
+\vspace{0.5em}
+\textbf{2. Noisy In-Game Outcomes}
+\begin{itemize}
+  \item Raw play-level metrics confound player ability with alignment (e.g., 3-tech vs.\ edge) and snap count.
+  \item Solved via alignment adjustment + empirical-Bayes shrinkage + pre-modeling reliability trial.
+\end{itemize}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\textbf{3. Leakage \& Multiple Testing}
+\begin{itemize}
+  \item Outcome adjustments, scalers, and PCA composites must be refit inside every CV fold.
+  \item Pre-registered hypotheses (\texttt{PREREG.md}, \texttt{PREREG\_DB.md}) and Holm correction prevent post-hoc p-hacking.
+\end{itemize}
+
+\vspace{0.5em}
+\textbf{4. Combine Data Structure}
+\begin{itemize}
+  \item Most position drills have only \textbf{1 attempt} per prospect (11 of 14 study drills).
+  \item Year-to-year changes in drill setup or sensor recording can mimic athlete signal.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% Slide 5: Related Works
+\begin{frame}{3. Related Works}
+\begin{itemize}
+  \item \textbf{Combine Predictive Validity:} Kuzmits \& Adams (2008) found weak links between Combine stopwatch tests and NFL performance (except RB sprint times). \emph{Gap:} no peer-reviewed study of 10\,Hz Combine drill tracking exists.
+  \item \textbf{Interpretable Tracking Metrics:} Big Data Bowl work (Nguyen et al.\ 2023, 2024: pass-rush \emph{strain}, \emph{fractional tackles}) builds physics-based rules and checks metric stability over time. We adapt this to Combine traces.
+  \item \textbf{Small-Sample Evaluation:} Varma \& Simon (2006) and Cawley \& Talbot (2010) show CV tuning leaks optimism; Nosek et al.\ (2018) motivate pre-registration. We use nested CV + sealed test sets.
+  \item \textbf{Conformal Prediction:} Barber et al.\ (2021) CV+ and Lei et al.\ (2018) locally weighted (normalized) split conformal provide distribution-free intervals; checked against MAPIE (Taquet et al.\ 2022).
+\end{itemize}
+\end{frame}
+
+% Slide 6: Approach - Data & Two Pre-Registered Studies
+\begin{frame}{4. Approach: Data \& Two Pre-Registered Studies}
+\begin{itemize}
+  \item \textbf{Combine tracking:} 6{,}310 drill traces, 510 prospects (2023--2025) at 10\,Hz.
+  \item \textbf{NFL tracking:} 2023--2025 regular seasons (non-penalty plays); eligibility $\ge 50$ valid plays.
+  \item \textbf{Pre-modeling outcome trial:} DL first-step acceleration achieved split-half reliability $0.95$ (chosen for Study 1); DB outcomes reached $0.64$--$0.69$ (Study 2 replication).
+\end{itemize}
+
+\vspace{0.4em}
+\begin{table}
+\centering\small
+\begin{tabular}{lll}
+\toprule
+ & \textbf{Study 1 (DL)} & \textbf{Study 2 (DB)} \\
+\midrule
+Pre-registration & \texttt{PREREG.md} & \texttt{PREREG\_DB.md} \\
+Prospects / linked / eligible & 118 / 98 / 88 & 122 / 96 / 72 \\
+Train / sealed test & \textbf{70 / 18} & \textbf{57 / 15} \\
+Outcomes & First-step accel.\ (primary); get-off & Break speed, break accel., tackle rate \\
+Drills / tracking features & 7 drills / 50 features & 8 drills / 49 features \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{frame}
+
+% Slide 7: Approach - Physics Features, Models & Uncertainty
+\begin{frame}{4. Approach: Features, Models \& Conformal Pipeline}
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+\textbf{Three Physics Feature Families}
+\begin{itemize}
+  \item \textbf{Start:} peak accel.\ in first 1.0\,s, time to 2\,yd and 5\,yd.
+  \item \textbf{Change of direction (cut $>45^\circ$):} peak decel., cut entry speed, speed kept, exit accel.
+  \item \textbf{Efficiency:} path efficiency, peak speed, duration.
+  \item Checked on plotted traces + $\pm 50\%$ threshold sensitivity.
+\end{itemize}
+
+\vspace{0.4em}
+\textbf{Feature Sets}
+\begin{itemize}
+  \item $B$: Baseline (draft, size, stopwatch).
+  \item $B{+}C$ \textbf{(primary)}: $B$ + 3 family PCA composites + per-drill missing flags.
+  \item $B{+}F$: all tracking features; $B{+}E$: exploratory 1D-CNN autoencoder embeddings.
+\end{itemize}
+\end{column}
+
+\begin{column}{0.49\textwidth}
+\textbf{Models \& Validation}
+\begin{itemize}
+  \item \textbf{Primary:} Elastic net; \textbf{Robustness:} LightGBM.
+  \item \textbf{Nested CV:} 10 repeats $\times$ 5 outer folds (5-fold inner tuning); outcomes \& transforms refit per fold.
+  \item \textbf{Test:} 10{,}000-draw paired bootstrap $\Delta R^2$; 1{,}000-perm.\ family tests with Holm correction.
+\end{itemize}
+
+\vspace{0.4em}
+\textbf{Uncertainty \& Abstention}
+\begin{itemize}
+  \item CV+ and normalized split conformal at 80\% / 90\%.
+  \item Abstain when 80\% interval width exceeds 30\%-abstention threshold.
+  \item Bust prediction (bottom third): AUC \& Brier.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% Slide 8: Results - Confirmatory Studies 1 & 2
+\begin{frame}{4. Results: Both Pre-Registered Studies Are Null}
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\begin{table}
+\centering\tiny
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrl}
+\toprule
+Study & Outcome & CV $\Delta R^2$ & Test $\Delta R^2$ [95\% CI] & Verdict \\
+\midrule
+1 (DL) & First-step accel. & $+0.011$ & $-0.185$ $[-0.451,-0.021]$ & Negative \\
+2 (DB) & Break speed & $+0.005$ & $0.000$ $[0.000,0.000]$ & Null ($p=1.0$) \\
+2 (DB) & Break accel. & $-0.003$ & $-0.002$ $[-0.073,0.064]$ & Null ($p=1.0$) \\
+2 (DB) & Tackle rate & $-0.005$ & $-0.013$ $[-0.064,0.051]$ & Null ($p=1.0$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}\small
+  \item \textbf{Missing-drill flags drove DL loss:} removing flags moved test $\Delta R^2$ from $-0.185$ to $-0.010$ $[-0.046, 0.043]$.
+  \item \textbf{CV optimism:} LightGBM $B{+}F$ gained $+0.079$ in DL CV (9/10 repeats) but \emph{lost} $-0.078$ on test.
+  \item \textbf{DB baseline:} CV $R^2 \in [-0.033, -0.008]$; 1 secondary $B{+}E$ result ($+0.106$) is likely chance (1 of $\sim 15$, CV $-0.014$).
+\end{itemize}
+\end{column}
+
+\begin{column}{0.43\textwidth}
+\centering
+\includegraphics[width=\linewidth]{fig2_gain.png}
+\end{column}
+\end{columns}
+\end{frame}
+
+% Slide 9: Results - Conformal Uncertainty & Abstention
+\begin{frame}{4. Results: Calibrated Intervals, Failed Abstention}
+\begin{columns}[T]
+\begin{column}{0.50\textwidth}
+\begin{itemize}\small
+  \item \textbf{Coverage near nominal:}
+  \begin{itemize}
+    \item DL 80\% CV+: $0.76$ CV / $0.78$ test; 90\% CV: $0.89$.
+    \item DB 80\% CV+: $0.78$--$0.81$ CV / $0.87$--$0.93$ test.
+  \end{itemize}
+  \item \textbf{Why abstention failed:}
+  \begin{itemize}
+    \item Interval widths varied by only \textbf{5--9\%} of mean width.
+    \item Width vs.\ $|error|$ correlation was \textbf{negative} in all 15 CV cells ($\rho = -0.14$ to $-0.06$).
+    \item Abstaining on the widest third \emph{raised} DL test error from $0.33 \to 0.46$.
+  \end{itemize}
+  \item \textbf{Bust prediction:} CV AUC $0.45$--$0.48$ (near random).
+\end{itemize}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]{fig1_abstention.png}
+\end{column}
+\end{columns}
+\end{frame}
+
+% Slide 10: Results - Why Null? Validity vs Reliability (Studies 3 & 3b)
+\begin{frame}{4. Results: Why Null? Stopwatch Overlap vs.\ Noise}
+\begin{columns}[T]
+\begin{column}{0.50\textwidth}
+\textbf{Tracking Is Accurate (Study 3)}
+\begin{itemize}\small
+  \item 6 features from the tracked 40 predict stopwatch 40 at CV $R^2 = 0.964$ ($n=392$; 10-yd split $R^2 = 0.859$).
+  \item Within-position peak speed overlaps stopwatch 40 at $|\rho| = 0.78$ (DB) to $0.97$ (DL).
+  \item Yet tracked 40 adds nothing to draft pick ($\Delta R^2=-0.005$) or career starts ($-0.001$).
+\end{itemize}
+
+\vspace{0.3em}
+\textbf{New Features Don't Repeat (Study 3b)}
+\begin{itemize}\small
+  \item Across \textbf{87} drill--feature pairs with 2 attempts: \textbf{71 unreliable \& new}, 8 reliable \& redundant, 4 unreliable \& redundant, \textbf{4 reliable \& new}.
+\end{itemize}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]{fig5_reliability_overlap.png}
+\end{column}
+\end{columns}
+\end{frame}
+
+% Slide 11: Results - Setup Drift & Single-Attempt Drills (Studies 3c & 3d)
+\begin{frame}{4. Results: Setup Drift \& Single-Attempt Drills}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{Study 3c: Setup, Not the Athlete}
+\begin{itemize}\small
+  \item The 4 ``reliable \& new'' features (3 DB backpedal-45, 1 TE gauntlet duration) were artifacts of \textbf{combine day / draft year}.
+  \item Combine day explained \textbf{78--96\%} of their variance (2023 also used a different event-ID format).
+  \item Within a day, test-retest $\rho$ collapsed to \textbf{$-0.02$ to $0.36$}.
+  \item \emph{Takeaway:} pooling across years inflates apparent reliability.
+\end{itemize}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\textbf{Study 3d: Single-Attempt Drills}
+\begin{itemize}\small
+  \item 11 of 14 study drills had only 1 attempt; tested odd-vs-even cut split-half (day-demeaned).
+  \item 6 of 11 drills testable ($\ge 30$ prospects with $\ge 2$ cuts).
+  \item \textbf{Invalid split} in 5 features (four-bag, hoop, wave) because cut index \& count vary systematically.
+  \item \textbf{1 lead:} DB W-drill cut entry speed ($0.72$ $[0.57, 0.82]$, overlap $0.11$)---but cannot be retested and split-half overstates retest by $0.43$--$0.53$ in calibration.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% Slide 12: Results - Direct Movement Transfer & Proposal Checks (Study 4)
+\begin{frame}{4. Results: Movement-Shape \& Proposal Checks (Study 4)}
+\begin{itemize}\small
+  \item Exploratory checks on training CV (10 repeats; consistent = mean $>0$ in $\ge 8/10$ repeats):
+\end{itemize}
+\vspace{0.2em}
+\begin{table}
+\centering\scriptsize
+\begin{tabular}{lcc}
+\toprule
+\textbf{Contrast (CV $\Delta R^2$, repeats $>0$)} & \textbf{DL First-Step Accel.} & \textbf{DB Break Accel.} \\
+\midrule
+Raw change-of-direction (CoD) composite vs.\ $B$ & $+0.002$ (4/10) & $+0.003$ (5/10) \\
+Time/distance-scaled CoD composite vs.\ $B$ & $+0.005$ (6/10) & $+0.003$ (7/10) \\
+Rookie-season window only ($B{+}C$ vs.\ $B$) & $-0.026$ (3/10) & $+0.035$ (7/10) \\
+Tracking without draft pick ($B_{\text{nd}}{+}C$ vs.\ $B_{\text{nd}}$) & $+0.017$ (9/10) & $-0.006$ (2/10) \\
+\bottomrule
+\end{tabular}
+\end{table}
+\vspace{0.3em}
+\begin{itemize}\small
+  \item \textbf{Movement shape:} Braking-to-reacceleration (raw or scaled $sT/L$, $aT^2/L$) added nothing beyond straight-line speed and stopwatch times.
+  \item \textbf{Consistency:} Only 2 of 31 tracking contrasts met $\ge 8/10$ repeats (and DL $B_{\text{nd}}{+}C$ relied on the missing-drill flags that failed on test, with $R^2 = -0.010$).
+\end{itemize}
+\end{frame}
+
+% Slide 13: Broader Impact - Lessons for Teams, League & ML
+\begin{frame}{5. Broader Impact: Practical Lessons}
+\begin{columns}[T]
+\begin{column}{0.32\textwidth}
+\begin{block}{For NFL Teams}
+\small
+The stopwatch already captures the reliable part of Combine tracking. Don't pay for complex drill-tracking models until reliability is proven.
+\end{block}
+\end{column}
+
+\begin{column}{0.32\textwidth}
+\begin{block}{For the League}
+\small
+Standardize drill setups/recording across years and require $\ge 2$ attempts per position drill so athlete signal can be separated from setup noise.
+\end{block}
+\end{column}
+
+\begin{column}{0.32\textwidth}
+\begin{block}{For Small-$n$ ML}
+\small
+\begin{itemize}
+  \item CV gains can invert on test (LightGBM $+0.079 \to -0.078$).
+  \item Missingness flags can leak test loss.
+  \item Calibrated intervals can still misrank difficulty.
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+% Slide 14: Limitations, Future Work & Conclusion
+\begin{frame}{5. Limitations, Future Work \& Conclusion}
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\textbf{Limitations}
+\begin{itemize}\small
+  \item Small sealed test sets ($n=18$ DL, $n=15$ DB) $\Rightarrow$ wide CIs.
+  \item Only 3 of 14 study drills had repeat attempts (none for CoD drills); 5 single-attempt drills could not be split-half checked.
+  \item 2025 class has 1 NFL season; outcomes measure movement, not overall player value.
+\end{itemize}
+
+\vspace{0.4em}
+\textbf{Future Work}
+\begin{itemize}\small
+  \item Test DB W-drill entry speed once multi-attempt data exist.
+  \item Replicate as 2026+ draft classes add seasons and repeated drills.
+\end{itemize}
+\end{column}
+
+\begin{column}{0.45\textwidth}
+\begin{block}{Conclusion}
+\small
+\begin{enumerate}
+  \item Two pre-registered studies found Combine drill tracking adds nothing to a stopwatch baseline.
+  \item Where testable, tracking either duplicates the stopwatch or fails to repeat across attempts once year/day drift is removed.
+  \item Full code, pre-registrations, decisions log, and 39 unit tests: \url{https://github.com/Jeanlr10/NFLHackathon}.
+\end{enumerate}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+\end{document}

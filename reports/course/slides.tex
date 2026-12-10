@@ -167,8 +167,8 @@ Drills / tracking features & 7 drills / 50 features & 8 drills / 49 features \\
 \end{table}
 \end{frame}
 
-% Slide 7: Approach - Physics Features, Models & Uncertainty
-\begin{frame}{4. Approach: Features, Models \& Conformal Pipeline}
+% Slide 7: Approach - What I Have Tried
+\begin{frame}{4. Approach: What I Have Tried}
 \begin{columns}[T]
 \begin{column}{0.49\textwidth}
 \textbf{Three Physics Feature Families}
@@ -189,7 +189,7 @@ Drills / tracking features & 7 drills / 50 features & 8 drills / 49 features \\
 \end{column}
 
 \begin{column}{0.49\textwidth}
-\textbf{Models \& Validation}
+\textbf{Models \& Validation (What I Tried)}
 \begin{itemize}
   \item \textbf{Primary:} Elastic net; \textbf{Robustness:} LightGBM.
   \item \textbf{Nested CV:} 10 repeats $\times$ 5 outer folds (5-fold inner tuning); outcomes \& transforms refit per fold.
@@ -205,6 +205,17 @@ Drills / tracking features & 7 drills / 50 features & 8 drills / 49 features \\
 \end{itemize}
 \end{column}
 \end{columns}
+\end{frame}
+
+% Slide 8: What's New
+\begin{frame}{4. What's New: Methodological Contributions}
+\begin{itemize}
+  \item \textbf{First pre-registered, sealed-test evaluation of 10\,Hz Combine tracking:} two independent studies (DL, then DB) with strict fold isolation.
+  \item \textbf{Reliability-vs-overlap diagnostic:} separates tracking features that duplicate the stopwatch from features that fail to repeat across attempts.
+  \item \textbf{Combine-day setup drift check:} exposes how pooling across draft years inflates apparent test-retest reliability (78--96\% day variance).
+  \item \textbf{Direct movement-shape transfer test:} compares raw vs.\ time/distance-scaled braking-to-reacceleration ($sT/L$, $aT^2/L$) beyond straight-line speed.
+  \item \textbf{Small-$n$ conformal abstention audit:} demonstrates width--error inversion where calibrated intervals still misrank difficulty.
+\end{itemize}
 \end{frame}
 
 % Slide 8: Results - Confirmatory Studies 1 & 2
@@ -267,8 +278,8 @@ Study & Outcome & CV $\Delta R^2$ & Test $\Delta R^2$ [95\% CI] & Verdict \\
 \end{columns}
 \end{frame}
 
-% Slide 10: Results - Why Null? Validity vs Reliability (Studies 3 & 3b)
-\begin{frame}{4. Results: Why Null? Stopwatch Overlap vs.\ Noise}
+% Slide 10: Analysis of Results - Why Null? Validity vs Reliability (Studies 3 & 3b)
+\begin{frame}{4. Analysis of Results: Stopwatch Overlap vs.\ Noise}
 \begin{columns}[T]
 \begin{column}{0.50\textwidth}
 \textbf{Tracking Is Accurate (Study 3)}
@@ -292,8 +303,8 @@ Study & Outcome & CV $\Delta R^2$ & Test $\Delta R^2$ [95\% CI] & Verdict \\
 \end{columns}
 \end{frame}
 
-% Slide 11: Results - Setup Drift & Single-Attempt Drills (Studies 3c & 3d)
-\begin{frame}{4. Results: Setup Drift \& Single-Attempt Drills}
+% Slide 11: Analysis of Results - Setup Drift & Single-Attempt Drills (Studies 3c & 3d)
+\begin{frame}{4. Analysis of Results: Setup Drift \& Single-Attempt Drills}
 \begin{columns}[T]
 \begin{column}{0.48\textwidth}
 \textbf{Study 3c: Setup, Not the Athlete}
@@ -317,8 +328,8 @@ Study & Outcome & CV $\Delta R^2$ & Test $\Delta R^2$ [95\% CI] & Verdict \\
 \end{columns}
 \end{frame}
 
-% Slide 12: Results - Direct Movement Transfer & Proposal Checks (Study 4)
-\begin{frame}{4. Results: Movement-Shape \& Proposal Checks (Study 4)}
+% Slide 12: Analysis of Results - Direct Movement Transfer & Proposal Checks (Study 4)
+\begin{frame}{4. Analysis of Results: Movement-Shape \& Proposal Checks}
 \begin{itemize}\small
   \item Exploratory checks on training CV (10 repeats; consistent = mean $>0$ in $\ge 8/10$ repeats):
 \end{itemize}

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Combine Drill Tracking &amp; NFL Movement | NFL Big Data Bowl 2027</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #111a2e;
+      --surface-2: #17233b;
+      --border: #253454;
+      --text: #e6edf7;
+      --muted: #94a3b8;
+      --gold: #f4b942;
+      --mint: #06d6a0;
+      --coral: #ef476f;
+      --cyan: #4cc9f0;
+      --turf: #163020;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      background: linear-gradient(135deg, #0b1220 0%, #163020 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 56px 0 44px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(244, 185, 66, 0.14);
+      color: var(--gold);
+      border: 1px solid rgba(244, 185, 66, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+      line-height: 1.2;
+      margin: 0 0 14px;
+    }
+    .subtitle {
+      font-size: 1.08rem;
+      color: #cbd5e1;
+      max-width: 820px;
+      margin: 0 0 24px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+    .btn {
+      display: inline-block;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: #0b1220;
+      border-color: var(--gold);
+    }
+    .btn:hover { opacity: 0.92; text-decoration: none; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+    }
+    .kpi {
+      background: rgba(17, 26, 46, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .kpi .num { font-size: 1.55rem; font-weight: 700; color: var(--gold); }
+    .kpi .num.mint { color: var(--mint); }
+    .kpi .num.coral { color: var(--coral); }
+    .kpi .lbl { font-size: 0.83rem; color: var(--muted); }
+
+    section { padding: 42px 0; border-bottom: 1px solid var(--border); }
+    h2 { font-size: 1.5rem; margin: 0 0 12px; color: #fff; }
+    p.lead { color: #cbd5e1; margin-top: 0; max-width: 840px; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .tab-btn.active {
+      background: var(--cyan);
+      color: #0b1220;
+      border-color: var(--cyan);
+    }
+    .panel { display: none; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
+    .panel.active { display: block; }
+
+    .fig-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin: 18px 0;
+    }
+    .fig-card img { width: 100%; height: auto; border-radius: 6px; display: block; }
+    .fig-cap { font-size: 0.86rem; color: var(--muted); margin-top: 10px; }
+
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.92rem; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 600; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .tag-null { color: var(--coral); font-weight: 600; }
+    .tag-win { color: var(--mint); font-weight: 600; }
+
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px; }
+    .card h3 { margin-top: 0; font-size: 1.08rem; color: var(--gold); }
+
+    footer { padding: 30px 0 44px; color: var(--muted); font-size: 0.88rem; text-align: center; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="badge">NFL Big Data Bowl 2027 &bull; Pre-Registered Study &amp; Protocol Audit</div>
+    <h1>Combine Drill Tracking Measures What the Stopwatch Measures</h1>
+    <p class="subtitle">
+      Do 10 Hz NFL Scouting Combine drill sensors predict regular-season NFL movement beyond draft position, body size, and traditional stopwatch times?
+      <strong>Answer: No</strong>—across two pre-registered studies (DL &amp; DB), an exploratory sweep across WR, OL, and 8 model families, and a 510-prospect reliability audit.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://github.com/Jeanlr10/NFLHackathon">GitHub Repository</a>
+      <a class="btn" href="https://github.com/Jeanlr10/NFLHackathon/blob/main/reports/kaggle/writeup.md">Kaggle Writeup</a>
+      <a class="btn" href="https://github.com/Jeanlr10/NFLHackathon/blob/main/notebooks/bdb2027_combine_tracking.ipynb">Kaggle Notebook</a>
+      <a class="btn" href="https://github.com/Jeanlr10/NFLHackathon/blob/main/reports/course/slides.pdf">Presentation Slides (PDF)</a>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="num">510</div><div class="lbl">Prospects (2023&ndash;2025 classes)</div></div>
+      <div class="kpi"><div class="num">6,310</div><div class="lbl">10 Hz Combine drill traces</div></div>
+      <div class="kpi"><div class="num mint">0.964</div><div class="lbl">Tracked 40 vs. Stopwatch R&sup2;</div></div>
+      <div class="kpi"><div class="num coral">71 / 87</div><div class="lbl">Repeatable features that are noise</div></div>
+      <div class="kpi"><div class="num mint">+0.025</div><div class="lbl">Short-shuttle imputation &Delta;R&sup2;</div></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+    <h2>1. Turning 10 Hz Traces Into Football Physics</h2>
+    <p class="lead">
+      We extracted ten interpretable physics features per drill trace across three families—<strong>Start</strong> (0&ndash;1.0 s acceleration, time to 2 &amp; 5 yd),
+      <strong>Change of Direction</strong> (cuts &gt;45&deg;: entry speed, speed kept, exit accel, peak decel), and <strong>Efficiency</strong> (path efficiency, peak speed, duration)—and verified every threshold visually and with &plusmn;50% sensitivity checks.
+    </p>
+    <div class="fig-card">
+      <img src="assets/fig_k1_drill_physics.png" alt="10 Hz Four-Bag Agility trace and physics profile" />
+      <div class="fig-cap">Representative anonymized 10 Hz Combine trace (Four-Bag Agility) and extracted speed/acceleration profile over time.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>2. Interactive Results Explorer</h2>
+    <p class="lead">Switch between the two pre-registered confirmatory studies, the reliability audit, the broad model/position sweep, and conformal uncertainty.</p>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('confirmatory', this)">Confirmatory Studies (1 &amp; 2)</button>
+      <button class="tab-btn" onclick="showTab('reliability', this)">Why Null? Reliability Audit</button>
+      <button class="tab-btn" onclick="showTab('sweep', this)">Broad Sweep &amp; Short Shuttle</button>
+      <button class="tab-btn" onclick="showTab('conformal', this)">Conformal Uncertainty</button>
+    </div>
+
+    <div id="confirmatory" class="panel active">
+      <h3>Two Pre-Registered Studies, Sealed Test Sets: Both Null</h3>
+      <p>Outcomes were alignment-adjusted and empirical-Bayes shrunk inside every CV fold. Each study sealed a 20% test set until a single final run.</p>
+      <table>
+        <thead><tr><th>Study</th><th>Group</th><th>Train / Test</th><th>Outcome</th><th>CV &Delta;R&sup2;</th><th>Test &Delta;R&sup2; [95% CI]</th><th>Verdict</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>DL</td><td>70 / 18</td><td>First-step acceleration</td><td>+0.011</td><td>&minus;0.185 [&minus;0.451, &minus;0.021]</td><td class="tag-null">Negative</td></tr>
+          <tr><td>2</td><td>DB</td><td>57 / 15</td><td>Break speed</td><td>+0.005</td><td>0.000 [0.000, 0.000]</td><td class="tag-null">Null (Holm p=1.00)</td></tr>
+          <tr><td>2</td><td>DB</td><td>57 / 15</td><td>Break acceleration</td><td>&minus;0.003</td><td>&minus;0.002 [&minus;0.073, 0.064]</td><td class="tag-null">Null (Holm p=1.00)</td></tr>
+          <tr><td>2</td><td>DB</td><td>57 / 15</td><td>Tackle rate</td><td>&minus;0.005</td><td>&minus;0.013 [&minus;0.064, 0.051]</td><td class="tag-null">Null (Holm p=1.00)</td></tr>
+        </tbody>
+      </table>
+      <div class="fig-card">
+        <img src="assets/fig2_gain.png" alt="Gain over baseline in Studies 1 and 2" />
+        <div class="fig-cap">Missing-drill flags drove the DL test loss (removing flags moved test &Delta;R&sup2; from &minus;0.185 to &minus;0.010). LightGBM gained +0.079 in CV and lost &minus;0.078 on test.</div>
+      </div>
+    </div>
+
+    <div id="reliability" class="panel">
+      <h3>Why Did Both Studies Fail? Stopwatch Copies &amp; Unrepeatable Noise</h3>
+      <p>Tracking reproduces the stopwatch 40 at <strong>R&sup2; = 0.964</strong> (within-position |&rho;| = 0.78&ndash;0.97). Across 87 drill&ndash;feature pairs with two attempts, <strong>71 (82%)</strong> failed test-retest reliability, <strong>8</strong> copied the stopwatch, and the <strong>4</strong> that looked reliable and new collapsed within combine day (78&ndash;96% day/year variance).</p>
+      <div class="fig-card">
+        <img src="assets/fig5_reliability_overlap.png" alt="Test-retest reliability vs stopwatch overlap" />
+        <div class="fig-cap">Arrows show how the 4 apparent &ldquo;reliable &amp; new&rdquo; features drop from &ge;0.70 to &minus;0.02&ndash;0.36 once combine-day means are removed.</div>
+      </div>
+    </div>
+
+    <div id="sweep" class="panel">
+      <h3>Other Models, Other Positions &amp; One Consistent Positive</h3>
+      <table>
+        <thead><tr><th>Exploratory Check</th><th>n</th><th>Baseline R&sup2;</th><th>Tracking Added</th><th>Takeaway</th></tr></thead>
+        <tbody>
+          <tr><td>2-Layer Transformer on raw 10 Hz traces (DL / DB)</td><td>70 / 57</td><td>&mdash;</td><td class="tag-null">CV &minus;0.092 / &minus;0.836</td><td>Train R&sup2; 0.88&ndash;0.94 (memorizes noise)</td></tr>
+          <tr><td>OL PASS_RUSH_DROP &rarr; pressure prob. allowed</td><td>103</td><td>0.343</td><td class="tag-null">&minus;0.036 (Ridge)</td><td>Baseline strong; tracking hurts</td></tr>
+          <tr><td>WR separation_at_pass_forward</td><td>100</td><td>0.161</td><td class="tag-null">&minus;0.205 (Ridge)</td><td>Baseline works; tracking hurts</td></tr>
+          <tr><td><strong>Combine short_shuttle imputation (Ridge / ET)</strong></td><td><strong>189</strong></td><td><strong>0.694 / 0.704</strong></td><td class="tag-win"><strong>+0.025 / +0.020</strong></td><td><strong>Helps fill in 61% opt-out drill</strong></td></tr>
+        </tbody>
+      </table>
+      <div class="fig-card">
+        <img src="assets/fig_k2_scorecard.png" alt="Audit breakdown and short shuttle imputation" />
+        <div class="fig-cap">82% of repeatable Combine tracking features are noise; the clearest positive signal is imputing missing short-shuttle times.</div>
+      </div>
+    </div>
+
+    <div id="conformal" class="panel">
+      <h3>Conformal Prediction: Calibrated Intervals Can Still Misrank Difficulty</h3>
+      <p>80% CV+ intervals hit 0.78 coverage on DL test and 0.87&ndash;0.93 on DB test, yet width-based abstention failed in both studies: widths varied by only 5&ndash;9% and correlated negatively with absolute error (&rho; = &minus;0.14 to &minus;0.06), raising kept DL test error from 0.33 to 0.46.</p>
+      <div class="fig-card">
+        <img src="assets/fig1_abstention.png" alt="Conformal abstention curve" />
+        <div class="fig-cap">Error of kept prospects as the widest intervals are dropped (solid: pre-registered CV+; dashed: normalized conformal).</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>3. Practical Takeaways</h2>
+    <div class="two-col">
+      <div class="card">
+        <h3>For NFL Teams</h3>
+        <p>Treat current 10 Hz Combine tracking as a stopwatch check rather than a hidden scouting edge—except to impute missing short-shuttle times when prospects opt out.</p>
+      </div>
+      <div class="card">
+        <h3>For the League Office</h3>
+        <p>Standardize cone layouts and sensor start-frame trimming across draft years, and require at least two attempts per position drill so athlete skill can be separated from setup noise.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    Jean-Luc Robitaille &bull; NFL Big Data Bowl 2027 &amp; CSCE 883 &bull;
+    <a href="https://github.com/Jeanlr10/NFLHackathon">github.com/Jeanlr10/NFLHackathon</a>
+  </div>
+</footer>
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>

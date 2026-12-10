@@ -82,19 +82,27 @@ Do physics features from 10\,Hz Combine drill traces predict in-game NFL movemen
 
 % Slide 3: Problem Statement - Football Use & Why Nulls Matter
 \begin{frame}{1. Problem Statement: Why This Matters}
-\begin{itemize}
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\begin{itemize}\small
   \item \textbf{If tracking adds signal:} Scouts can separate prospects with identical 40-yard dash times using position-drill mechanics.
   \item \textbf{If tracking adds nothing:} Teams avoid overfitting noisy sensor metrics, and the NFL learns what must change in Combine data collection.
-  \item \textbf{Preliminary audit clue:} Tracked peak speed in the 40 already correlates with the official stopwatch 40 at Spearman $\rho = -0.967$ ($n=418$).
-  \begin{itemize}
-    \item Any new signal must come from \emph{position and agility drills}, not straight-line sprint speed.
-  \end{itemize}
+  \item \textbf{Early audit clue:} Tracked 40 peak speed correlates with stopwatch 40 at $\rho = -0.967$ ($n=418$). Any new signal must come from \emph{position and agility drills}.
 \end{itemize}
 
-\vspace{0.6em}
+\vspace{0.3em}
 \begin{block}{Key Design Principle}
-Pre-register two independent studies (Defensive Line, then Defensive Backs), seal each test set until the end, and diagnose \emph{why} any gain or null occurs.
+\small
+Pre-register two independent studies (DL, then DB), seal each test set until the end, and diagnose \emph{why} any gain or null occurs.
 \end{block}
+\end{column}
+
+\begin{column}{0.46\textwidth}
+\centering
+\includegraphics[width=\linewidth]{fig3_traces.png}
+{\scriptsize\color{Slate} Mean 10\,Hz speed traces (40-yd \& pass-rush) for top vs.\ bottom thirds of DL first-step acceleration.}
+\end{column}
+\end{columns}
 \end{frame}
 
 % Slide 4: Technical Challenges

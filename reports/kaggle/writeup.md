@@ -23,7 +23,7 @@ From `combine_tracking.csv` (6,310 traces across 510 prospects from the 2023–2
 - **Change of Direction (CoD):** peak deceleration and, at every cut ($>45^\circ$ turn while moving $>1.5\text{ yd/s}$), entry speed, share of speed kept, and exit acceleration.
 - **Efficiency:** path efficiency (straight-line distance / path length), peak speed, and duration.
 
-![What 10 Hz Combine Sensors Capture](../../figures/fig_k1_drill_physics.png)
+![What 10 Hz Combine Sensors Capture (Real-Time Replay)](../../figures/fig_k1_drill_replay.gif)
 
 Every threshold was verified visually on plotted traces and checked with a $\pm 50\%$ sensitivity sweep before any outcome model was fit.
 

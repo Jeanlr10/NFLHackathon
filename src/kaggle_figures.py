@@ -12,6 +12,7 @@ import json
 
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
+from matplotlib.animation import FuncAnimation, PillowWriter
 import numpy as np
 import polars as pl
 
@@ -186,11 +187,94 @@ def make_k2_scorecard() -> None:
     plt.close(fig)
 
 
+def make_k1_drill_replay_gif() -> None:
+    """Create a real-time 10 Hz (10 fps) animated GIF of an anonymized Four-Bag Agility trace."""
+    T = io.combine_tracking()
+    sub = T.filter(pl.col("drill_name") == "FOUR_BAG_AGILITY_DRILL")
+    lens = sub.group_by("event_id").len().sort("len")
+    mid_ev = lens["event_id"][lens.height // 2]
+    g = sub.filter(pl.col("event_id") == mid_ev).sort("time")
+
+    x = g["x"].to_numpy().astype(float); x -= x[0]
+    y = g["y"].to_numpy().astype(float); y -= y[0]
+    s = g["s"].to_numpy().astype(float)
+    a = g["a"].to_numpy().astype(float)
+    t = np.arange(len(x)) * 0.1
+
+    vx, vy = np.gradient(x), np.gradient(y)
+    ang = np.degrees(np.arctan2(vy, vx))
+    d_ang = np.abs((np.diff(ang) + 180) % 360 - 180)
+    cuts = np.where((d_ang > CUT_DEG) & (s[:-1] > STOP_SPEED))[0]
+    onset_idx = int(np.flatnonzero(s >= ONSET_SPEED)[0]) if np.any(s >= ONSET_SPEED) else 0
+
+    fig = plt.figure(figsize=(10.2, 4.4), dpi=110, facecolor="#0f172a")
+    gs = fig.add_gridspec(1, 2, width_ratios=[1.1, 1.0], wspace=0.22)
+
+    ax1 = fig.add_subplot(gs[0, 0], facecolor=TURF)
+    ax1.set_title("Real-Time 10 Hz Drill Replay (Anonymized)", color="white", fontsize=11, fontweight="bold", pad=8)
+    for gx in np.arange(-6, 12, 2):
+        ax1.axvline(gx, color=TURF_LIGHT, lw=0.7, zorder=0)
+    for gy in np.arange(-6, 18, 2):
+        ax1.axhline(gy, color=TURF_LIGHT, lw=0.7, zorder=0)
+    ax1.set_xlim(x.min() - 1.5, x.max() + 1.5)
+    ax1.set_ylim(y.min() - 1.5, y.max() + 1.5)
+    ax1.set_xlabel("Relative X (yards)", color=LINE, fontsize=9)
+    ax1.set_ylabel("Relative Y (yards)", color=LINE, fontsize=9)
+    ax1.tick_params(colors=LINE, labelsize=8)
+    ax1.set_aspect("equal")
+    for sp in ax1.spines.values():
+        sp.set_color(SLATE)
+
+    trail_line, = ax1.plot([], [], color=GOLD, lw=2.2, alpha=0.85, zorder=3)
+    head_dot = ax1.scatter([], [], color=MINT, s=95, edgecolors="white", linewidths=1.2, zorder=5)
+    cut_pts = ax1.scatter([], [], color=CORAL, marker="X", s=110, edgecolors="white", linewidths=0.6, zorder=6, label="Cut (>45°)")
+    time_txt = ax1.text(0.03, 0.94, "", transform=ax1.transAxes, color="white", fontsize=9.5, fontweight="bold",
+                        bbox=dict(boxstyle="round,pad=0.25", facecolor="#0f172a", edgecolor=SLATE, alpha=0.85))
+    ax1.legend(loc="lower right", frameon=True, facecolor="#0f172a", edgecolor=SLATE, labelcolor="white", fontsize=8)
+
+    ax2 = fig.add_subplot(gs[0, 1], facecolor="#111827")
+    ax2.set_title("Live Speed & Acceleration", color="white", fontsize=11, fontweight="bold", pad=8)
+    ax2.set_xlim(0, t[-1] + 0.2)
+    ax2.set_ylim(min(0, a.min()) - 0.3, max(s.max(), a.max()) + 0.5)
+    ax2.set_xlabel("Time (seconds)", color=LINE, fontsize=9)
+    ax2.set_ylabel("Magnitude (yd/s or yd/s²)", color=LINE, fontsize=9)
+    ax2.tick_params(colors=LINE, labelsize=8)
+    ax2.grid(color="#1f2937", lw=0.7)
+    for sp in ax2.spines.values():
+        sp.set_color(SLATE)
+
+    ax2.axvspan(t[onset_idx], min(t[-1], t[onset_idx] + 1.0), color=MINT, alpha=0.12, label="Start (0–1 s)")
+    s_line, = ax2.plot([], [], color=GOLD, lw=2.3, label="Speed (yd/s)")
+    a_line, = ax2.plot([], [], color=CYAN, lw=1.8, alpha=0.9, label="Accel (yd/s²)")
+    ax2.legend(loc="upper left", frameon=True, facecolor="#0f172a", edgecolor=SLATE, labelcolor="white", fontsize=8)
+
+    # Hold final frame briefly by repeating last index
+    frames = list(range(len(x))) + [len(x) - 1] * 10
+
+    def update(i: int):
+        trail_line.set_data(x[:i + 1], y[:i + 1])
+        head_dot.set_offsets([[x[i], y[i]]])
+        seen_cuts = cuts[cuts <= i]
+        if len(seen_cuts):
+            cut_pts.set_offsets(np.column_stack([x[seen_cuts], y[seen_cuts]]))
+        else:
+            cut_pts.set_offsets(np.empty((0, 2)))
+        time_txt.set_text(f"t = {t[i]:.1f} s  |  s = {s[i]:.1f} yd/s")
+        s_line.set_data(t[:i + 1], s[:i + 1])
+        a_line.set_data(t[:i + 1], a[:i + 1])
+        return trail_line, head_dot, cut_pts, time_txt, s_line, a_line
+
+    anim = FuncAnimation(fig, update, frames=frames, interval=100, blit=False)
+    anim.save(FIG_DIR / "fig_k1_drill_replay.gif", writer=PillowWriter(fps=10))
+    plt.close(fig)
+
+
 def main() -> None:
     FIG_DIR.mkdir(parents=True, exist_ok=True)
     make_k1_drill_physics()
     make_k2_scorecard()
-    print("Wrote fig_k1_drill_physics.png and fig_k2_scorecard.png")
+    make_k1_drill_replay_gif()
+    print("Wrote fig_k1_drill_physics.png, fig_k2_scorecard.png, and fig_k1_drill_replay.gif")
 
 
 if __name__ == "__main__":

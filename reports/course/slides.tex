@@ -354,7 +354,41 @@ Tracking without draft pick ($B_{\text{nd}}{+}C$ vs.\ $B_{\text{nd}}$) & $+0.017
 \end{itemize}
 \end{frame}
 
-% Slide 13: Broader Impact - Lessons for Teams, League & ML
+% Slide 14: Broad Exploratory Sweep - Other Models, Groups & Targets
+\begin{frame}{4. Exploratory Sweep: Other Models, Groups \& Targets}
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\textbf{Other Architectures (DL \& DB CV, flag-free)}
+\begin{itemize}\small
+  \item Tested PLS, SVR (RBF), KernelRidge, RandomForest, ExtraTrees, MLP, and MiniRocket 1D convolutions on raw 10\,Hz traces.
+  \item \textbf{DB:} all $\le +0.007$ (MLP $-10.94$, PLS $-0.56$).
+  \item \textbf{DL:} RF ($+0.048$) \& MiniRocket ($\Delta=+0.035$) match LightGBM's CV optimism.
+\end{itemize}
+
+\vspace{0.3em}
+\textbf{Other Positions (WR \& OL, 10$\times$5-fold CV)}
+\begin{itemize}\small
+  \item \textbf{OL} ($n=103$): baseline $R^2=0.343$ (pressure prob.); tracking hurts ($\Delta=-0.036$).
+  \item \textbf{WR} ($n=100$): baseline $R^2=0.161$ (separation); tracking hurts ($\Delta=-0.205$).
+\end{itemize}
+\end{column}
+
+\begin{column}{0.45\textwidth}
+\begin{block}{One Consistent Positive: Combine Imputation}
+\small
+Because 61\% of prospects skip the short shuttle, position-drill tracking helps impute missing \texttt{short\_shuttle} times ($n=189$, 5-fold CV):
+\begin{itemize}
+  \item \textbf{Ridge:} $R^2$ $0.694 \to 0.719$ ($\mathbf{+0.025}$)
+  \item \textbf{ExtraTrees:} $R^2$ $0.704 \to 0.724$ ($\mathbf{+0.020}$)
+\end{itemize}
+\vspace{0.2em}
+\emph{Takeaway:} sensors add modest Combine-to-Combine agility context even when they don't beat stopwatches on NFL outcomes.
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+% Slide 15: Broader Impact - Lessons for Teams, League & ML
 \begin{frame}{5. Broader Impact: Practical Lessons}
 \begin{columns}[T]
 \begin{column}{0.32\textwidth}

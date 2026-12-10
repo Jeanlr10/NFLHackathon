@@ -1,0 +1,170 @@
+{
+  "dl_db_architectures": {
+    "dl_first_step_accel": {
+      "ElasticNet_B": {
+        "mean_r2": 0.0027,
+        "sd_r2": 0.0155,
+        "pos_repeats": 6
+      },
+      "Ridge_B": {
+        "mean_r2": -0.0293,
+        "sd_r2": 0.055,
+        "pos_repeats": 3
+      },
+      "Ridge_B+F_noflag": {
+        "mean_r2": 0.0046,
+        "sd_r2": 0.0202,
+        "pos_repeats": 5
+      },
+      "PLS2_B+F_noflag": {
+        "mean_r2": -0.2619,
+        "sd_r2": 0.0754,
+        "pos_repeats": 0
+      },
+      "PLS3_B+F_noflag": {
+        "mean_r2": -0.2543,
+        "sd_r2": 0.1152,
+        "pos_repeats": 0
+      },
+      "SVR_RBF_B+F_noflag": {
+        "mean_r2": 0.0105,
+        "sd_r2": 0.0326,
+        "pos_repeats": 5
+      },
+      "KernelRidge_RBF_B+F_noflag": {
+        "mean_r2": -0.005,
+        "sd_r2": 0.0076,
+        "pos_repeats": 2
+      },
+      "ExtraTrees_B+F_noflag": {
+        "mean_r2": 0.0332,
+        "sd_r2": 0.029,
+        "pos_repeats": 9
+      },
+      "RandomForest_B+F_noflag": {
+        "mean_r2": 0.0486,
+        "sd_r2": 0.0424,
+        "pos_repeats": 9
+      },
+      "MLP_B+F_noflag": {
+        "mean_r2": -1.7034,
+        "sd_r2": 1.0258,
+        "pos_repeats": 0
+      }
+    },
+    "db_break_speed": {
+      "ElasticNet_B": {
+        "mean_r2": -0.0214,
+        "sd_r2": 0.0166,
+        "pos_repeats": 1
+      },
+      "Ridge_B": {
+        "mean_r2": -0.0121,
+        "sd_r2": 0.0098,
+        "pos_repeats": 0
+      },
+      "Ridge_B+F_noflag": {
+        "mean_r2": -0.0923,
+        "sd_r2": 0.0537,
+        "pos_repeats": 0
+      },
+      "PLS2_B+F_noflag": {
+        "mean_r2": -0.562,
+        "sd_r2": 0.2992,
+        "pos_repeats": 0
+      },
+      "PLS3_B+F_noflag": {
+        "mean_r2": -0.5839,
+        "sd_r2": 0.2243,
+        "pos_repeats": 0
+      },
+      "SVR_RBF_B+F_noflag": {
+        "mean_r2": -0.0358,
+        "sd_r2": 0.0285,
+        "pos_repeats": 2
+      },
+      "KernelRidge_RBF_B+F_noflag": {
+        "mean_r2": 0.007,
+        "sd_r2": 0.0056,
+        "pos_repeats": 9
+      },
+      "ExtraTrees_B+F_noflag": {
+        "mean_r2": -0.0615,
+        "sd_r2": 0.0342,
+        "pos_repeats": 0
+      },
+      "RandomForest_B+F_noflag": {
+        "mean_r2": -0.0885,
+        "sd_r2": 0.0318,
+        "pos_repeats": 0
+      },
+      "MLP_B+F_noflag": {
+        "mean_r2": -10.9356,
+        "sd_r2": 12.0695,
+        "pos_repeats": 0
+      }
+    }
+  },
+  "minirocket_traces": {
+    "dl_first_step_accel": {
+      "Ridge_B_mean_r2": -0.0291,
+      "MiniRocket_only_mean_r2": 0.0067,
+      "MiniRocket_plus_B_mean_r2": 0.0062,
+      "delta_bmr_minus_b": 0.0353
+    },
+    "db_break_speed": {
+      "Ridge_B_mean_r2": -0.0131,
+      "MiniRocket_only_mean_r2": -0.1123,
+      "MiniRocket_plus_B_mean_r2": -0.0926,
+      "delta_bmr_minus_b": -0.0796
+    }
+  },
+  "larger_n_targets": {
+    "three_cone": {
+      "n": 171,
+      "Ridge_B_r2": 0.7407,
+      "Ridge_B+pos_drills_r2": 0.7543,
+      "delta_ridge": 0.0136,
+      "ExtraTrees_B_r2": 0.7339,
+      "ExtraTrees_B+pos_drills_r2": 0.7274,
+      "delta_extratrees": -0.0065
+    },
+    "short_shuttle": {
+      "n": 189,
+      "Ridge_B_r2": 0.6937,
+      "Ridge_B+pos_drills_r2": 0.7188,
+      "delta_ridge": 0.0251,
+      "ExtraTrees_B_r2": 0.7043,
+      "ExtraTrees_B+pos_drills_r2": 0.7244,
+      "delta_extratrees": 0.0201
+    },
+    "ngs_athleticism_score": {
+      "n": 477,
+      "Ridge_B_r2": 0.3246,
+      "Ridge_B+pos_drills_r2": 0.3708,
+      "delta_ridge": 0.0462,
+      "ExtraTrees_B_r2": 0.4654,
+      "ExtraTrees_B+pos_drills_r2": 0.4569,
+      "delta_extratrees": -0.0085
+    },
+    "log_pick": {
+      "n": 353,
+      "Ridge_B_r2": 0.0443,
+      "Ridge_B+pos_drills_r2": 0.0532,
+      "delta_ridge": 0.0089,
+      "ExtraTrees_B_r2": 0.0705,
+      "ExtraTrees_B+pos_drills_r2": 0.062,
+      "delta_extratrees": -0.0086
+    },
+    "career_games_started": {
+      "n": 477,
+      "Ridge_B_r2": 0.0014,
+      "Ridge_B+pos_drills_r2": -0.0014,
+      "delta_ridge": -0.0028,
+      "ExtraTrees_B_r2": 0.0218,
+      "ExtraTrees_B+pos_drills_r2": 0.0419,
+      "delta_extratrees": 0.02
+    }
+  },
+  "elapsed_s": 38.53
+}

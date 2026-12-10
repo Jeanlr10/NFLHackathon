@@ -368,9 +368,9 @@ Tracking without draft pick ($B_{\text{nd}}{+}C$ vs.\ $B_{\text{nd}}$) & $+0.017
 \begin{column}{0.52\textwidth}
 \textbf{Other Architectures (DL \& DB CV, flag-free)}
 \begin{itemize}\small
-  \item Tested PLS, SVR (RBF), KernelRidge, RandomForest, ExtraTrees, MLP, and MiniRocket 1D convolutions on raw 10\,Hz traces.
-  \item \textbf{DB:} all $\le +0.007$ (MLP $-10.94$, PLS $-0.56$).
-  \item \textbf{DL:} RF ($+0.048$) \& MiniRocket ($\Delta=+0.035$) match LightGBM's CV optimism.
+  \item Tested PLS, SVR (RBF), KernelRidge, RandomForest, ExtraTrees, MLP, MiniRocket 1D convs, and a 2-layer Transformer on raw 10\,Hz traces.
+  \item \textbf{Transformer:} Train $R^2$ $0.88$--$0.94 \to$ 5-fold CV $-0.09$ (DL) / $-0.84$ (DB) --- memorizes noise.
+  \item \textbf{DB:} all $\le +0.007$; \textbf{DL:} RF ($+0.048$) \& MiniRocket ($\Delta=+0.035$) match LightGBM's CV optimism.
 \end{itemize}
 
 \vspace{0.3em}

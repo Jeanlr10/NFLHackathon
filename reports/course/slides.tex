@@ -396,52 +396,20 @@ Because 61\% of prospects skip the short shuttle, position-drill tracking helps 
 \end{columns}
 \end{frame}
 
-% Slide 15: Broader Impact - Lessons for Teams, League & ML
-\begin{frame}{5. Broader Impact: Practical Lessons}
-\begin{columns}[T]
-\begin{column}{0.32\textwidth}
-\begin{block}{For NFL Teams}
-\small
-The stopwatch already captures the reliable part of Combine tracking. Don't pay for complex drill-tracking models until reliability is proven.
-\end{block}
-\end{column}
-
-\begin{column}{0.32\textwidth}
-\begin{block}{For the League}
-\small
-Standardize drill setups/recording across years and require $\ge 2$ attempts per position drill so athlete signal can be separated from setup noise.
-\end{block}
-\end{column}
-
-\begin{column}{0.32\textwidth}
-\begin{block}{For Small-$n$ ML}
-\small
-\begin{itemize}
-  \item CV gains can invert on test (LightGBM $+0.079 \to -0.078$).
-  \item Missingness flags can leak test loss.
-  \item Calibrated intervals can still misrank difficulty.
-\end{itemize}
-\end{block}
-\end{column}
-\end{columns}
-\end{frame}
-
-% Slide 14: Limitations, Future Work & Conclusion
-\begin{frame}{5. Limitations, Future Work \& Conclusion}
+% Slide 15: Broader Impact, Limitations & Conclusion
+\begin{frame}{5. Broader Impact, Limitations \& Conclusion}
 \begin{columns}[T]
 \begin{column}{0.52\textwidth}
-\textbf{Limitations}
+\textbf{Broader Impact}
 \begin{itemize}\small
-  \item Small sealed test sets ($n=18$ DL, $n=15$ DB) $\Rightarrow$ wide CIs.
-  \item Only 3 of 14 study drills had repeat attempts (none for CoD drills); 5 single-attempt drills could not be split-half checked.
-  \item 2025 class has 1 NFL season; outcomes measure movement, not overall player value.
+  \item Stopwatches already capture the reliable signal; the NFL should standardize drill setups across years and record $\ge 2$ tries per position drill.
 \end{itemize}
 
-\vspace{0.4em}
-\textbf{Future Work}
+\vspace{0.3em}
+\textbf{Limitations \& Future Work}
 \begin{itemize}\small
-  \item Test DB W-drill entry speed once multi-attempt data exist.
-  \item Replicate as 2026+ draft classes add seasons and repeated drills.
+  \item Small sealed tests ($n=18$ DL, $n=15$ DB); 11 of 14 study drills had 1 attempt; 2025 class has 1 NFL season.
+  \item Retest DB W-drill entry speed with multi-attempt data and replicate on 2026+ draft classes.
 \end{itemize}
 \end{column}
 
@@ -450,7 +418,7 @@ Standardize drill setups/recording across years and require $\ge 2$ attempts per
 \small
 \begin{enumerate}
   \item Two pre-registered studies found Combine drill tracking adds nothing to a stopwatch baseline.
-  \item Where testable, tracking either duplicates the stopwatch or fails to repeat across attempts once year/day drift is removed.
+  \item Where testable, tracking either duplicates the stopwatch or fails to repeat once year/day drift is removed.
   \item Full code, pre-registrations, decisions log, and 39 unit tests: \url{https://github.com/Jeanlr10/NFLHackathon}.
 \end{enumerate}
 \end{block}
